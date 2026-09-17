@@ -1,0 +1,40 @@
+// Färger
+$color-primary: #f23a8d;
+$color-bg: #141414;
+$color-text: #ffffff;
+$color-light-gray: #d9d9d9;
+$color-medium-gray: #b9b7b7;
+$color-dark-gray: #676767;
+
+// Typografi
+$font-main: var(--font-schibsted-grotesk), sans-serif;
+
+// Layout & Avstånd
+$spacing-sm: 0.5rem; // 8px
+$spacing-md: 1rem; // 16px
+$spacing-lg: 2rem; // 32px
+$spacing-xl: 4rem; // 64px
+
+// Container-bredd
+$max-width-content: 1200px;
+
+// Border-radius
+$border-radius-sm: 4px;
+$border-radius-md: 10px;
+$border-radius-lg: 50px;
+
+// Fontstorlekar Desktop
+$hero: 150px;
+$subhero: 120px;
+$section-title: 64px;
+$section-headline: 40px;
+$section-subheadline: 40px;
+$body-text-sm: 14px;
+$body-text-md: 24px;
+
+// Fontstorlekar Mobil
+$mobile-hero: 32px;
+$mobile-subhero: 26px;
+$mobile-section-title: 24px;
+$mobile-section-headline: 16px;
+$mobile-section-subheadline: 16px;

@@ -1,0 +1,40 @@
+@use "sass:math";
+
+// Mixin för breakpoints
+
+// större skärmar
+@mixin respond-above($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// Mindre skärmar
+@mixin desktop {
+  @media (max-width: 1200px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: 1060px) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin responsive-font($min-size, $max-size, $min-vw: 375px, $max-vw: 1440px) {
+  font-size: clamp(
+    #{$min-size},
+    calc(
+      #{$min-size} + (#{$max-size / 1px} - #{$min-size / 1px}) *
+        ((100vw - #{$min-vw}) / (#{$max-vw / 1px} - #{$min-vw / 1px}))
+    ),
+    #{$max-size}
+  );
+}

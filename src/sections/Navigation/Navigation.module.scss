@@ -1,0 +1,38 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-lg;
+  padding: $spacing-md;
+  width: 100%;
+
+  @include tablet {
+    display: none;
+  }
+
+  &.open {
+    @include tablet {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+  }
+
+  .navigationLinks {
+    justify-content: center;
+    flex: 1;
+    display: flex;
+    gap: $spacing-lg;
+
+    @include tablet {
+      flex-direction: column;
+      align-items: center;
+      gap: $spacing-xl;
+      flex: 0;
+      margin-block: 4rem;
+    }
+  }
+}
