@@ -1,0 +1,16 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.accordionSection {
+  width: 100%;
+  padding: $spacing-xl;
+  margin-block: $spacing-lg;
+
+  @include tablet {
+    padding: $spacing-lg;
+  }
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}

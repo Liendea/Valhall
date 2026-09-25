@@ -24,17 +24,19 @@ $border-radius-md: 10px;
 $border-radius-lg: 50px;
 
 // Fontstorlekar Desktop
-$hero: 150px;
-$subhero: 120px;
-$section-title: 64px;
-$section-headline: 40px;
-$section-subheadline: 40px;
-$body-text-sm: 14px;
-$body-text-md: 24px;
+$hero: 120px; //hero
+$subhero: 100px; // footer
+$section-title: 32px; // section titel (vit)
+$section-subtitle: 20px; // section subtitel (mörkgrå)
+$text-headline: 20px; // rubrik tex tränar namn, fråga i faq (vit)
 
 // Fontstorlekar Mobil
 $mobile-hero: 32px;
 $mobile-subhero: 26px;
 $mobile-section-title: 24px;
-$mobile-section-headline: 16px;
-$mobile-section-subheadline: 16px;
+$mobile-section-subtitle: 18px;
+$mobile-text-headline: 18px;
+
+// Bodytext samma för båda
+$body-text-sm: 14px;
+$body-text-md: 16px;

@@ -1,0 +1,42 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.sectionHeader {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: $spacing-xl;
+  margin-block: $spacing-md;
+
+  @include tablet {
+    padding: $spacing-lg;
+  }
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+
+  .sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    .arrow {
+      width: clamp(1rem, 5vw, 2rem);
+    }
+  }
+  .sectionSubtitle {
+    margin-top: $spacing-sm;
+    width: 50%;
+    margin-bottom: $spacing-xl;
+
+    @include tablet {
+      width: 60%;
+    }
+    @include mobile {
+      width: 80%;
+    }
+  }
+}

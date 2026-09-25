@@ -1,0 +1,26 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.CardSection {
+  display: flex;
+  flex-direction: row;
+  gap: $spacing-md;
+  padding: $spacing-xl;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-block: $spacing-lg;
+
+  @include tablet {
+    padding: $spacing-lg;
+    justify-content: flex-start;
+  }
+
+  @include mobile {
+    padding: $spacing-md;
+    justify-content: center;
+  }
+
+  hr {
+    border: 0.5 solid $color-dark-gray;
+  }
+}

@@ -1,0 +1,56 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-lg;
+  width: 100%;
+
+  @include tablet {
+    display: none;
+  }
+
+  &.open {
+    @include tablet {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      background-color: $color-bg;
+      height: 100vh;
+    }
+  }
+
+  .navigationLinks {
+    justify-content: center;
+    flex: 1;
+    display: flex;
+    gap: $spacing-lg;
+
+    hr {
+      display: none;
+    }
+    @include tablet {
+      flex-direction: column;
+      align-items: center;
+      gap: $spacing-xl;
+      flex: 0;
+      margin-block: 4rem;
+      text-transform: uppercase;
+      width: 100%;
+      gap: $spacing-lg;
+
+      hr {
+        display: block;
+        border: 0.5px solid $color-dark-gray;
+      }
+
+      a {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  }
+}

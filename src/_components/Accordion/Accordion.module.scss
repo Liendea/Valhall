@@ -1,0 +1,107 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid $color-dark-gray;
+}
+
+.item {
+  border-bottom: 1px solid $color-dark-gray;
+  // Låter block-size animeras mellan 0 och auto (Chrome/Edge).
+  // Övriga webbläsare öppnar/stänger direkt utan animation.
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::details-content {
+      transition: none;
+    }
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-md 0;
+  cursor: pointer;
+  list-style: none; // döljer standard-pilen (Firefox/Chrome)
+
+  &::-webkit-details-marker {
+    display: none; // döljer standard-pilen (Safari)
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 4px;
+  }
+
+  @include mobile {
+    padding: $spacing-md 0;
+  }
+}
+
+.title {
+  color: $color-text;
+  transition: color 0.2s ease;
+
+  .item[open] &,
+  .summary:hover & {
+    color: $color-primary;
+  }
+}
+
+// Plus som blir minus när raden är öppen
+.icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+    transform: translateY(-50%);
+    transition: transform 0.3s ease;
+  }
+
+  &::after {
+    transform: translateY(-50%) rotate(90deg);
+  }
+
+  .item[open] &::after {
+    transform: translateY(-50%) rotate(0deg);
+  }
+}
+
+.text {
+  padding-bottom: $spacing-lg;
+  max-width: 70ch;
+  white-space: pre-line; // radbrytningar från Sanity
+  color: $color-medium-gray;
+
+  @include mobile {
+    padding-bottom: $spacing-md;
+  }
+}

@@ -1,0 +1,26 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.card {
+  border-radius: $border-radius-sm;
+  border: 1px solid $color-dark-gray;
+  width: clamp(300px, 20%, 600px);
+  padding: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: $spacing-md;
+
+  h4 {
+    color: $color-medium-gray;
+  }
+  p {
+    color: $color-dark-gray;
+  }
+
+  button {
+    margin-left: auto;
+    margin-top: auto;
+  }
+}

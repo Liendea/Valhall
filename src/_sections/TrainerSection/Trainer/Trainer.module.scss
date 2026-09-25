@@ -1,0 +1,125 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.trainer {
+  flex: auto;
+  max-height: 450px;
+  max-width: 376px;
+  display: flex;
+  flex-direction: column;
+
+  cursor: pointer;
+  border: 1px solid $color-dark-gray;
+  border-radius: $border-radius-sm;
+  padding: $spacing-md;
+  padding-bottom: 0;
+  padding-right: 0;
+  overflow: hidden;
+
+  .trainerName {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding-bottom: $spacing-sm;
+
+    margin-right: $spacing-md;
+    border-bottom: 1px solid $color-dark-gray;
+
+    .index {
+      color: $color-primary;
+    }
+
+    .flexRow {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+      gap: $spacing-sm;
+
+      p {
+        color: $color-medium-gray;
+      }
+    }
+  }
+
+  .flexRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 100%;
+  }
+
+  .classes {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    text-transform: Uppercase;
+    color: $color-dark-gray;
+    font-weight: 300;
+    list-style: none;
+    margin-top: $spacing-sm;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+    }
+
+    .dot {
+      flex-shrink: 0;
+      color: $color-dark-gray;
+      margin-left: $spacing-sm;
+
+      @include mobile {
+        display: none;
+      }
+    }
+
+    @include mobile {
+      flex-wrap: wrap;
+    }
+  }
+
+  .trainerImg {
+    width: 100%;
+    max-width: 300px;
+    padding-top: $spacing-sm;
+    margin-top: auto;
+    margin-left: auto;
+
+    @include mobile {
+      width: 70%;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.4s ease;
+
+      // Bara svartvitt där hover finns (mus/styrplatta).
+      // Touchskärmar visar färg direkt.
+      @media (hover: hover) {
+        filter: grayscale(1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    .placeholder {
+      width: 100%;
+      object-fit: cover;
+      opacity: 0.4;
+    }
+  }
+  // Hela tränarkortet triggar, inte bara bilden.
+  // :focus-within ger samma effekt för tangentbordsnavigering.
+  &:hover {
+    .trainerImg img {
+      filter: grayscale(0);
+    }
+  }
+}

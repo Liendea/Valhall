@@ -1,0 +1,21 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.trainerSection {
+  width: 100%;
+  padding: $spacing-xl;
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: $spacing-lg;
+  margin-block: $spacing-lg;
+
+  @include tablet {
+    padding: $spacing-lg;
+  }
+
+  @include mobile {
+    padding: $spacing-md;
+    justify-content: center;
+  }
+}

@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
-import "@/styles/globals.scss";
-import { Header } from "@/sections/Header";
-import { Footer } from "@/sections/Footer";
 
 const schibstedGrotesk = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -20,11 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${schibstedGrotesk.variable} h-full antialiased`}
     >
-      <body>
-        <Header />
-        {children}
-        <Footer />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
