@@ -12,7 +12,7 @@ export const Hero = ({ data }: HeroSectionProps) => {
       <section className={styles.hero}>
         <div className={styles.heroImage}>
           <Image
-            src="/logos/logo.svg"
+            src="/logos/Logo.svg"
             alt="Valhall Logo"
             className={styles.logo}
             width={200}

@@ -1,10 +1,11 @@
 @use "@/styles/variables" as *;
 @use "@/styles/mixins" as *;
 
+// Tränarkort
 .trainer {
   flex: auto;
   max-height: 450px;
-  max-width: 376px;
+  max-width: 450px;
   display: flex;
   flex-direction: column;
 
@@ -15,6 +16,7 @@
   padding-right: 0;
   overflow: hidden;
 
+  // Index, Namn och "egenskap" på samma rad, med en linje under.
   .trainerName {
     display: flex;
     gap: 1rem;
@@ -27,7 +29,7 @@
     .index {
       color: $color-primary;
     }
-
+    // Egenskap och ikon
     .flexRow {
       display: flex;
       align-items: center;
@@ -46,7 +48,7 @@
     align-items: flex-start;
     height: 100%;
   }
-
+  // Tränarens pass
   .classes {
     width: 100%;
     display: flex;
@@ -62,15 +64,9 @@
       display: flex;
       align-items: center;
       gap: $spacing-sm;
-    }
-
-    .dot {
-      flex-shrink: 0;
-      color: $color-dark-gray;
-      margin-left: $spacing-sm;
 
       @include mobile {
-        display: none;
+        font-size: $body-text-sm;
       }
     }
 

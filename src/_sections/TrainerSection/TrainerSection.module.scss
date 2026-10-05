@@ -7,7 +7,7 @@
   display: flex;
   flex-wrap: wrap;
 
-  gap: $spacing-lg;
+  gap: $spacing-md;
   margin-block: $spacing-lg;
 
   @include tablet {

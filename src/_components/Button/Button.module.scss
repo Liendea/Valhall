@@ -21,4 +21,14 @@
 
 .Button.simple {
   border: none;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-bg;
+
+  &:hover {
+    color: $color-primary;
+    background-color: transparent;
+    border: 1px solid $color-bg;
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid $color-primary;
+  }
 }
