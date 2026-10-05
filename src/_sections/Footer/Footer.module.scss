@@ -16,15 +16,37 @@
 
   .topSectionLeft {
     display: flex;
-    flex: 1;
     flex-direction: column;
     gap: $spacing-sm;
+    flex: 1;
 
     padding: $spacing-md $spacing-lg;
     border-right: 1px solid $color-dark-gray;
 
     @include tablet {
       padding: $spacing-md $spacing-md;
+      border-right: none;
+    }
+
+    .footerLogos {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      justify-content: space-between;
+      gap: $spacing-lg;
+
+      @include mobile {
+        flex-direction: row-reverse;
+      }
+    }
+    .footerLogo {
+      width: 100%;
+      height: 100%;
+    }
+
+    .vegvisir {
+      max-width: 20%;
     }
   }
 
@@ -52,7 +74,8 @@
       }
 
       @include tablet {
-        border: 1px solid $color-dark-gray;
+        border: none;
+        border-top: 2px solid $color-dark-gray;
       }
 
       @include mobile {
@@ -61,6 +84,12 @@
 
       > div {
         padding: $spacing-sm $spacing-md;
+      }
+    }
+
+    @include tablet {
+      .leftFlex {
+        border-right: 2px solid $color-dark-gray;
       }
     }
 
@@ -141,8 +170,5 @@
       justify-content: center;
       align-items: flex-start;
     }
-  }
-  .logo {
-    margin-left: auto;
   }
 }

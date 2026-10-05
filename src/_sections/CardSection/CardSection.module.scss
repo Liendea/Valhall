@@ -4,6 +4,7 @@
 .CardSection {
   display: flex;
   flex-direction: row;
+  justify-content: flex-start;
   gap: $spacing-md;
   padding: $spacing-xl;
   flex-wrap: wrap;

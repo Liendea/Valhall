@@ -8,11 +8,29 @@ export const Footer = () => {
       <footer className={styles.footer}>
         <hr />
         <div className={styles.topSection}>
+          {/* Vänsta sidan (Logotyper) */}
           <div className={styles.topSectionLeft}>
-            <p>Välkommen till föreningen</p>
-            <h2>Kontakta klubben</h2>
+            <h4>Välkommen till föreningen</h4>
+            <div className={styles.footerLogos}>
+              <Image
+                src="/logos/ValhallLogo.svg"
+                width={500}
+                height={300}
+                alt="logo"
+                className={styles.footerLogo}
+              />
+              <Image
+                src="/logos/Logo_small.svg"
+                alt="Valhall Logo"
+                className={styles.vegvisir}
+                width={100}
+                height={100}
+              />
+            </div>
           </div>
+          {/* Högra sidan (Kontakt, location, tider, följs oss)*/}
           <div className={styles.topSectionRight}>
+            {/* Vänster flexItem (Kontakt + tider) */}
             <div className={styles.leftFlex}>
               <div>
                 <h4>Kontakt</h4>
@@ -44,7 +62,7 @@ export const Footer = () => {
                 </div>
               </div>
             </div>
-
+            {/* Höger  flexItem (Location + FöljOss) */}
             <div className={styles.rightFlex}>
               <div>
                 <h4>Location</h4>
@@ -89,7 +107,8 @@ export const Footer = () => {
           </div>
         </div>
         <hr />
-        {/*Bottom section*/}
+
+        {/* Bottom section */}
         <div className={styles.bottomSection}>
           <div className={styles.linkSection}>
             <div className={styles.links}>
@@ -111,13 +130,6 @@ export const Footer = () => {
               <Link href="#klasser">Klasser</Link>
             </div>
           </div>
-          <Image
-            src="/logos/Logo_small.svg"
-            alt="Valhall Logo"
-            className={styles.logo}
-            width={100}
-            height={100}
-          />
         </div>
       </footer>
     </>

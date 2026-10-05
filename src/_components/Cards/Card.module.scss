@@ -2,25 +2,39 @@
 @use "@/styles/mixins" as *;
 
 .card {
-  border-radius: $border-radius-sm;
-  border: 1px solid $color-dark-gray;
-  width: clamp(300px, 20%, 600px);
-  padding: $spacing-md;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: flex-start;
+  width: clamp(350px, 20%, 700px);
+
+  cursor: pointer;
+  border-radius: $border-radius-sm;
+  border: 1px solid $color-dark-gray;
+
+  padding: $spacing-md $spacing-lg;
   gap: $spacing-md;
 
-  h4 {
-    color: $color-medium-gray;
+  h3 {
+    color: rgba(255, 255, 255, 0.178);
   }
   p {
     color: $color-dark-gray;
   }
 
+  .cardHeader {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: $spacing-lg;
+  }
   button {
     margin-left: auto;
     margin-top: auto;
+  }
+  &:hover {
+    border: 1px solid white;
   }
 }

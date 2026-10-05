@@ -6,6 +6,7 @@ import { Card } from "@/_components/Cards/Card";
 import { Hero } from "@/_sections/Hero";
 import { AccordionSection } from "@/_sections/AccordionSection";
 import { TrainerSection } from "@/_sections/TrainerSection";
+import { ScheduleSection } from "@/_sections/ScheduleSection";
 
 export default async function Home() {
   const { data } = await sanityFetch({ query: homePageQuery });

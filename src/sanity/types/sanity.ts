@@ -1,4 +1,5 @@
 import type { SanityImageSource } from "@sanity/image-url";
+import type { WeekdayField } from "@/sanity/lib/weekdays";
 
 export type SectionHeader = {
   title: string;
@@ -66,19 +67,48 @@ export interface PricingSection extends SectionHeader {
   products: PricingCard[];
 }
 
-export type ScheduleClass = {
+export type ClassType = {
   _id: string;
-  className: string;
-  day: string;
-  startTime?: string;
-  endTime?: string;
-  trainer?: { name: string };
+  name: string;
+  level?: string;
+};
+
+export type SessionTrainer = {
+  _id: string;
+  name: string;
+};
+
+type SessionBase = {
+  _key: string;
+  startTime: string;
+  endTime: string;
+  // null om passet pekar på en klasstyp som tagits bort/avpublicerats
+  classType: ClassType | null;
+  trainers?: SessionTrainer[] | null;
+};
+
+// Ordinarie pass — upprepas varje vecka
+export type ScheduleSession = SessionBase & {
+  cancellations?: { _key: string; date: string; reason?: string }[] | null;
+};
+
+// Engångspass på ett specifikt datum
+export type ExtraSession = SessionBase & {
+  date: string;
+  note?: string;
+};
+
+export type WeeklySchedule = {
+  [Day in WeekdayField]?: ScheduleSession[] | null;
+} & {
+  closedDays?: { _key: string; date: string; reason?: string }[] | null;
+  extraSessions?: ExtraSession[] | null;
 };
 
 export interface ScheduleSection extends SectionHeader {
   _type: "scheduleSection";
   _key: string;
-  classes: ScheduleClass[];
+  schedule: WeeklySchedule | null;
 }
 
 export type PageSection =

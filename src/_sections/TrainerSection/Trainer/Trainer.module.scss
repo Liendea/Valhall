@@ -8,7 +8,6 @@
   display: flex;
   flex-direction: column;
 
-  cursor: pointer;
   border: 1px solid $color-dark-gray;
   border-radius: $border-radius-sm;
   padding: $spacing-md;
@@ -118,6 +117,8 @@
   // Hela tränarkortet triggar, inte bara bilden.
   // :focus-within ger samma effekt för tangentbordsnavigering.
   &:hover {
+    border: 1px solid white;
+
     .trainerImg img {
       filter: grayscale(0);
     }

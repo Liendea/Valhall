@@ -22,10 +22,18 @@ export const Card = ({
 }: CardProps) => {
   return (
     <div className={styles.card}>
-      {price && <h4>{price}:-</h4>}
-      {index && <h4>0{index}</h4>}
+      {index && (
+        <>
+          <h3>0{index}</h3> <h5>{headline}</h5>{" "}
+        </>
+      )}
 
-      <h5>{headline}</h5>
+      {price && (
+        <div className={styles.cardHeader}>
+          <h5>{price}:-</h5>
+          <h5>{headline}</h5>
+        </div>
+      )}
       <hr />
       {text && <p>{text}</p>}
       <Button text={buttonText} onClick={() => {}} variant={buttonVariant} />

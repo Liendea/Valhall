@@ -16,8 +16,9 @@ export default defineType({
       name: "classes",
       title: "Träningspass",
       type: "array",
-      of: [defineArrayMember({ type: "string" })],
-      options: { layout: "tags" },
+      description: "Passen tränaren kan hålla. Välj bland Träningspass.",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "classType" }] })],
+      validation: (Rule) => Rule.unique(),
     }),
   ],
   preview: {

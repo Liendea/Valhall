@@ -3,7 +3,7 @@ import { defineArrayMember, defineField, defineType } from 'sanity'
 import { sectionHeaderFields } from './shared/sectionHeaderFields'
 
 // Refererar `trainer`-dokument snarare än att embedda — samma tränare kan
-// dyka upp i både trainerSection och scheduleClass, och ska redigeras på
+// dyka upp i både trainerSection och i schemat (weeklySchedule), och ska redigeras på
 // ett ställe.
 
 export default defineType({

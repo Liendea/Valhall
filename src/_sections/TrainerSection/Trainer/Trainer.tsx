@@ -28,15 +28,11 @@ export const TrainerItem = ({ items }: TrainerProps) => {
             {/* Specs */}
 
             {!!trainer.classes?.length && (
-              <>
-                <ul className={styles.classes}>
-                  {trainer.classes.map((s, i) => (
-                    <>
-                      <li key={s}>- {s}</li>
-                    </>
-                  ))}
-                </ul>
-              </>
+              <ul className={styles.classes}>
+                {trainer.classes.map((s) => (
+                  <li key={s}>→ {s}</li>
+                ))}
+              </ul>
             )}
 
             {/* Bild */}

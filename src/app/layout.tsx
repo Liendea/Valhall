@@ -1,8 +1,19 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 
-const schibstedGrotesk = Schibsted_Grotesk({
-  subsets: ["latin"],
+const schibstedGrotesk = localFont({
+  src: [
+    {
+      path: "../fonts/SchibstedGrotesk-VariableFont_wght.woff",
+      style: "normal",
+    },
+    {
+      path: "../fonts/SchibstedGrotesk-Italic-VariableFont_wght.woff",
+      style: "italic",
+    },
+  ],
+  weight: "400 900",
+  display: "swap",
   variable: "--font-schibsted-grotesk",
 });
 

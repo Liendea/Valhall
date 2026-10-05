@@ -1,5 +1,23 @@
 import { groq } from "next-sanity";
 
+// Delas av ordinarie pass och extrapass.
+const session = `_key, startTime, endTime, classType->{ _id, name, level }, trainers[]->{ _id, name }`;
+const recurring = `${session}, cancellations[]{ _key, date, reason }`;
+
+// Schemat är en singleton — hämtas direkt i stället för via referens.
+// Sortering och inställda/extra pass räknas ut i buildWeek() på frontend.
+const weeklyScheduleProjection = `*[_type == "weeklySchedule"][0]{
+  monday[]{ ${recurring} },
+  tuesday[]{ ${recurring} },
+  wednesday[]{ ${recurring} },
+  thursday[]{ ${recurring} },
+  friday[]{ ${recurring} },
+  saturday[]{ ${recurring} },
+  sunday[]{ ${recurring} },
+  closedDays[]{ _key, date, reason },
+  extraSessions[]{ ${session}, date, note }
+}`;
+
 // Hämtar hela pageBuilder i ett svep. Dereferensen sker bara villkorligt
 // per section-typ (`_type == "x" => {...}`) — annars får varje sektion bara
 // råa referens-pekare (_ref) istället för det faktiska innehållet.
@@ -7,7 +25,7 @@ import { groq } from "next-sanity";
 // aboutSection och accordionSection behöver ingen egen gren här: `cards`/`items`
 // är embeddade objekt (inte referenser), så `...` returnerar dem redan i
 // sin helhet. Bara sektioner som REFERERAR andra dokument (trainer,
-// membershipProduct, scheduleClass) behöver en villkorlig `->`-dereferens.
+// membershipProduct, classType) behöver en villkorlig `->`-dereferens.
 export const homePageQuery = groq`
 *[_type == "homePage"][0]{
   heroTitle,
@@ -16,7 +34,7 @@ export const homePageQuery = groq`
   pageBuilder[]{
     ...,
     _type == "trainerSection" => {
-      trainers[]->{ _id, name, photo, bio, classes }
+      trainers[]->{ _id, name, photo, bio, "classes": classes[]->name }
     },
     _type == "pricingSection" => {
       products[]{
@@ -27,7 +45,7 @@ export const homePageQuery = groq`
       }
     },
     _type == "scheduleSection" => {
-      classes[]->{ _id, className, day, startTime, endTime, trainer->{name} }
+      "schedule": ${weeklyScheduleProjection}
     }
   }
 }
