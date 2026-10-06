@@ -75,7 +75,14 @@ export default async function Home() {
               />
             );
           case "scheduleSection":
-            return <ScheduleSection key={section._key} data={section} />;
+            return (
+              <ScheduleSection
+                key={section._key}
+                title={section.title}
+                subtitle={section.subtitle}
+                data={section}
+              />
+            );
 
           default:
             return null;

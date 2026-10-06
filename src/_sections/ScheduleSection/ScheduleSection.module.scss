@@ -1,2 +1,116 @@
 @use "@/styles/variables" as *;
 @use "@/styles/mixins" as *;
+
+.scheduleSection {
+  width: 100%;
+  padding: $spacing-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+
+  @include tablet {
+    padding: $spacing-lg;
+  }
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+
+  .scheduleDay {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    border-top: 1px solid $color-dark-gray;
+    padding: $spacing-md;
+
+    .noSessions {
+      text-transform: uppercase;
+      font-size: $body-text-md;
+    }
+
+    .dayHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: $spacing-lg;
+
+      width: 100%;
+    }
+
+    h4 {
+      color: $color-primary;
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+
+    h5 {
+      border: 1px solid $color-primary;
+      padding: $spacing-sm $spacing-md;
+      border-radius: $border-radius-lg;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+      width: 100%;
+
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+
+        @include mobile {
+          font-size: $body-text-md;
+          align-items: flex-start;
+        }
+
+        p {
+          color: $color-dark-gray;
+          font-weight: 300;
+          font-size: $body-text-md;
+
+          @include mobile {
+            font-size: $body-text-md;
+          }
+        }
+
+        .sessionTime {
+          color: $color-text;
+          font-size: $body-text-md;
+          width: 40%;
+          flex-shrink: 0;
+        }
+
+        .sessionInfo {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 60%;
+          flex-shrink: 1;
+
+          @include mobile {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: $spacing-sm;
+          }
+
+          .sessionName {
+            text-transform: uppercase;
+            color: $color-text;
+            text-align: left;
+          }
+          .sessionTrainer {
+            color: $color-dark-gray;
+          }
+        }
+      }
+    }
+  }
+}

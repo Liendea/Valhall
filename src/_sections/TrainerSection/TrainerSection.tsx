@@ -22,6 +22,7 @@ export const TrainerSection = ({
       <section className={styles.trainerSection}>
         <TrainerItem items={items} />
       </section>
+      <hr />
     </>
   );
 };
