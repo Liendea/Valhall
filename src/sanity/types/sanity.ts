@@ -34,6 +34,7 @@ export type Card = {
   _key: string;
   title: string;
   body?: string;
+  price?: number;
   // Saknas (eller ignoreras) när buttonVariant är "none"
   buttonText?: string | null;
   buttonVariant: "simple" | "primary" | "none";
