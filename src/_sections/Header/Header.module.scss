@@ -7,6 +7,24 @@
   align-items: center;
   width: 100%;
   padding: $spacing-sm $spacing-md;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: $color-bg;
+  box-shadow: 0 30px 30px $color-bg;
+  transition: transform 0.3s ease;
+
+  // Scroll nedåt: glider upp ur bild men ligger kvar som sticky, så den kan
+  // glida tillbaka direkt vid scroll uppåt (se Header.tsx).
+  &.hidden {
+    transform: translateY(-100%);
+    // Skuggan sticker annars ner under kanten fast headern är dold
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 
   @include tablet {
     flex-direction: column;

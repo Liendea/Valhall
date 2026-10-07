@@ -9,19 +9,41 @@
   padding: $spacing-xl;
   flex-wrap: wrap;
   width: 100%;
-  margin-block: $spacing-lg;
+  margin-block: $spacing-xl;
 
   @include tablet {
     padding: $spacing-lg;
     justify-content: flex-start;
   }
 
+  // Mobil: korten ligger på en rad och sveps i sidled med snap, samma
+  // teknik som ImageCarousel.
   @include mobile {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: $spacing-md;
+    // Sidomarginalen ligger som padding på scrollytan, så korten kan
+    // scrolla ut till skärmkanten. scroll-padding gör att snap stannar
+    // vid marginalen i stället för mot kanten.
     padding: $spacing-md;
-    justify-content: center;
-  }
+    scroll-padding-inline: $spacing-md;
+    scrollbar-width: none;
 
-  hr {
-    border: 0.5 solid $color-dark-gray;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // Varje kort tar 85 % av bredden, så att en skymt av nästa kort visar
+    // att det går att svepa. Utan flex-shrink: 0 trycks alla kort ihop för
+    // att få plats på raden.
+    > * {
+      flex: 0 0 85%;
+      scroll-snap-align: start;
+    }
+
+    hr {
+      border: 0.5 solid $color-dark-gray;
+    }
   }
 }

@@ -7,18 +7,21 @@ import { Day } from "./components/Day";
 type ScheduleSectionProps = {
   title: string;
   subtitle?: string;
+  anchor?: string | null;
   data: ScheduleSectionData;
 };
 
 export const ScheduleSection = ({
   title,
   subtitle,
+  anchor,
   data,
 }: ScheduleSectionProps) => {
   const week = buildWeek(data.schedule);
   return (
     <>
-      <SectionHeader title={title} subtitle={subtitle} />
+      <hr />
+      <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
       <section className={styles.scheduleSection}>
         {/* VECKO DAG*/}
         {week.map((day) => (

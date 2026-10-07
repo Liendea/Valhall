@@ -17,4 +17,19 @@ export const sectionHeaderFields = [
     type: 'text',
     rows: 2,
   }),
+  // Ankaret blir sektionens id på sidan (#om-klubben) och är det som
+  // navLinks i siteSettings pekar på. Valfritt — en sektion utan ankare
+  // går bara inte att länka till från menyn.
+  defineField({
+    name: 'anchor',
+    title: 'Anchor (for menu links)',
+    type: 'slug',
+    description: 'Krävs bara om sektionen ska gå att länka till från menyn.',
+    options: {
+      source: (_doc, context) => (context.parent as { title?: string })?.title ?? '',
+      // Unikheten kontrolleras på pageBuilder-arrayen i homePage — standard-
+      // kontrollen jämför mellan dokument, inte mellan sektioner på samma sida.
+      isUnique: () => true,
+    },
+  }),
 ]

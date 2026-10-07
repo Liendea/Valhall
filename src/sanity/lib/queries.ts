@@ -31,8 +31,10 @@ export const homePageQuery = groq`
   heroTitle,
   heroSubtitle,
   heroImage,
+  heroButtons[]{ _key, label, variant, linkType, target, href },
   pageBuilder[]{
     ...,
+    "anchor": anchor.current,
     _type == "trainerSection" => {
       trainers[]->{ _id, name, photo, bio, "classes": classes[]->name }
     },
@@ -53,7 +55,7 @@ export const homePageQuery = groq`
 
 export const siteSettingsQuery = groq`
 *[_type == "siteSettings"][0]{
-  siteName, logo, navLinks, swishNumber, openingHours, socialLinks,
+  siteName, logo, navLinks[]{ _key, label, target }, swishNumber, openingHours, socialLinks,
   contactEmail, contactPhone, address
 }
 `;

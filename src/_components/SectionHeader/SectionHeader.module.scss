@@ -2,6 +2,9 @@
 @use "@/styles/mixins" as *;
 
 .sectionHeader {
+  // Luft ovanför när man hoppar hit via en menylänk, så att den sticky
+  // headern inte hamnar tätt inpå rubriken
+  scroll-margin-top: $spacing-lg;
   width: 100%;
   display: flex;
   flex-direction: column;

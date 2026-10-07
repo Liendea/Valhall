@@ -4,26 +4,30 @@
 .card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: flex-start;
   width: clamp(350px, 20%, 700px);
-  height: 350px;
-
+  height: 400px;
   cursor: pointer;
-  border-radius: $border-radius-sm;
+  border-radius: $border-radius-md;
   border: 1px solid $color-dark-gray;
-
   padding: $spacing-lg;
   gap: $spacing-md;
 
   @include mobile {
-    min-height: 300;
+    width: 100%;
   }
+
   h3 {
-    color: rgba(255, 255, 255, 0.178);
+    color: $color-primary;
+    font-size: 8rem;
+    opacity: 0.1;
+    margin-top: auto;
+    margin-left: auto;
+
+    line-height: 0.7;
   }
   p {
-    color: $color-dark-gray;
+    color: $color-light-gray;
   }
 
   .cardHeader {
@@ -31,7 +35,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-direction: row-reverse;
     gap: $spacing-lg;
   }
   button {

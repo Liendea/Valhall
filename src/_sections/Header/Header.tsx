@@ -3,10 +3,19 @@
 import styles from "./Header.module.scss";
 import Image from "next/image";
 import { Navigation } from "../Navigation/Navigation";
+import type { NavLink } from "@/sanity/types/sanity";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export const Header = () => {
+// Så här många pixlar måste man scrolla åt ett håll innan headern reagerar
+// — annars fladdrar den vid små rörelser (t.ex. tumme på mobil).
+const SCROLL_THRESHOLD = 8;
+
+type HeaderProps = {
+  navLinks: NavLink[];
+};
+
+export const Header = ({ navLinks }: HeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   // Låser bakgrundsscroll medan fullskärmsmenyn är öppen (mobil).
@@ -15,8 +24,35 @@ export const Header = () => {
     return () => document.body.classList.remove("no-scroll");
   }, [isOpen]);
 
+  // Döljer headern vid scroll nedåt och visar den igen så fort man scrollar
+  // uppåt. Alltid synlig högst upp på sidan.
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY.current;
+      if (Math.abs(delta) < SCROLL_THRESHOLD) return;
+
+      // currentY > 0 i villkoret: iOS "studsar" till negativa värden i toppen
+      setIsHidden(delta > 0 && currentY > 0);
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // En öppen meny ska aldrig kunna glida ut ur bild.
+  const hideHeader = isHidden && !isOpen;
+
   return (
-    <header className={styles.header}>
+    <header
+      className={`${styles.header} ${hideHeader ? styles.hidden : ""}`}
+    >
       <div className={styles.flexRow}>
         <Image
           src="/logos/ValhallLogo.svg"
@@ -38,7 +74,11 @@ export const Header = () => {
         </button>
       </div>
 
-      <Navigation isOpen={isOpen} setIsOpen={setIsOpen} />
+      <Navigation
+        links={navLinks}
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+      />
     </header>
   );
 };

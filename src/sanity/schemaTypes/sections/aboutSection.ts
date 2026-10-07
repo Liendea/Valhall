@@ -2,63 +2,49 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 import { sectionHeaderFields } from "./shared/sectionHeaderFields";
 
-// "Om klubben"-sektionen — de fyra korten
-// (Vegvisir / Klubben / Thaiboxning / Glädje mod & respekt).
-// Korten embeddas — de återanvänds aldrig utanför sin sektion.
+// "Om klubben"-sektionen. Fungerar som en liten page builder: under
+// sektionsrubriken lägger redaktören block i valfri ordning. En ny blocktyp
+// (t.ex. tabell) läggs till som ett objekt i objects/ och en rad i `of` här,
+// plus ett case i AboutSection.tsx.
 
 export default defineType({
   name: "aboutSection",
-  title: "Cards",
+  title: "About Section",
   type: "object",
   fields: [
     ...sectionHeaderFields,
     defineField({
-      name: "cards",
-      title: "Om föreningen",
+      name: "content",
+      title: "Innehåll",
       type: "array",
       of: [
-        defineArrayMember({
-          type: "object",
-          name: "card",
-          fields: [
-            defineField({
-              name: "title",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            }),
-            defineField({ name: "body", type: "text", rows: 3 }),
-            defineField({
-              name: "buttonText",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            }),
-            defineField({
-              name: "buttonVariant",
-              title: "Button variant",
-              type: "string",
-              options: {
-                list: [
-                  { title: "Simple", value: "simple" },
-                  { title: "Primary", value: "primary" },
-                ],
-                layout: "radio",
-              },
-              initialValue: "simple",
-              validation: (Rule) => Rule.required(),
-            }),
-          ],
-
-          preview: {
-            select: { title: "title", media: "icon" },
-          },
-        }),
+        defineArrayMember({ type: "cardBlock" }),
+        defineArrayMember({ type: "textBlock" }),
+        defineArrayMember({ type: "accordionBlock" }),
+        defineArrayMember({ type: "imageCarousel" }),
       ],
+    }),
+    // ÄLDRE FÄLT — korten låg här innan `content` fanns. Visas bara om det
+    // fortfarande finns kort kvar, och frontend använder dem bara när
+    // `content` är tomt. Ta bort fältet (och fallbacken i AboutSection.tsx)
+    // när korten är flyttade till ett kortblock.
+    defineField({
+      name: "cards",
+      title: "Kort (gamla fältet)",
+      description: "Flytta korten till ett Kortblock under Innehåll och töm sedan den här listan.",
+      type: "array",
+      of: [defineArrayMember({ type: "card" })],
+      deprecated: { reason: "Ersatt av Innehåll → Kortblock" },
+      hidden: ({ value }) => !value || value.length === 0,
     }),
   ],
   preview: {
-    select: { title: "title" },
-    prepare({ title }) {
-      return { title: ` ${title || "untitled"}` };
+    select: { title: "title", content: "content" },
+    prepare({ title, content }) {
+      return {
+        title: `About: ${title || "untitled"}`,
+        subtitle: `${content?.length ?? 0} block`,
+      };
     },
   },
 });

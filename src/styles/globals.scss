@@ -70,9 +70,10 @@ h5 {
   text-transform: uppercase;
 }
 p {
-  font-size: $body-text-sm;
+  font-size: $body-text-md;
   font-weight: 100;
   color: $color-medium-gray;
+  line-height: 1.5;
 }
 
 p.uppercase {

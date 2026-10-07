@@ -8,21 +8,23 @@ import styles from "./TrainerSection.module.scss";
 type TrainerSectionProps = {
   title: string;
   subtitle?: string;
+  anchor?: string | null;
   items: Trainer[];
 };
 
 export const TrainerSection = ({
   title,
   subtitle,
+  anchor,
   items,
 }: TrainerSectionProps) => {
   return (
     <>
-      <SectionHeader title={title} subtitle={subtitle} />
+      <hr />
+      <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
       <section className={styles.trainerSection}>
         <TrainerItem items={items} />
       </section>
-      <hr />
     </>
   );
 };

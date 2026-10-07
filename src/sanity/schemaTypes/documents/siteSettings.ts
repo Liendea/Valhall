@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
+import { SectionAnchorInput } from "../../components/SectionAnchorInput";
+
 // Singleton — bara ett dokument av den här typen ska någonsin existera.
 // Enforcement sker i sanity.config.ts (Studio-strukturen), inte i schemat
 // själv (Sanity har ingen inbyggd "singleton"-flagga på schema-nivå).
@@ -20,11 +22,26 @@ export default defineType({
           type: "object",
           name: "navLink",
           fields: [
-            defineField({ name: "label", type: "string" }),
-            defineField({ name: "href", type: "string" }),
+            defineField({
+              name: "label",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            // Sparar sektionens ankare utan "#". Väljs ur de sektioner som
+            // finns på startsidan, se SectionAnchorInput.
+            defineField({
+              name: "target",
+              title: "Section",
+              type: "string",
+              components: { input: SectionAnchorInput },
+              validation: (Rule) => Rule.required(),
+            }),
           ],
           preview: {
-            select: { title: "label", subtitle: "href" },
+            select: { title: "label", subtitle: "target" },
+            prepare({ title, subtitle }) {
+              return { title, subtitle: subtitle ? `#${subtitle}` : undefined };
+            },
           },
         }),
       ],

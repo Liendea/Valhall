@@ -8,7 +8,7 @@
   justify-content: center;
   align-items: center;
 
-  margin-block: $spacing-xl;
+  height: 90vh;
 }
 
 .heroImage {
@@ -21,6 +21,24 @@
   .logo {
     width: clamp(5rem, 40vw, 20rem);
     height: auto;
+    // Tonas in vid sidladdning. `both` håller den osynlig tills animationen
+    // startar, så den blinkar inte till först.
+    animation: logoFadeIn 1.2s ease-out both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes logoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -37,6 +55,15 @@
     line-height: 110%;
     color: $color-dark-gray;
   }
+
+  @include mobile {
+    gap: $spacing-md;
+  }
+}
+
+.heroButtons {
+  display: flex;
+  gap: $spacing-lg;
 
   @include mobile {
     gap: $spacing-md;

@@ -1,0 +1,22 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.textBlock {
+  width: 100%;
+  padding: $spacing-xl;
+  padding-block: $spacing-lg;
+
+  @include tablet {
+    padding-inline: $spacing-lg;
+  }
+
+  @include mobile {
+    padding-inline: $spacing-md;
+  }
+
+  .body {
+    margin-top: $spacing-md;
+    // Håller radlängden läsbar på breda skärmar
+    max-width: 85ch;
+  }
+}

@@ -4,11 +4,17 @@ import Image from "next/image";
 type SectionHeaderProps = {
   title: string;
   subtitle?: string;
+  // Ankare för menylänkar — sitter här eftersom rubriken är sektionens topp.
+  anchor?: string | null;
 };
 
-export const SectionHeader = ({ title, subtitle }: SectionHeaderProps) => {
+export const SectionHeader = ({
+  title,
+  subtitle,
+  anchor,
+}: SectionHeaderProps) => {
   return (
-    <div className={styles.sectionHeader}>
+    <div id={anchor ?? undefined} className={styles.sectionHeader}>
       <div className={styles.sectionTitle}>
         <Image
           src="/icons/Arrow.svg"

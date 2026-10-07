@@ -10,6 +10,12 @@ import weeklySchedule from './documents/weeklySchedule'
 import accordionItem from './objects/accordionItem'
 import scheduleSession from './objects/scheduleSession'
 import extraSession from './objects/extraSession'
+import textBlock from './objects/textBlock'
+import imageCarousel from './objects/imageCarousel'
+import linkButton from './objects/linkButton'
+import card from './objects/card'
+import cardBlock from './objects/cardBlock'
+import accordionBlock from './objects/accordionBlock'
 
 import accordionSection from './sections/accordionSection'
 import aboutSection from './sections/aboutSection'
@@ -30,6 +36,12 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     accordionItem,
     scheduleSession,
     extraSession,
+    textBlock,
+    imageCarousel,
+    linkButton,
+    card,
+    cardBlock,
+    accordionBlock,
     // Sections (objects — bara använda inuti pageBuilder-arrayen, inte egna
     // toppnivådokument)
     accordionSection,

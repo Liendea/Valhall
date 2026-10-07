@@ -1,0 +1,34 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.aboutSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-lg;
+  width: 100%;
+  padding-block: $spacing-xl;
+
+  @include tablet {
+    padding-block: $spacing-lg;
+  }
+
+  @include mobile {
+    padding-block: $spacing-md;
+  }
+
+  // Samma sidopadding som AccordionSection, men mindre luft i höjdled
+  // eftersom blocket ligger inne i en sektion.
+  .accordionBlock {
+    width: 100%;
+    padding: $spacing-lg $spacing-xl;
+
+    @include tablet {
+      padding-inline: $spacing-lg;
+    }
+
+    @include mobile {
+      padding-inline: $spacing-md;
+    }
+  }
+}

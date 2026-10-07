@@ -1,0 +1,28 @@
+@use "@/styles/variables" as *;
+
+.richText {
+  // Portable Text ger riktiga stycken — nollställer ev. ärvd pre-line
+  white-space: normal;
+
+  p + p,
+  p + ul,
+  ul + p {
+    margin-top: $spacing-md;
+  }
+
+  ul {
+    padding-left: $spacing-lg;
+    color: $color-medium-gray;
+    font-weight: 100;
+  }
+
+  strong {
+    font-weight: 500;
+    color: $color-text;
+  }
+
+  a {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}

@@ -7,6 +7,11 @@
   padding: $spacing-sm $spacing-sm $spacing-sm $spacing-md;
   border-radius: $border-radius-lg;
   cursor: pointer;
+  // <button> ärver inte typsnitt av sig själv. Sätts här så att knappen ser
+  // likadan ut oavsett om den renderas som <button> eller som länk.
+  font-family: inherit;
+  font-size: $body-text-sm;
+  line-height: normal;
   text-transform: uppercase;
   display: flex;
   justify-content: space-between;

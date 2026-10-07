@@ -1,3 +1,4 @@
+import { RichText } from "@/_components/RichText";
 import type { AccordionItem } from "@/sanity/types/sanity";
 import styles from "./Accordion.module.scss";
 
@@ -22,7 +23,10 @@ export const Accordion = ({ name, items }: AccordionProps) => {
             <h4 className={styles.title}>{item.title}</h4>
             <span className={styles.icon} aria-hidden="true" />
           </summary>
-          {item.text && <p className={styles.text}>{item.text}</p>}
+
+          <div className={styles.text}>
+            <RichText value={item.body} />
+          </div>
         </details>
       ))}
     </div>
