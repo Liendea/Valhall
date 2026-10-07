@@ -91,6 +91,11 @@
       .leftFlex {
         border-right: 2px solid $color-dark-gray;
       }
+      @include mobile {
+        .leftFlex {
+          border-right: none;
+        }
+      }
     }
 
     .leftFlex div:nth-child(3) {
