@@ -39,7 +39,11 @@ export const Footer = ({ settings }: FooterProps) => {
               {/* Contact */}
               <div className={styles.contact}>
                 <h4>Kontakt</h4>
-                <p>{settings?.contactEmail}</p>
+
+                <a href={`mailto:${settings?.contactEmail}`}>
+                  <p> {settings?.contactEmail} </p>
+                </a>
+
                 <p>{settings?.contactPhone}</p>
               </div>
               {/* Öppettider */}
@@ -113,11 +117,16 @@ export const Footer = ({ settings }: FooterProps) => {
             </div>
           </div>
         </div>
-        <p className={styles.copyright}>
-          Copyright © {new Date().getFullYear()} Valhall Kampcenter. All rights
-          reserved. Valhall Kampcenter IF · Org.nr 802552-8822 · Rallarvägen 17,
-          184 40 Åkersberga · info@valhallkampcenter.se
-        </p>
+        <div className={styles.copyright}>
+          <p>
+            Valhall Kampcenter IF · Org.nr 802552-8822 · Rallarvägen 17, 184 40
+            Åkersberga · info@valhallkampcenter.se
+          </p>
+          <p>
+            Copyright © {new Date().getFullYear()} Valhall Kampcenter. All
+            rights reserved.
+          </p>
+        </div>
       </footer>
     </>
   );

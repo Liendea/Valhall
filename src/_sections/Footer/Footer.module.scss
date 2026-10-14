@@ -20,12 +20,19 @@
   }
   // Copyright text längst ner i footern
   .copyright {
-    font-size: 12px;
-    color: $color-dark-gray;
+    display: flex;
+    justify-content: space-between;
     margin: $spacing-md $spacing-lg;
 
-    @include mobile {
-      margin-top: $spacing-lg;
+    p {
+      font-size: 10px;
+      color: $color-dark-gray;
+    }
+
+    @include tablet {
+      flex-direction: column;
+      gap: $spacing-md;
+      margin: $spacing-md;
     }
   }
 
