@@ -4,7 +4,7 @@ import styles from "./Header.module.scss";
 import Image from "next/image";
 import { Navigation } from "../Navigation/Navigation";
 import type { ResolvedLink } from "@/sanity/types/sanity";
-
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 // Så här många pixlar måste man scrolla åt ett håll innan headern reagerar
@@ -50,17 +50,18 @@ export const Header = ({ navLinks }: HeaderProps) => {
   const hideHeader = isHidden && !isOpen;
 
   return (
-    <header
-      className={`${styles.header} ${hideHeader ? styles.hidden : ""}`}
-    >
+    <header className={`${styles.header} ${hideHeader ? styles.hidden : ""}`}>
       <div className={styles.flexRow}>
-        <Image
-          src="/logos/ValhallLogo.svg"
-          alt="Valhall Logo"
-          className={styles.logo}
-          width={150}
-          height={50}
-        />
+        <Link href="/">
+          {" "}
+          <Image
+            src="/logos/ValhallLogo.svg"
+            alt="Valhall Logo"
+            className={styles.logo}
+            width={150}
+            height={50}
+          />
+        </Link>
         <button
           type="button"
           className={`${styles["hamburger-button"]} ${isOpen ? styles.open : ""}`}
@@ -74,11 +75,7 @@ export const Header = ({ navLinks }: HeaderProps) => {
         </button>
       </div>
 
-      <Navigation
-        links={navLinks}
-        isOpen={isOpen}
-        setIsOpen={setIsOpen}
-      />
+      <Navigation links={navLinks} isOpen={isOpen} setIsOpen={setIsOpen} />
     </header>
   );
 };
