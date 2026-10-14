@@ -1,0 +1,18 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+// Sidrubriken. Sektionerna under har egen padding (se respektive komponent),
+// så samma inline-padding här håller rubriken i linje med dem.
+.header {
+  width: 100%;
+  padding: $spacing-xl;
+  padding-bottom: 0;
+
+  @include tablet {
+    padding-inline: $spacing-lg;
+  }
+
+  @include mobile {
+    padding-inline: $spacing-md;
+  }
+}

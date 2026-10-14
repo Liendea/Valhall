@@ -12,11 +12,10 @@ type TrainerProps = {
 export const TrainerItem = ({ items }: TrainerProps) => {
   return (
     <>
-      {items.map((trainer, index) => (
+      {items.map((trainer) => (
         <div key={trainer._id} className={styles.trainer}>
           {/* Nummer och Namn */}
           <div className={styles.trainerName}>
-            <h5 className={styles.index}>0{index + 1}</h5>
             <h5>{trainer.name}</h5>
             <div className={styles.flexRow}>
               <Image src="/icons/Star.svg" alt="Star" width={15} height={15} />
@@ -30,7 +29,7 @@ export const TrainerItem = ({ items }: TrainerProps) => {
             {!!trainer.classes?.length && (
               <ul className={styles.classes}>
                 {trainer.classes.map((s) => (
-                  <li key={s}>→ {s}</li>
+                  <li key={s}>{s}</li>
                 ))}
               </ul>
             )}

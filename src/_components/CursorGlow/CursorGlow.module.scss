@@ -1,0 +1,35 @@
+@use "@/styles/variables" as *;
+
+.glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  // Klick ska gå igenom till innehållet under
+  pointer-events: none;
+  // Över headern (1000)
+  z-index: 1100;
+
+  background: radial-gradient(
+    circle,
+    rgba($color-primary, 0.1) 0%,
+    rgba($color-primary, 0.09) 5%,
+    transparent 70%
+  );
+  // Lyser upp underlaget i stället för att lägga en färghinna över det
+  mix-blend-mode: screen;
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+
+  &[data-visible="true"] {
+    opacity: 1;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    display: none;
+  }
+}

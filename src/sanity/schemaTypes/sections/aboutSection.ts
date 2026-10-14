@@ -22,27 +22,15 @@ export default defineType({
         defineArrayMember({ type: "textBlock" }),
         defineArrayMember({ type: "accordionBlock" }),
         defineArrayMember({ type: "imageCarousel" }),
+        defineArrayMember({ type: "buttonBlock" }),
       ],
-    }),
-    // ÄLDRE FÄLT — korten låg här innan `content` fanns. Visas bara om det
-    // fortfarande finns kort kvar, och frontend använder dem bara när
-    // `content` är tomt. Ta bort fältet (och fallbacken i AboutSection.tsx)
-    // när korten är flyttade till ett kortblock.
-    defineField({
-      name: "cards",
-      title: "Kort (gamla fältet)",
-      description: "Flytta korten till ett Kortblock under Innehåll och töm sedan den här listan.",
-      type: "array",
-      of: [defineArrayMember({ type: "card" })],
-      deprecated: { reason: "Ersatt av Innehåll → Kortblock" },
-      hidden: ({ value }) => !value || value.length === 0,
     }),
   ],
   preview: {
     select: { title: "title", content: "content" },
     prepare({ title, content }) {
       return {
-        title: `About: ${title || "untitled"}`,
+        title: `Sektion - ${title || "untitled"}`,
         subtitle: `${content?.length ?? 0} block`,
       };
     },

@@ -28,6 +28,9 @@
 
     .arrow {
       width: clamp(1rem, 5vw, 2rem);
+      height: auto;
+      flex-shrink: 0;
+      color: $color-primary;
     }
   }
   .sectionSubtitle {

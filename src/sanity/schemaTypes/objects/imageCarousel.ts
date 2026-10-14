@@ -37,11 +37,9 @@ export default defineType({
   ],
   preview: {
     select: { images: "images", media: "images.0" },
-    prepare({ images, media }) {
-      const count = images?.length ?? 0;
+    prepare({ media }) {
       return {
         title: "Bildkarusell",
-        subtitle: `${count} ${count === 1 ? "bild" : "bilder"}`,
         media,
       };
     },

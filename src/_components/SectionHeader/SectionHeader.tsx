@@ -1,5 +1,5 @@
 import styles from "./SectionHeader.module.scss";
-import Image from "next/image";
+import { SectionArrowIcon } from "../Icons/SectionArrowIcon";
 
 type SectionHeaderProps = {
   title: string;
@@ -16,13 +16,7 @@ export const SectionHeader = ({
   return (
     <div id={anchor ?? undefined} className={styles.sectionHeader}>
       <div className={styles.sectionTitle}>
-        <Image
-          src="/icons/Arrow.svg"
-          alt="Arrow right"
-          className={styles.arrow}
-          width={44}
-          height={38}
-        />
+        <SectionArrowIcon className={styles.arrow} />
         <h3>{title}</h3>
       </div>
       {subtitle && <h4 className={styles.sectionSubtitle}>{subtitle}</h4>}

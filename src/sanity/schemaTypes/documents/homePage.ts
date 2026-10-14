@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
+import { pageBuilderField } from "../sections/shared/pageBuilderField";
+
 // Singleton, precis som siteSettings. Hero ligger som fasta fält direkt på
 // dokumentet (position ändras aldrig) — pageBuilder är där redaktören kan
 // lägga till/ta bort/ordna om de rörliga sektionerna.
@@ -35,33 +37,7 @@ export default defineType({
       of: [defineArrayMember({ type: "linkButton" })],
       validation: (Rule) => Rule.max(3),
     }),
-    defineField({
-      name: "pageBuilder",
-      title: "Sections",
-      type: "array",
-      of: [
-        defineArrayMember({ type: "accordionSection" }),
-        defineArrayMember({ type: "aboutSection" }),
-        defineArrayMember({ type: "trainerSection" }),
-        defineArrayMember({ type: "pricingSection" }),
-        defineArrayMember({ type: "scheduleSection" }),
-        // Inte en sektion — saknar rubrik och ankare, se objects/textBlock.ts
-        defineArrayMember({ type: "textBlock" }),
-        defineArrayMember({ type: "imageCarousel" }),
-      ],
-      // Två sektioner med samma ankare ger två element med samma id —
-      // menylänken skulle då alltid hamna på den första.
-      validation: (Rule) =>
-        Rule.custom((sections) => {
-          const anchors = ((sections ?? []) as { anchor?: { current?: string } }[])
-            .map((section) => section.anchor?.current)
-            .filter(Boolean);
-          const duplicate = anchors.find((a, i) => anchors.indexOf(a) !== i);
-          return duplicate
-            ? `Ankaret "${duplicate}" används av flera sektioner`
-            : true;
-        }),
-    }),
+    pageBuilderField,
   ],
   preview: {
     prepare() {

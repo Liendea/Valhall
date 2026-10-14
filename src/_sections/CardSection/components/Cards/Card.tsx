@@ -26,12 +26,11 @@ export const Card = ({
       {index && (
         <>
           <div className={styles.cardHeader}>
-            <h5>{headline}</h5>{" "}
+            <h3>0{index}</h3> <h5>{headline}</h5>{" "}
           </div>
 
-          <hr />
           {text && <p>{text}</p>}
-          <h3>0{index}</h3>
+
           {buttonVariant !== "none" && buttonText && (
             <Button
               text={buttonText}
@@ -48,7 +47,7 @@ export const Card = ({
             <h5>{headline}</h5>
             <h5>{price}:-</h5>
           </div>
-          <hr />
+
           {text && <p>{text}</p>}
           {buttonVariant !== "none" && buttonText && (
             <Button

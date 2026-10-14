@@ -3,7 +3,7 @@
 import styles from "./Header.module.scss";
 import Image from "next/image";
 import { Navigation } from "../Navigation/Navigation";
-import type { NavLink } from "@/sanity/types/sanity";
+import type { ResolvedLink } from "@/sanity/types/sanity";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 const SCROLL_THRESHOLD = 8;
 
 type HeaderProps = {
-  navLinks: NavLink[];
+  navLinks: ResolvedLink[];
 };
 
 export const Header = ({ navLinks }: HeaderProps) => {

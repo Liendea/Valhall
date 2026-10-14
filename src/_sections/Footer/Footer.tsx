@@ -1,16 +1,20 @@
+import { isResolvedLink, type SiteSettings } from "@/sanity/types/sanity";
 import styles from "./Footer.module.scss";
 import Image from "next/image";
 import Link from "next/link";
 
-export const Footer = () => {
+type FooterProps = {
+  settings: SiteSettings | null;
+};
+export const Footer = ({ settings }: FooterProps) => {
   return (
     <>
       <footer className={styles.footer}>
-        <hr />
+        {/* Top section (Logotyper + (kontakt och öppetider) + (adress och socials) */}
         <div className={styles.topSection}>
-          {/* Vänsta sidan (Logotyper) */}
+          {/* Top Section Left - (Logotyper) */}
           <div className={styles.topSectionLeft}>
-            <h4>Välkommen till föreningen</h4>
+            <h3>Välkommen till föreningen</h3>
             <div className={styles.footerLogos}>
               <Image
                 src="/logos/ValhallLogo.svg"
@@ -28,79 +32,68 @@ export const Footer = () => {
               />
             </div>
           </div>
-          {/* Högra sidan (Kontakt, location, tider, följs oss)*/}
+          {/* Top Section Right - (Kontakt, location, tider, socials)*/}
           <div className={styles.topSectionRight}>
-            {/* Vänster flexItem (Kontakt + tider) */}
+            {/* Left flexItem (Kontakt + tider) */}
             <div className={styles.leftFlex}>
-              <div>
+              {/* Contact */}
+              <div className={styles.contact}>
                 <h4>Kontakt</h4>
-                <p>valhallkc@gmail.com</p>
-                <p>07312344678</p>
+                <p>{settings?.contactEmail}</p>
+                <p>{settings?.contactPhone}</p>
               </div>
-              <hr />
-              <div>
+              {/* Öppettider */}
+              <div className={styles.openingHours}>
                 <h4>Tider</h4>
-                <div className={styles.openingHours}>
-                  <div>
-                    <p>Måndag</p>
-                    <p>Tisdag</p>
-                    <p>Onsdag</p>
-                    <p>Torsdag</p>
-                    <p>Fredag</p>
-                    <p>Lördag</p>
-                    <p>Söndag</p>
-                  </div>
-                  <div>
-                    <p>18-21</p>
-                    <p>18-21</p>
-                    <p>18-21</p>
-                    <p>18-21</p>
-                    <p>18-21</p>
-                    <p>18-21</p>
-                    <p>18-21</p>
-                  </div>
+                <div className={styles.flexCol}>
+                  {settings?.openingHours?.map((item, index) => (
+                    <li key={index}>
+                      <p className={styles.day}>{item.day}: </p>
+                      <p className={styles.hours}>{item.hours}</p>
+                    </li>
+                  ))}
                 </div>
               </div>
             </div>
-            {/* Höger  flexItem (Location + FöljOss) */}
+
+            {/* Höger  flexItem (Adress + FöljOss) */}
             <div className={styles.rightFlex}>
-              <div>
+              {/* Adress */}
+              <div className={styles.location}>
                 <h4>Location</h4>
                 <p>
-                  Videtäppan Rallarvägen 17
-                  <br />
-                  184 40 Åkersberga
+                  {settings?.address}
                   <br />
                   <Link
                     href="https://www.google.com/maps/place/Valhall+Kampcenter+IF/@59.4832137,18.2752156,17z/data=!3m1!4b1!4m6!3m5!1s0x465f857943a61dbf:0x8ed12d4f38c5605!8m2!3d59.4832137!4d18.2777959!16s%2Fg%2F1pp2tzhg1?entry=ttu&g_ep=EgoyMDI2MDkyMi4wIKXMDSoASAFQAw%3D%3D"
                     target="_blank"
                   >
-                    Öppna i Google Maps→
+                    Öppna i Google Maps →
                   </Link>
                 </p>
               </div>
-              <hr />
-              <div>
+              {/* Social media */}
+              <div className={styles.socialMedia}>
                 <h4>Följ oss</h4>
                 <div className={styles.socials}>
-                  <Link href="/">
-                    <Image
-                      src="/icons/Facebook.svg"
-                      alt="facebook icon"
-                      width="24"
-                      height="25"
-                    />
-                    Facebook
-                  </Link>
-                  <Link href="/">
-                    <Image
-                      src="/icons/Instagram.svg"
-                      alt="facebook icon"
-                      width="25"
-                      height="25"
-                    />
-                    Instagram
-                  </Link>
+                  {settings?.socialLinks?.map((link) =>
+                    link.url && link.platform ? (
+                      <Link
+                        key={link._key}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Image
+                          src={`/icons/${link.platform}.svg`}
+                          alt=""
+                          width={24}
+                          height={24}
+                        />
+                        {link.platform}
+                      </Link>
+                    ) : null,
+                  )}
                 </div>
               </div>
             </div>
@@ -112,25 +105,19 @@ export const Footer = () => {
         <div className={styles.bottomSection}>
           <div className={styles.linkSection}>
             <div className={styles.links}>
-              <Link href="#faq">FAQ</Link>
-              <Link href="#contact">Kontakt</Link>
-              <Link href="#privacy">Integritetspolicy</Link>
-              <Link href="#tränare">Tränare</Link>
-              <Link href="#medlemsskap">Medlemsskap</Link>
-              <Link href="#priser">Priser</Link>
-              <Link href="#klasser">Klasser</Link>
-            </div>
-            <div className={styles.links}>
-              <Link href="#faq">FAQ</Link>
-              <Link href="#contact">Kontakt</Link>
-              <Link href="#privacy">Integritetspolicy</Link>
-              <Link href="#tränare">Tränare</Link>
-              <Link href="#medlemsskap">Medlemsskap</Link>
-              <Link href="#priser">Priser</Link>
-              <Link href="#klasser">Klasser</Link>
+              {settings?.footerLinks?.filter(isResolvedLink).map((link) => (
+                <Link key={link._key} href={link.href}>
+                  {link.label}
+                </Link>
+              ))}
             </div>
           </div>
         </div>
+        <p className={styles.copyright}>
+          Copyright © {new Date().getFullYear()} Valhall Kampcenter. All rights
+          reserved. Valhall Kampcenter IF · Org.nr 802552-8822 · Rallarvägen 17,
+          184 40 Åkersberga · info@valhallkampcenter.se
+        </p>
       </footer>
     </>
   );

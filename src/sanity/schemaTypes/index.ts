@@ -2,6 +2,7 @@ import { type SchemaTypeDefinition } from 'sanity'
 
 import siteSettings from './documents/siteSettings'
 import homePage from './documents/homePage'
+import page from './documents/page'
 import trainer from './documents/trainer'
 import membershipProduct from './documents/membershipProduct'
 import classType from './documents/classType'
@@ -13,6 +14,8 @@ import extraSession from './objects/extraSession'
 import textBlock from './objects/textBlock'
 import imageCarousel from './objects/imageCarousel'
 import linkButton from './objects/linkButton'
+import navLink from './objects/navLink'
+import buttonBlock from './objects/buttonBlock'
 import card from './objects/card'
 import cardBlock from './objects/cardBlock'
 import accordionBlock from './objects/accordionBlock'
@@ -28,6 +31,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     // Documents
     siteSettings,
     homePage,
+    page,
     trainer,
     membershipProduct,
     classType,
@@ -39,6 +43,8 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     textBlock,
     imageCarousel,
     linkButton,
+    navLink,
+    buttonBlock,
     card,
     cardBlock,
     accordionBlock,

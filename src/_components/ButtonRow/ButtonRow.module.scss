@@ -1,0 +1,13 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-lg;
+  padding-block: $spacing-lg;
+
+  @include mobile {
+    gap: $spacing-md;
+  }
+}

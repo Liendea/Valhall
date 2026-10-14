@@ -5,7 +5,7 @@
 .trainer {
   flex: auto;
   max-height: 450px;
-  max-width: 450px;
+  max-width: 300px;
   display: flex;
   flex-direction: column;
 
@@ -22,11 +22,10 @@
     gap: 1rem;
     align-items: center;
     padding-bottom: $spacing-sm;
-
     margin-right: $spacing-md;
     border-bottom: 1px solid $color-dark-gray;
 
-    .index {
+    h5 {
       color: $color-primary;
     }
     // Egenskap och ikon

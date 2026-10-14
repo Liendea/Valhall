@@ -2,10 +2,10 @@ import { Fragment } from "react";
 import Link from "next/link";
 import styles from "./Navigation.module.scss";
 import { Button } from "@/_components/Button/Button";
-import type { NavLink } from "@/sanity/types/sanity";
+import type { ResolvedLink } from "@/sanity/types/sanity";
 
 type NavigationProps = {
-  links: NavLink[];
+  links: ResolvedLink[];
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
 };
@@ -29,8 +29,8 @@ export const Navigation = ({ links, isOpen, setIsOpen }: NavigationProps) => {
       <div className={styles.navigationLinks}>
         {links.map((link) => (
           <Fragment key={link._key}>
-            {/* "/#" så att länken fungerar även från andra sidor än startsidan */}
-            <Link href={`/#${link.target}`} onClick={closeMenu}>
+            {/* href kommer färdig från GROQ: /#sektion, /sida eller en adress */}
+            <Link href={link.href} onClick={closeMenu}>
               {link.label}
             </Link>
             <hr />

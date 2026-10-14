@@ -7,7 +7,6 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   height: 90vh;
   padding-bottom: $spacing-xl;
 }
@@ -21,7 +20,10 @@
 
   .logo {
     width: clamp(5rem, 40vw, 20rem);
-    height: auto;
+    aspect-ratio: 215 / 215;
+    // SVG:n används som stencil – färgen kommer från background-color
+    background-color: $color-primary;
+    mask: url("/logos/Logo.svg") center / contain no-repeat;
     // Tonas in vid sidladdning. `both` håller den osynlig tills animationen
     // startar, så den blinkar inte till först.
     animation: logoFadeIn 1.2s ease-out both;
@@ -35,7 +37,7 @@
 @keyframes logoFadeIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;

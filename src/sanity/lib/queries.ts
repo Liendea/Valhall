@@ -1,5 +1,16 @@
 import { groq } from "next-sanity";
 
+// Räknar ut färdig href för allt som byggs med linkFields (navLink,
+// linkButton). Frontend behöver då inte känna till länktyperna.
+// Länkar utan linkType (sparade innan fältet fanns) är sektionslänkar.
+// En sida utan slug, eller ett tomt mål, ger null — filtrera bort dem.
+const linkHref = `select(
+  linkType == "page" => "/" + page->slug.current,
+  linkType == "url" => href,
+  defined(target) => "/#" + target
+)`;
+const link = `_key, label, "href": ${linkHref}`;
+
 // Delas av ordinarie pass och extrapass.
 const session = `_key, startTime, endTime, classType->{ _id, name, level }, trainers[]->{ _id, name }`;
 const recurring = `${session}, cancellations[]{ _key, date, reason }`;
@@ -18,45 +29,69 @@ const weeklyScheduleProjection = `*[_type == "weeklySchedule"][0]{
   extraSessions[]{ ${session}, date, note }
 }`;
 
-// Hämtar hela pageBuilder i ett svep. Dereferensen sker bara villkorligt
-// per section-typ (`_type == "x" => {...}`) — annars får varje sektion bara
-// råa referens-pekare (_ref) istället för det faktiska innehållet.
+// Knapparna i en buttonBlock får färdig href, precis som navLinks.
+const buttonBlockProjection = `buttons[]{ ${link}, variant }`;
+
+// Projektion för en pageBuilder-array — delas av startsidan och sidor.
+// Dereferensen sker bara villkorligt per sektionstyp (`_type == "x" => {...}`),
+// annars får sektionen bara råa referens-pekare (_ref) i stället för innehållet.
 //
-// aboutSection och accordionSection behöver ingen egen gren här: `cards`/`items`
-// är embeddade objekt (inte referenser), så `...` returnerar dem redan i
-// sin helhet. Bara sektioner som REFERERAR andra dokument (trainer,
-// membershipProduct, classType) behöver en villkorlig `->`-dereferens.
+// Sektioner med enbart embeddade objekt (accordionSection, textBlock, …)
+// behöver ingen gren: `...` returnerar dem i sin helhet. Grenar behövs för
+// referenser (trainer, membershipProduct) och för knappar, vars href räknas
+// ut här (buttonBlock, även inuti aboutSection.content).
+const pageBuilderProjection = `
+  ...,
+  "anchor": anchor.current,
+  _type == "trainerSection" => {
+    trainers[]->{ _id, name, photo, bio, "classes": classes[]->name }
+  },
+  _type == "pricingSection" => {
+    products[]{
+      _key,
+      buttonText,
+      buttonVariant,
+      product->{ _id, name, price, description, billingPeriod }
+    }
+  },
+  _type == "scheduleSection" => {
+    "schedule": ${weeklyScheduleProjection}
+  },
+  _type == "aboutSection" => {
+    content[]{
+      ...,
+      _type == "buttonBlock" => { ${buttonBlockProjection} }
+    }
+  },
+  _type == "buttonBlock" => { ${buttonBlockProjection} }
+`;
+
 export const homePageQuery = groq`
 *[_type == "homePage"][0]{
   heroTitle,
   heroSubtitle,
   heroImage,
-  heroButtons[]{ _key, label, variant, linkType, target, href },
-  pageBuilder[]{
-    ...,
-    "anchor": anchor.current,
-    _type == "trainerSection" => {
-      trainers[]->{ _id, name, photo, bio, "classes": classes[]->name }
-    },
-    _type == "pricingSection" => {
-      products[]{
-        _key,
-        buttonText,
-        buttonVariant,
-        product->{ _id, name, price, description, billingPeriod }
-      }
-    },
-    _type == "scheduleSection" => {
-      "schedule": ${weeklyScheduleProjection}
-    }
-  }
+  heroButtons[]{ ${link}, variant },
+  pageBuilder[]{ ${pageBuilderProjection} }
 }
 `;
 
 export const siteSettingsQuery = groq`
 *[_type == "siteSettings"][0]{
-  siteName, logo, navLinks[]{ _key, label, target }, swishNumber, openingHours, socialLinks,
+  siteName, logo,
+  navLinks[]{ ${link} },
+  footerLinks[]{ ${link} },
+  swishNumber,
+  openingHours[]{ _key, day, hours },
+  socialLinks[]{ _key, platform, url },
   contactEmail, contactPhone, address
+}
+`;
+
+export const pageBySlugQuery = groq`
+*[_type == "page" && slug.current == $slug][0]{
+  title,
+  pageBuilder[]{ ${pageBuilderProjection} }
 }
 `;
 

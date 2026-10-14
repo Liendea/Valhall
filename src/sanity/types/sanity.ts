@@ -9,11 +9,12 @@ export type SectionHeader = {
   anchor?: string | null;
 };
 
+// Menylänk/footerlänk. `href` räknas ut i GROQ (se linkHref i queries.ts)
+// och är null om länken saknar mål, t.ex. en halvfärdig länk i Studio.
 export type NavLink = {
   _key: string;
-  label: string;
-  // Ankaret till en sektion på startsidan, utan "#"
-  target: string;
+  label?: string | null;
+  href?: string | null;
 };
 
 export type AccordionItem = {
@@ -68,7 +69,19 @@ export type ImageCarousel = {
   images?: CarouselImage[] | null;
 };
 
-export type AboutBlock = CardBlock | TextBlock | AccordionBlock | ImageCarousel;
+// Rad med knappar. Kan ligga i pageBuilder eller i aboutSection.content.
+export type ButtonBlock = {
+  _type: "buttonBlock";
+  _key: string;
+  buttons?: LinkButton[] | null;
+};
+
+export type AboutBlock =
+  | CardBlock
+  | TextBlock
+  | AccordionBlock
+  | ImageCarousel
+  | ButtonBlock;
 
 export interface AboutSection extends SectionHeader {
   _type: "aboutSection";
@@ -172,16 +185,14 @@ export type PageSection =
   | PricingSection
   | ScheduleSection
   | TextBlock
-  | ImageCarousel;
+  | ImageCarousel
+  | ButtonBlock;
 
 export type LinkButton = {
   _key: string;
-  label: string;
+  label?: string | null;
   variant: "simple" | "primary";
-  linkType: "section" | "url";
-  // Ankare utan "#", satt när linkType är "section"
-  target?: string | null;
-  // Satt när linkType är "url"
+  // Räknas ut i GROQ, se NavLink
   href?: string | null;
 };
 
@@ -192,3 +203,39 @@ export type HomePage = {
   heroButtons?: LinkButton[] | null;
   pageBuilder: PageSection[];
 };
+
+export type OpeningHoursRow = {
+  _key: string;
+  day?: string | null;
+  hours?: string | null;
+};
+
+export type SocialLink = {
+  _key: string;
+  platform?: "Instagram" | "Facebook" | "TikTok" | null;
+  url?: string | null;
+};
+
+export type SiteSettings = {
+  siteName?: string | null;
+  logo?: SanityImageSource | null;
+  navLinks?: NavLink[] | null;
+  footerLinks?: NavLink[] | null;
+  swishNumber?: string | null;
+  openingHours?: OpeningHoursRow[] | null;
+  socialLinks?: SocialLink[] | null;
+  contactEmail?: string | null;
+  contactPhone?: string | null;
+  address?: string | null;
+};
+
+export type Page = {
+  title: string;
+  pageBuilder?: PageSection[] | null;
+};
+
+// En länk med text och mål — det som blir kvar efter filtrering av NavLink.
+export type ResolvedLink = { _key: string; label: string; href: string };
+
+export const isResolvedLink = (link: NavLink): link is ResolvedLink =>
+  Boolean(link.label && link.href);

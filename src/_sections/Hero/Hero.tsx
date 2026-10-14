@@ -1,6 +1,5 @@
-import { HomePage } from "@/sanity/types/sanity";
+import type { HomePage } from "@/sanity/types/sanity";
 import styles from "./Hero.module.scss";
-import Image from "next/image";
 import { Button } from "@/_components/Button/Button";
 
 type HeroSectionProps = {
@@ -11,30 +10,16 @@ export const Hero = ({ data }: HeroSectionProps) => {
   // Knapparna kommer från homePage.heroButtons i Sanity. En knapp utan mål
   // (t.ex. halvfärdig i ett utkast) hoppas över i stället för att bli en
   // död knapp.
-  const buttons = (data.heroButtons ?? [])
-    .map((button) => ({
-      ...button,
-      href:
-        button.linkType === "section"
-          ? button.target && `/#${button.target}`
-          : button.href,
-    }))
-    .filter(
-      (button): button is typeof button & { href: string } =>
-        Boolean(button.label && button.href),
-    );
+  const buttons = (data.heroButtons ?? []).filter(
+    (button): button is typeof button & { label: string; href: string } =>
+      Boolean(button.label && button.href),
+  );
 
   return (
     <>
       <section className={styles.hero}>
         <div className={styles.heroImage}>
-          <Image
-            src="/logos/Logo.svg"
-            alt="Valhall Logo"
-            className={styles.logo}
-            width={200}
-            height={200}
-          />
+          <div role="img" aria-label="Valhall Logo" className={styles.logo} />
         </div>
 
         <div className={styles.heroContent}>

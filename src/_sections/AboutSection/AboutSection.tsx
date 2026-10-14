@@ -3,6 +3,7 @@ import { Card } from "@/_sections/CardSection/components/Cards/Card";
 import { SectionHeader } from "@/_components/SectionHeader";
 import { TextBlock } from "@/_components/TextBlock";
 import { ImageCarousel } from "@/_components/ImageCarousel";
+import { ButtonRow } from "@/_components/ButtonRow";
 import { CardGrid } from "@/_sections/CardSection";
 import type {
   AboutSection as AboutSectionData,
@@ -67,6 +68,8 @@ export const AboutSection = ({ data }: AboutSectionProps) => {
               );
             case "imageCarousel":
               return <ImageCarousel key={block._key} data={block} />;
+            case "buttonBlock":
+              return <ButtonRow key={block._key} buttons={block.buttons} />;
             default:
               return null;
           }

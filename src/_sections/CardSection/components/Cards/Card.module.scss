@@ -5,13 +5,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: clamp(350px, 20%, 700px);
-  height: 400px;
+  width: clamp(350px, 15%, 500px);
+  max-height: 400px;
   cursor: pointer;
   border-radius: $border-radius-md;
   border: 1px solid $color-dark-gray;
   padding: $spacing-lg;
   gap: $spacing-md;
+  position: relative;
 
   @include mobile {
     width: 100%;
@@ -19,15 +20,12 @@
 
   h3 {
     color: $color-primary;
-    font-size: 8rem;
-    opacity: 0.1;
-    margin-top: auto;
-    margin-left: auto;
-
+    opacity: 0.05;
     line-height: 0.7;
   }
   p {
     color: $color-light-gray;
+    font-size: $body-text-sm;
   }
 
   .cardHeader {
@@ -36,6 +34,8 @@
     justify-content: space-between;
     align-items: center;
     gap: $spacing-lg;
+    border-bottom: 1px solid $color-dark-gray;
+    padding-bottom: $spacing-sm;
   }
   button {
     margin-left: auto;
@@ -43,5 +43,9 @@
   }
   &:hover {
     border: 1px solid white;
+
+    h3 {
+      opacity: 1;
+    }
   }
 }

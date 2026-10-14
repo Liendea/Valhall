@@ -4,176 +4,211 @@
 .footer {
   width: 100%;
   margin-top: 10rem;
-}
-.topSection {
-  display: flex;
-  width: 100%;
-  height: 100%;
 
-  @include tablet {
-    flex-direction: column;
+  // Alla länkar i footern
+  a {
+    color: $color-text;
+    text-decoration: none;
+    font-weight: 100;
+    font-size: 14px;
+    color: $color-dark-gray;
+    font-family: inherit;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+  // Copyright text längst ner i footern
+  .copyright {
+    font-size: 12px;
+    color: $color-dark-gray;
+    margin: $spacing-md $spacing-lg;
+
+    @include mobile {
+      margin-top: $spacing-lg;
+    }
   }
 
-  .topSectionLeft {
+  // Top Section
+  .topSection {
     display: flex;
-    flex-direction: column;
-    gap: $spacing-sm;
-    flex: 1;
-
-    padding: $spacing-md $spacing-lg;
-    border-right: 1px solid $color-dark-gray;
+    width: 100%;
+    height: 100%;
+    border-top: 0.5px solid $color-dark-gray;
 
     @include tablet {
-      padding: $spacing-md $spacing-md;
-      border-right: none;
-    }
-
-    .footerLogos {
-      display: flex;
-      align-items: center;
-      width: 100%;
-      height: 100%;
-      justify-content: space-between;
-      gap: $spacing-lg;
-
-      @include mobile {
-        flex-direction: row-reverse;
-      }
-    }
-    .footerLogo {
-      width: 100%;
-      height: 100%;
-    }
-
-    .vegvisir {
-      max-width: 20%;
-    }
-  }
-
-  .topSectionRight {
-    display: flex;
-    @include mobile {
       flex-direction: column;
     }
 
-    .leftFlex,
-    .rightFlex {
+    // Vänstra sektionen "Välkommen till förerningen + logga + sigill"
+    .topSectionLeft {
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
       gap: $spacing-sm;
-      width: 50%;
-      border-left: 1px solid $color-dark-gray;
-      border-right: 1px solid $color-dark-gray;
-
-      h4 {
-        margin-bottom: $spacing-md;
-      }
-      p {
-        margin-left: 5px;
-      }
+      flex: 1;
+      padding: $spacing-md $spacing-lg;
+      border-right: 0.5px solid $color-dark-gray;
 
       @include tablet {
+        padding: $spacing-md $spacing-md;
         border: none;
-        border-top: 2px solid $color-dark-gray;
       }
-
-      @include mobile {
+      // Välkommen till föreniningen
+      h3 {
+        color: $color-primary;
+      }
+      // Valhalla loga + sigill
+      .footerLogos {
+        display: flex;
+        align-items: center;
         width: 100%;
-      }
+        height: 100%;
+        justify-content: space-between;
+        gap: $spacing-lg;
 
-      > div {
-        padding: $spacing-sm $spacing-md;
-      }
-    }
+        @include mobile {
+          flex-direction: row-reverse;
+        }
 
-    @include tablet {
-      .leftFlex {
-        border-right: 2px solid $color-dark-gray;
-      }
-      @include mobile {
-        .leftFlex {
-          border-right: none;
+        .footerLogo {
+          width: 100%;
+          height: 100%;
+        }
+
+        .vegvisir {
+          max-width: 20%;
         }
       }
     }
 
-    .leftFlex div:nth-child(3) {
-      padding-bottom: $spacing-md;
-
-      span {
-        margin-left: 1rem;
-      }
-    }
-
-    .openingHours {
+    // Högra sektionen "Kontakt, öppettider, sociala medier"
+    .topSectionRight {
       display: flex;
-      gap: 1rem;
+      @include mobile {
+        flex-direction: column;
+      }
+
+      .leftFlex,
+      .rightFlex {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: $spacing-sm;
+        width: auto;
+        white-space: pre-line; // radbrytningar från Sanity
+
+        // Rubrik
+        h4 {
+          margin-bottom: $spacing-md;
+        }
+        // Text
+        p {
+          margin-left: 5px;
+        }
+
+        > div {
+          padding: $spacing-md $spacing-md;
+        }
+
+        @include tablet {
+          border: none;
+          border-top: 0.5px solid $color-dark-gray;
+          width: 100%;
+        }
+      }
+      .leftFlex {
+        border-right: 0.5px solid $color-dark-gray;
+
+        @include tablet {
+          border-right: 0.5px solid $color-dark-gray;
+        }
+        @include mobile {
+          border-right: none;
+        }
+      }
+
+      // Öppettider
+      .openingHours {
+        border-top: 0.5px solid $color-dark-gray;
+        .flexCol {
+          display: flex;
+          flex-direction: column;
+
+          li {
+            display: flex;
+            gap: $spacing-lg;
+            list-style: none;
+
+            .day,
+            .hours {
+              width: 25%;
+              text-align: left;
+            }
+          }
+        }
+      }
+
+      .location {
+        border-bottom: 0.5px solid $color-dark-gray;
+      }
+      // Sociala medier länkar
+      .socials {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-sm;
+
+        @include tablet {
+          margin-bottom: $spacing-md;
+        }
+
+        a {
+          display: flex;
+          align-items: center;
+          gap: $spacing-sm;
+
+          &:hover {
+            color: $color-primary;
+          }
+        }
+      }
     }
   }
 
-  .socials {
+  // Bottom section Länkar + copyright
+  .bottomSection {
+    padding: $spacing-lg;
     display: flex;
-    flex-direction: column;
-    gap: $spacing-sm;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
 
     @include tablet {
-      margin-bottom: $spacing-md;
+      padding: $spacing-lg $spacing-md;
     }
-
-    a {
-      display: flex;
-      align-items: center;
-      gap: $spacing-sm;
-    }
-  }
-}
-
-.bottomSection {
-  padding: $spacing-lg;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-
-  @include tablet {
-    padding: $spacing-lg $spacing-md;
-  }
-  @include mobile {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: $spacing-xl;
-  }
-
-  .linkSection {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    gap: $spacing-lg;
-
     @include mobile {
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    a {
-      color: $color-text;
-      text-decoration: none;
-      font-weight: 100;
-      font-size: 14px;
-      color: $color-dark-gray;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-
-    .links {
-      display: flex;
       flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-xl;
+    }
+
+    .linkSection {
+      display: flex;
+      flex-direction: row;
       justify-content: center;
       align-items: flex-start;
+      gap: $spacing-lg;
+
+      @include mobile {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .links {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
     }
   }
 }
