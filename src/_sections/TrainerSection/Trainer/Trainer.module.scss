@@ -16,6 +16,10 @@
   padding-right: 0;
   overflow: hidden;
 
+  @include mobile {
+    min-width: 100%;
+  }
+
   // Index, Namn och "egenskap" på samma rad, med en linje under.
   .trainerName {
     display: flex;
