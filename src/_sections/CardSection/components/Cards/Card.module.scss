@@ -6,7 +6,8 @@
   flex-direction: column;
   align-items: flex-start;
   width: clamp(350px, 15%, 500px);
-  max-height: 400px;
+  min-height: 300px;
+  max-height: 450px;
   cursor: pointer;
   border-radius: $border-radius-md;
   border: 1px solid $color-dark-gray;
