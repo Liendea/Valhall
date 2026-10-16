@@ -18,8 +18,8 @@ export const Footer = ({ settings }: FooterProps) => {
             <div className={styles.footerLogos}>
               <Image
                 src="/logos/ValhallLogo.svg"
-                width={500}
-                height={300}
+                width={600}
+                height={100}
                 alt="logo"
                 className={styles.footerLogo}
               />
@@ -28,7 +28,7 @@ export const Footer = ({ settings }: FooterProps) => {
                 alt="Valhall Logo"
                 className={styles.vegvisir}
                 width={100}
-                height={100}
+                height={80}
               />
             </div>
           </div>
@@ -39,12 +39,20 @@ export const Footer = ({ settings }: FooterProps) => {
               {/* Contact */}
               <div className={styles.contact}>
                 <h4>Kontakt</h4>
-
-                <a href={`mailto:${settings?.contactEmail}`}>
-                  <p> {settings?.contactEmail} </p>
-                </a>
-
-                <p>{settings?.contactPhone}</p>
+                {settings?.contactEmail && (
+                  <a href={`mailto:${settings?.contactEmail}`}>
+                    <p> {settings?.contactEmail} </p>
+                  </a>
+                )}
+                {settings?.contactPhone && (
+                  <p>
+                    <a
+                      href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`}
+                    >
+                      {settings.contactPhone}
+                    </a>
+                  </p>
+                )}
               </div>
               {/* Öppettider */}
               <div className={styles.openingHours}>

@@ -12,7 +12,6 @@
     font-weight: 100;
     font-size: 14px;
     color: $color-dark-gray;
-    font-family: inherit;
 
     &:hover {
       color: $color-primary;
@@ -51,14 +50,18 @@
     .topSectionLeft {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
       gap: $spacing-sm;
       flex: 1;
       padding: $spacing-md $spacing-lg;
       border-right: 0.5px solid $color-dark-gray;
+      border: 1px solid red;
 
       @include tablet {
         padding: $spacing-md $spacing-md;
         border: none;
+        width: 100%;
       }
       // Välkommen till föreniningen
       h3 {
@@ -68,22 +71,18 @@
       .footerLogos {
         display: flex;
         align-items: center;
-        width: 100%;
-        height: 100%;
-        justify-content: space-between;
+        justify-content: flex-start;
+        height: auto;
         gap: $spacing-lg;
 
-        @include mobile {
-          flex-direction: row-reverse;
-        }
-
         .footerLogo {
-          width: 100%;
-          height: 100%;
+          flex: 1;
+          width: clamp(90%, 100%, 20vw);
         }
 
         .vegvisir {
-          max-width: 20%;
+          height: 100%;
+          width: clamp(15%, 100%, 6vw);
         }
       }
     }

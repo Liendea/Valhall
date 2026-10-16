@@ -1,6 +1,13 @@
 @use "@/styles/variables" as *;
 @use "@/styles/mixins" as *;
 
+// Omslag runt griden + indikatorn. Marginalen ligger här i stället för på
+// griden, så att indikatorn hamnar direkt under korten.
+.cardGrid {
+  width: 100%;
+  margin-block: $spacing-xl;
+}
+
 .CardSection {
   display: flex;
   flex-direction: row;
@@ -9,11 +16,11 @@
   padding: $spacing-xl;
   flex-wrap: wrap;
   width: 100%;
-  margin-block: $spacing-xl;
 
   @include tablet {
     padding: $spacing-lg;
     justify-content: flex-start;
+    margin-block: $spacing-sm;
   }
 
   // Mobil: korten ligger på en rad och sveps i sidled med snap, samma
@@ -45,5 +52,30 @@
     hr {
       border: 0.5 solid $color-dark-gray;
     }
+  }
+}
+
+// Streck under kortsliden på mobil — ett per kort.
+.indicator {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding-inline: $spacing-md;
+}
+
+.indicatorItem {
+  width: 1.5rem;
+  height: 3px;
+  border-radius: 2px;
+  background: $color-text;
+  opacity: 0.25;
+  transition: opacity 0.2s ease;
+
+  &[data-active="true"] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }

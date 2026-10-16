@@ -22,6 +22,10 @@
     color: $color-primary;
     opacity: 0.05;
     line-height: 0.7;
+
+    @include tablet {
+      opacity: 1;
+    }
   }
   p {
     color: $color-light-gray;
