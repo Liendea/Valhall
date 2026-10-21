@@ -94,7 +94,7 @@ export const PaymentOptions = ({
       <div className={styles.paymentLogos}>
         <Image src="/images/Stripe.png" width={100} height={50} alt="Stripe" />
         <Image src="/images/Klarna.svg" width={100} height={50} alt="Klarna" />
-        <Image src="/images/Visa.png" width={100} height={60} alt="Visa" />
+        <Image src="/images/Visa.svg" width={100} height={60} alt="Visa" />
         <Image
           src="/images/Mastercard.png"
           width={50}
