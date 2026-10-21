@@ -322,3 +322,15 @@
     outline-offset: 2px;
   }
 }
+
+.paymentLogo {
+  display: flex;
+  width: 100%;
+  gap: $spacing-md;
+  height: 20px;
+
+  img {
+    height: 100%;
+    width: auto;
+  }
+}

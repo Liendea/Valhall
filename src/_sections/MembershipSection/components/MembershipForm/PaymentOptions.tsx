@@ -5,6 +5,7 @@ import {
   type MembershipOption,
 } from "../../types/types";
 import styles from "./MembershipForm.module.scss";
+import Image from "next/image";
 
 const formatPrice = (value: number) =>
   new Intl.NumberFormat("sv-SE").format(value);
@@ -86,6 +87,17 @@ export const PaymentOptions = ({
           </p>
         </div>
       )}
+      <div className={styles.paymentLogo}>
+        <Image src="/images/Stripe.png" width={100} height={50} alt="stripe" />
+        <Image src="/images/Klarna.svg" width={100} height={50} alt="klarna" />
+        <Image src="/images/Visa.png" width={100} height={60} alt="visa" />
+        <Image
+          src="/images/Mastercard.png"
+          width={50}
+          height={30}
+          alt="mastercard"
+        />
+      </div>
     </>
   );
 };
