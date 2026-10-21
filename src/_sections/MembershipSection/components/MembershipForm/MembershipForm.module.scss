@@ -323,15 +323,24 @@
   }
 }
 
-.paymentLogos {
+.paymentOptions {
   display: flex;
-  width: 100%;
-  gap: $spacing-md;
-  height: 20px;
-  align-items: center;
+  flex-direction: column;
+  gap: $spacing-sm;
 
-  img {
-    height: 100%;
-    width: auto;
+  p {
+    font-size: 10px;
+  }
+  .paymentLogos {
+    display: flex;
+    width: 100%;
+    gap: $spacing-md;
+    height: 20px;
+    align-items: center;
+
+    img {
+      height: 100%;
+      width: auto;
+    }
   }
 }

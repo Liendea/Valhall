@@ -85,22 +85,34 @@ export const PaymentOptions = ({
             {selected.billingPeriod === "monthly" ? "månad" : "år"} tills
             medlemskapet sägs upp.
           </p>
-          <p className={styles.hint}>
-            All betalning sker säkert med Stripe. Du kan välja mellan
-            kortbetalning eller Klarna.
-          </p>
         </div>
       )}
-      <div className={styles.paymentLogos}>
-        <Image src="/images/Stripe.png" width={100} height={50} alt="Stripe" />
-        <Image src="/images/Klarna.svg" width={100} height={50} alt="Klarna" />
-        <Image src="/images/Visa.svg" width={100} height={60} alt="Visa" />
-        <Image
-          src="/images/Mastercard.png"
-          width={50}
-          height={30}
-          alt="Mastercard"
-        />
+      <div className={styles.paymentOptions}>
+        <p>
+          All betalning sker säkert med Stripe. Du kan välja mellan
+          kortbetalning eller Klarna.
+        </p>
+        <div className={styles.paymentLogos}>
+          <Image
+            src="/images/Stripe.png"
+            width={100}
+            height={50}
+            alt="Stripe"
+          />
+          <Image
+            src="/images/Klarna.svg"
+            width={100}
+            height={50}
+            alt="Klarna"
+          />
+          <Image src="/images/Visa.svg" width={100} height={60} alt="Visa" />
+          <Image
+            src="/images/Mastercard.png"
+            width={50}
+            height={30}
+            alt="Mastercard"
+          />
+        </div>
       </div>
     </>
   );
