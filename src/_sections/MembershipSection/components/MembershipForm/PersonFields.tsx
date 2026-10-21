@@ -1,6 +1,16 @@
 import { Field } from "./Field";
 import styles from "./MembershipForm.module.scss";
 
+// ÅÅÅÅMMDDXXXX → ÅÅÅÅMMDD-XXXX. Bindestrecket läggs till först när den
+// nionde siffran skrivs, så att backsteg över det fungerar som vanligt.
+// Mobilens sifferknappsats saknar bindestreck, därav formateringen.
+const formatPersonalNumber = (value: string) => {
+  const digits = value.replace(/\D/g, "").slice(0, 12);
+  return digits.length > 8
+    ? `${digits.slice(0, 8)}-${digits.slice(8)}`
+    : digits;
+};
+
 type PersonFieldsProps = {
   /** Minderåriga: kontaktuppgifter valfria och autofyll av */
   isMinor: boolean;
@@ -30,6 +40,8 @@ export const PersonFields = ({ isMinor }: PersonFieldsProps) => {
         inputMode="numeric"
         pattern="\d{8}-?\d{4}"
         title="Ange personnummer som ÅÅÅÅMMDD-XXXX"
+        maxLength={13}
+        format={formatPersonalNumber}
       />
       {/* Minderåriga har inte alltid egen telefon/e-post — då räcker vårdnadshavarens */}
       <Field
