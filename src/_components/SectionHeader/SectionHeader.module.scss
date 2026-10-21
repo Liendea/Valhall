@@ -35,13 +35,10 @@
   }
   .sectionSubtitle {
     margin-top: $spacing-sm;
-    width: 50%;
+    width: 60%;
     margin-bottom: $spacing-xl;
 
     @include tablet {
-      width: 100%;
-    }
-    @include mobile {
       width: 100%;
     }
   }
