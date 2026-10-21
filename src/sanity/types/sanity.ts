@@ -1,6 +1,7 @@
 import type { PortableTextBlock } from "next-sanity";
 import type { SanityImageSource } from "@sanity/image-url";
 import type { WeekdayField } from "@/sanity/lib/weekdays";
+import { MemberItemProps } from "sanity";
 
 export type SectionHeader = {
   title: string;
@@ -77,11 +78,7 @@ export type ButtonBlock = {
 };
 
 export type AboutBlock =
-  | CardBlock
-  | TextBlock
-  | AccordionBlock
-  | ImageCarousel
-  | ButtonBlock;
+  CardBlock | TextBlock | AccordionBlock | ImageCarousel | ButtonBlock;
 
 export interface AboutSection extends SectionHeader {
   _type: "aboutSection";
@@ -111,6 +108,7 @@ export type MembershipProduct = {
   price: number;
   description?: string;
   billingPeriod?: "one-time" | "monthly" | "yearly";
+  memberType?: "adult" | "youth" | "child" | null;
 };
 
 export type PricingCard = {
@@ -170,6 +168,11 @@ export interface ScheduleSection extends SectionHeader {
   schedule: WeeklySchedule | null;
 }
 
+export interface MembershipSection extends SectionHeader {
+  _type: "membershipSection";
+  _key: string;
+}
+
 // Fristående textblock i pageBuilder. Ingen SectionHeader, inget ankare.
 export type TextBlock = {
   _type: "textBlock";
@@ -184,6 +187,7 @@ export type PageSection =
   | TrainerSection
   | PricingSection
   | ScheduleSection
+  | MembershipSection
   | TextBlock
   | ImageCarousel
   | ButtonBlock;

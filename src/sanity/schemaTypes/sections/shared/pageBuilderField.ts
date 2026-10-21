@@ -13,6 +13,7 @@ export const pageBuilderField = defineField({
     defineArrayMember({ type: "trainerSection" }),
     defineArrayMember({ type: "pricingSection" }),
     defineArrayMember({ type: "scheduleSection" }),
+    defineArrayMember({ type: "membershipSection" }),
     // Inte sektioner — saknar rubrik och ankare
     defineArrayMember({ type: "textBlock" }),
     defineArrayMember({ type: "imageCarousel" }),

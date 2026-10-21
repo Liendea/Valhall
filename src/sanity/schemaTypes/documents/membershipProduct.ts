@@ -24,6 +24,21 @@ export default defineType({
       options: { list: ['one-time', 'monthly', 'yearly'] },
     }),
     defineField({
+      name: 'memberType',
+      title: 'Medlemstyp',
+      type: 'string',
+      description:
+        'Avgör vilket val i medlemsformuläret produkten hör till. Lämna tomt för produkter som inte ska kunna köpas där.',
+      options: {
+        list: [
+          { title: 'Vuxen (18+ år)', value: 'adult' },
+          { title: 'Ungdom (12–17 år)', value: 'youth' },
+          { title: 'Barn (under 12 år)', value: 'child' },
+        ],
+        layout: 'radio',
+      },
+    }),
+    defineField({
       name: 'sortOrder',
       title: 'Sort order',
       type: 'number',

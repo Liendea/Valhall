@@ -1,10 +1,12 @@
 @use "@/styles/variables" as *;
 @use "@/styles/mixins" as *;
 
+// Index card
 .card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: space-between;
   width: clamp(350px, 15%, 500px);
   min-height: 300px;
   max-height: 450px;
@@ -33,6 +35,7 @@
     font-size: $body-text-sm;
   }
 
+  // Cardheader på indexkort nummer och titel
   .cardHeader {
     width: 100%;
     display: flex;
@@ -52,5 +55,54 @@
     h3 {
       opacity: 1;
     }
+  }
+}
+
+// Price card
+.priceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: clamp(350px, 15%, 500px);
+  min-height: 300px;
+  max-height: 450px;
+  border-radius: $border-radius-md;
+  border: 1px solid $color-dark-gray;
+  padding: $spacing-lg;
+  gap: $spacing-md;
+
+  @include mobile {
+    width: 100%;
+  }
+
+  .cardHeader {
+    width: 100%;
+    border-bottom: 1px solid $color-dark-gray;
+    padding-bottom: $spacing-sm;
+
+    h5 {
+      color: $color-primary;
+    }
+  }
+
+  p {
+    color: $color-light-gray;
+    font-size: $body-text-sm;
+  }
+
+  .price {
+    font-size: 2.5rem;
+    margin-left: auto;
+  }
+  .button {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $spacing-sm;
+  }
+  &:hover {
+    border: 1px solid white;
   }
 }

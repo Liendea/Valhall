@@ -11,6 +11,7 @@ type CardProps = {
   buttonVariant: "simple" | "primary" | "none";
   index?: number;
   price?: number;
+  memberType?: "adult" | "youth" | "child" | null;
 };
 
 export const Card = ({
@@ -20,13 +21,14 @@ export const Card = ({
   buttonVariant,
   index,
   price,
+  memberType,
 }: CardProps) => {
   return (
-    <div className={styles.card}>
+    <>
       {index && (
-        <>
+        <div className={styles.card}>
           <div className={styles.cardHeader}>
-            <h3>0{index}</h3> <h5>{headline}</h5>{" "}
+            <h3>0{index}</h3> <h5>{headline}</h5>
           </div>
 
           {text && <p>{text}</p>}
@@ -38,26 +40,30 @@ export const Card = ({
               variant={buttonVariant}
             />
           )}
-        </>
+        </div>
       )}
 
       {price && (
-        <>
+        <div className={styles.priceCard}>
           <div className={styles.cardHeader}>
             <h5>{headline}</h5>
-            <h5>{price}:-</h5>
           </div>
-
           {text && <p>{text}</p>}
-          {buttonVariant !== "none" && buttonText && (
-            <Button
-              text={buttonText}
-              onClick={() => {}}
-              variant={buttonVariant}
-            />
-          )}
-        </>
+
+          <div className={styles.button}>
+            <h5 className={styles.price}>{price}:-</h5>
+            {buttonVariant !== "none" && buttonText && (
+              <Button
+                text={buttonText}
+                variant={buttonVariant}
+                href={
+                  memberType ? `/medlemskap?typ=${memberType}` : "/medlemskap"
+                }
+              />
+            )}
+          </div>
+        </div>
       )}
-    </div>
+    </>
   );
 };

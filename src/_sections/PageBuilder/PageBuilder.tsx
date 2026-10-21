@@ -5,6 +5,7 @@ import { AboutSection } from "@/_sections/AboutSection";
 import { AccordionSection } from "@/_sections/AccordionSection";
 import { TrainerSection } from "@/_sections/TrainerSection";
 import { ScheduleSection } from "@/_sections/ScheduleSection";
+import { MembershipSection } from "@/_sections/MembershipSection";
 import { TextBlock } from "@/_components/TextBlock";
 import { ImageCarousel } from "@/_components/ImageCarousel";
 import { ButtonRow } from "@/_components/ButtonRow";
@@ -41,6 +42,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                     text={pricingCard.product.description}
                     buttonText={pricingCard.buttonText}
                     buttonVariant={pricingCard.buttonVariant}
+                    memberType={pricingCard.product.memberType}
                   />
                 ))}
               </CardSection>
@@ -74,6 +76,15 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 subtitle={section.subtitle}
                 anchor={section.anchor}
                 data={section}
+              />
+            );
+          case "membershipSection":
+            return (
+              <MembershipSection
+                key={section._key}
+                title={section.title}
+                subtitle={section.subtitle}
+                anchor={section.anchor}
               />
             );
           case "textBlock":

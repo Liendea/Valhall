@@ -1,0 +1,29 @@
+import { SectionHeader } from "@/_components/SectionHeader";
+import { sanityFetch } from "@/sanity/lib/live";
+import { membershipFormProductsQuery } from "@/sanity/lib/queries";
+import { MembershipForm } from "./components/MembershipForm";
+import type { MembershipOption } from "./types";
+
+type MembershipSectionProps = {
+  title: string;
+  subtitle?: string;
+  anchor?: string | null;
+};
+
+// Serverkomponent: hämtar valbara medlemskap och skickar dem till
+// formuläret, som är en klientkomponent.
+export const MembershipSection = async ({
+  title,
+  subtitle,
+  anchor,
+}: MembershipSectionProps) => {
+  const { data } = await sanityFetch({ query: membershipFormProductsQuery });
+  const products = (data ?? []) as MembershipOption[];
+
+  return (
+    <>
+      <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
+      <MembershipForm products={products} />
+    </>
+  );
+};

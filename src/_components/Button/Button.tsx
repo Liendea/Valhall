@@ -5,10 +5,7 @@ import { ArrowIcon } from "../Icons/ArrowIcon";
 
 type ButtonProps = {
   text: string;
-  variant?: "simple" | "primary";
-  // Med `href` blir knappen en länk (<a>) i stället för <button> — rätt
-  // element när den leder någonstans, och fungerar i serverkomponenter
-  // eftersom ingen onClick behövs.
+  variant?: "simple" | "primary" | "none";
   href?: string;
   onClick?: () => void;
 };
