@@ -4,8 +4,8 @@
 // Tränarkort
 .trainer {
   flex: auto;
-  max-height: 450px;
-  max-width: 300px;
+  min-height: 300px;
+  max-width: 350px;
   display: flex;
   flex-direction: column;
 
@@ -45,7 +45,7 @@
     }
   }
 
-  .flexRow {
+  .body {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -72,28 +72,21 @@
         font-size: $body-text-sm;
       }
     }
-
-    @include mobile {
-      flex-wrap: wrap;
-    }
   }
 
   .trainerImg {
     width: 100%;
-    max-width: 300px;
+    height: 100%;
+    max-width: 350px;
     padding-top: $spacing-sm;
     margin-top: auto;
     margin-left: auto;
 
-    @include mobile {
-      width: 70%;
-    }
-
     img {
-      display: block;
+      object-position: 10% 100%;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       transition: filter 0.4s ease;
 
       // Bara svartvitt där hover finns (mus/styrplatta).
@@ -109,8 +102,11 @@
 
     .placeholder {
       width: 100%;
-      object-fit: cover;
+      height: 100%;
       opacity: 0.4;
+      object-fit: cover;
+      padding: 1rem;
+      object-position: 0% 50%;
     }
   }
   // Hela tränarkortet triggar, inte bara bilden.

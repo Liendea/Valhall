@@ -3,7 +3,7 @@ import { urlFor } from "@/sanity/lib/image";
 import type { Trainer } from "@/sanity/types/sanity";
 import styles from "./Trainer.module.scss";
 
-const FALLBACK_IMAGE = "/images/backupImage.png";
+const FALLBACK_IMAGE = "/logos/Logo_small.svg";
 
 type TrainerProps = {
   items: Trainer[];
@@ -14,7 +14,7 @@ export const TrainerItem = ({ items }: TrainerProps) => {
     <>
       {items.map((trainer) => (
         <div key={trainer._id} className={styles.trainer}>
-          {/* Nummer och Namn */}
+          {/* Namn och egenskap */}
           <div className={styles.trainerName}>
             <h5>{trainer.name}</h5>
             <div className={styles.flexRow}>
@@ -23,7 +23,7 @@ export const TrainerItem = ({ items }: TrainerProps) => {
             </div>
           </div>
 
-          <div className={styles.flexRow}>
+          <div className={styles.body}>
             {/* Specs */}
 
             {!!trainer.classes?.length && (
@@ -49,8 +49,8 @@ export const TrainerItem = ({ items }: TrainerProps) => {
                 <Image
                   src={FALLBACK_IMAGE}
                   alt=""
-                  width={600}
-                  height={800}
+                  width={300}
+                  height={400}
                   className={styles.placeholder}
                   unoptimized
                 />

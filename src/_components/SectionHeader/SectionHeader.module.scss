@@ -4,13 +4,13 @@
 .sectionHeader {
   // Luft ovanför när man hoppar hit via en menylänk, så att den sticky
   // headern inte hamnar tätt inpå rubriken
-  scroll-margin-top: $spacing-lg;
+  scroll-margin-top: $spacing-md;
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  padding: $spacing-xl;
+  padding: $spacing-sm $spacing-xl;
   margin-block: $spacing-md;
 
   @include tablet {
@@ -36,7 +36,6 @@
   .sectionSubtitle {
     margin-top: $spacing-sm;
     width: 60%;
-    margin-bottom: $spacing-xl;
 
     @include tablet {
       width: 100%;

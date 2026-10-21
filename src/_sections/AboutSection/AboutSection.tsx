@@ -37,7 +37,6 @@ export const AboutSection = ({ data }: AboutSectionProps) => {
 
   return (
     <>
-      <hr />
       <section className={styles.aboutSection}>
         <SectionHeader
           title={data.title}

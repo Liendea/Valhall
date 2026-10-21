@@ -7,7 +7,6 @@
   align-items: center;
   gap: $spacing-lg;
   width: 100%;
-  padding-block: $spacing-xl;
 
   @include tablet {
     padding-block: $spacing-lg;
