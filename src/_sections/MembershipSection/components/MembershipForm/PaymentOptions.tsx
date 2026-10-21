@@ -85,6 +85,10 @@ export const PaymentOptions = ({
             {selected.billingPeriod === "monthly" ? "månad" : "år"} tills
             medlemskapet sägs upp.
           </p>
+          <p className={styles.hint}>
+            All betalning sker säkert med Stripe. Du kan välja mellan
+            kortbetalning eller Klarna.
+          </p>
         </div>
       )}
       <div className={styles.paymentLogos}>

@@ -28,6 +28,7 @@ export const MembershipSection = async ({
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
       {/* useSearchParams i formuläret kräver en Suspense-gräns för att
           resten av sidan ska kunna förrenderas */}
+
       <Suspense>
         <MembershipForm products={products} />
       </Suspense>
