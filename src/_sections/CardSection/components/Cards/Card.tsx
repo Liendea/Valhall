@@ -2,6 +2,7 @@
 
 import { Button } from "../../../../_components/Button/Button";
 import styles from "./Card.module.scss";
+import { MemberType } from "@/_sections/MembershipSection/types";
 
 type CardProps = {
   headline: string;
@@ -11,7 +12,7 @@ type CardProps = {
   buttonVariant: "simple" | "primary" | "none";
   index?: number;
   price?: number;
-  memberType?: "adult" | "youth" | "child" | null;
+  memberType?: MemberType;
 };
 
 export const Card = ({
@@ -26,7 +27,7 @@ export const Card = ({
   return (
     <>
       {index && (
-        <div className={styles.card}>
+        <div className={styles.indexCard}>
           <div className={styles.cardHeader}>
             <h3>0{index}</h3> <h5>{headline}</h5>
           </div>
@@ -43,12 +44,13 @@ export const Card = ({
         </div>
       )}
 
-      {price && (
+      {/* typeof i stället för truthy-kontroll — annars försvinner 0 kr */}
+      {typeof price === "number" && (
         <div className={styles.priceCard}>
           <div className={styles.cardHeader}>
             <h5>{headline}</h5>
+            {text && <p>{text}</p>}
           </div>
-          {text && <p>{text}</p>}
 
           <div className={styles.button}>
             <h5 className={styles.price}>{price}:-</h5>

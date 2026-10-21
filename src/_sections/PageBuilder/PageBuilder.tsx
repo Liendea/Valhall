@@ -42,7 +42,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                     text={pricingCard.product.description}
                     buttonText={pricingCard.buttonText}
                     buttonVariant={pricingCard.buttonVariant}
-                    memberType={pricingCard.product.memberType}
+                    memberType={pricingCard.product.memberType ?? undefined}
                   />
                 ))}
               </CardSection>

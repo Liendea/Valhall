@@ -1,7 +1,6 @@
 import type { PortableTextBlock } from "next-sanity";
 import type { SanityImageSource } from "@sanity/image-url";
 import type { WeekdayField } from "@/sanity/lib/weekdays";
-import { MemberItemProps } from "sanity";
 
 export type SectionHeader = {
   title: string;
@@ -113,8 +112,9 @@ export type MembershipProduct = {
 
 export type PricingCard = {
   _key: string;
-  buttonText: string;
-  buttonVariant: "simple" | "primary";
+  // Saknas när buttonVariant är "none"
+  buttonText?: string | null;
+  buttonVariant: "simple" | "primary" | "none";
   product: MembershipProduct;
 };
 

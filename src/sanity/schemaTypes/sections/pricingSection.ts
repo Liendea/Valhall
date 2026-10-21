@@ -32,11 +32,7 @@ export default defineType({
               to: [{ type: "membershipProduct" }],
               validation: (Rule) => Rule.required(),
             }),
-            defineField({
-              name: "buttonText",
-              type: "string",
-              validation: (Rule) => Rule.required(),
-            }),
+            // Varianten står före texten eftersom den avgör om texten behövs alls
             defineField({
               name: "buttonVariant",
               title: "Button variant",
@@ -45,11 +41,24 @@ export default defineType({
                 list: [
                   { title: "Simple", value: "simple" },
                   { title: "Primary", value: "primary" },
+                  { title: "Ingen knapp", value: "none" },
                 ],
                 layout: "radio",
               },
               initialValue: "simple",
               validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "buttonText",
+              type: "string",
+              hidden: ({ parent }) => parent?.buttonVariant === "none",
+              validation: (Rule) =>
+                Rule.custom((value, context) => {
+                  const variant = (context.parent as { buttonVariant?: string })
+                    ?.buttonVariant;
+                  if (variant === "none" || value) return true;
+                  return "Knapptext krävs när kortet har en knapp";
+                }),
             }),
           ],
           preview: {
@@ -57,7 +66,8 @@ export default defineType({
             prepare({ title, subtitle }) {
               return {
                 title,
-                subtitle: subtitle ? `${subtitle} kr` : undefined,
+                subtitle:
+                  typeof subtitle === "number" ? `${subtitle} kr` : undefined,
               };
             },
           },

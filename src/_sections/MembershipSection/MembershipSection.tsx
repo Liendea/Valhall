@@ -21,9 +21,9 @@ export const MembershipSection = async ({
   const products = (data ?? []) as MembershipOption[];
 
   return (
-    <>
+    <section className="membershipSection">
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
       <MembershipForm products={products} />
-    </>
+    </section>
   );
 };

@@ -2,7 +2,7 @@
 @use "@/styles/mixins" as *;
 
 // Index card
-.card {
+.indexCard {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -78,29 +78,33 @@
 
   .cardHeader {
     width: 100%;
-    border-bottom: 1px solid $color-dark-gray;
-    padding-bottom: $spacing-sm;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
 
     h5 {
       color: $color-primary;
+      border-bottom: 1px solid $color-dark-gray;
+      padding-bottom: $spacing-sm;
+    }
+
+    p {
+      color: $color-light-gray;
+      font-size: $body-text-sm;
     }
   }
 
-  p {
-    color: $color-light-gray;
-    font-size: $body-text-sm;
-  }
-
-  .price {
-    font-size: 2.5rem;
-    margin-left: auto;
-  }
   .button {
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: $spacing-sm;
+
+    .price {
+      font-size: 2.5rem;
+      margin-left: auto;
+    }
   }
   &:hover {
     border: 1px solid white;

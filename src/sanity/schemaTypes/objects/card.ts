@@ -25,7 +25,7 @@ export default defineType({
         ],
         layout: "radio",
       },
-      initialValue: "simple",
+      initialValue: "primary",
       validation: (Rule) => Rule.required(),
     }),
     defineField({

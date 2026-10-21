@@ -14,7 +14,8 @@ export default defineType({
       name: 'price',
       title: 'Price (SEK)',
       type: 'number',
-      validation: (Rule) => Rule.required().positive(),
+      // 0 = gratis, t.ex. prova-på-pass
+      validation: (Rule) => Rule.required().min(0),
     }),
     defineField({ name: 'description', type: 'text', rows: 3 }),
     defineField({
@@ -57,7 +58,7 @@ export default defineType({
     prepare({ title, subtitle }) {
       return {
         title,
-        subtitle: subtitle ? `${subtitle} kr` : undefined,
+        subtitle: typeof subtitle === 'number' ? `${subtitle} kr` : undefined,
       }
     },
   },
