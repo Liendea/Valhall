@@ -1,8 +1,10 @@
+import { Suspense } from "react";
+
 import { SectionHeader } from "@/_components/SectionHeader";
 import { sanityFetch } from "@/sanity/lib/live";
 import { membershipFormProductsQuery } from "@/sanity/lib/queries";
 import { MembershipForm } from "./components/MembershipForm";
-import type { MembershipOption } from "./types";
+import type { MembershipOption } from "./types/types";
 
 type MembershipSectionProps = {
   title: string;
@@ -23,7 +25,11 @@ export const MembershipSection = async ({
   return (
     <section className="membershipSection">
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
-      <MembershipForm products={products} />
+      {/* useSearchParams i formuläret kräver en Suspense-gräns för att
+          resten av sidan ska kunna förrenderas */}
+      <Suspense>
+        <MembershipForm products={products} />
+      </Suspense>
     </section>
   );
 };

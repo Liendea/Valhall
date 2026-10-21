@@ -39,10 +39,10 @@
     margin-bottom: $spacing-xl;
 
     @include tablet {
-      width: 60%;
+      width: 100%;
     }
     @include mobile {
-      width: 80%;
+      width: 100%;
     }
   }
 }

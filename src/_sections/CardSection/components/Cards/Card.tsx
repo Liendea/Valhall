@@ -2,7 +2,7 @@
 
 import { Button } from "../../../../_components/Button/Button";
 import styles from "./Card.module.scss";
-import { MemberType } from "@/_sections/MembershipSection/types";
+import { MemberType } from "@/_sections/MembershipSection/types/types";
 
 type CardProps = {
   headline: string;

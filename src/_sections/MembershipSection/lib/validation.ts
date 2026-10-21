@@ -3,7 +3,7 @@ import {
   memberTypeForAge,
   memberTypeLabels,
   type MemberType,
-} from "./types";
+} from "../types/types";
 
 // Servervalidering av medlemsformuläret. Webbläsarens validering går att
 // kringgå, så allt kontrolleras igen här innan något sparas.

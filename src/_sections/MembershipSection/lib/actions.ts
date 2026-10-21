@@ -7,7 +7,7 @@ import { groq } from "next-sanity";
 import { client } from "@/sanity/lib/client";
 import { getMembersClient } from "@/sanity/lib/membersClient";
 import { getStripe } from "@/lib/stripe";
-import type { MembershipFormState, MembershipOption } from "./types";
+import type { MembershipFormState, MembershipOption } from "../types/types";
 import { validateMembership } from "./validation";
 
 const productByIdQuery = groq`
