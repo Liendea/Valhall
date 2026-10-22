@@ -8,12 +8,12 @@
   align-items: flex-start;
   justify-content: space-between;
   width: clamp(350px, 15%, 500px);
-  min-height: 300px;
-  max-height: 450px;
+  min-height: 250px;
+  max-height: 350px;
   cursor: pointer;
   border-radius: $border-radius-md;
   border: 1px solid $color-dark-gray;
-  padding: $spacing-lg;
+  padding: $spacing-md;
   gap: $spacing-md;
   position: relative;
 
@@ -69,7 +69,7 @@
   max-height: 450px;
   border-radius: $border-radius-md;
   border: 1px solid $color-dark-gray;
-  padding: $spacing-lg;
+  padding: $spacing-md;
   gap: $spacing-md;
 
   @include mobile {
