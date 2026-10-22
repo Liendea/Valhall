@@ -1,15 +1,31 @@
 @use "@/styles/variables" as *;
 @use "@/styles/mixins" as *;
 
+// Länkar och knapp
 .navigation {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: $spacing-lg;
   width: 100%;
 
   @include tablet {
     display: none;
+  }
+
+  a:hover {
+    color: $color-primary;
+  }
+
+  // Länkar
+  .navigationLinks {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+    gap: $spacing-lg;
+
+    hr {
+      display: none;
+    }
   }
 
   &.open {
@@ -20,40 +36,24 @@
       align-items: center;
       background-color: $color-bg;
       height: 100vh;
-    }
-  }
+      padding-block: $spacing-lg;
 
-  .navigationLinks {
-    justify-content: center;
-    flex: 1;
-    display: flex;
-    gap: $spacing-lg;
-
-    hr {
-      display: none;
-    }
-    @include tablet {
-      flex-direction: column;
-      align-items: center;
-      gap: $spacing-xl;
-      flex: 0;
-      margin-block: 4rem;
-      text-transform: uppercase;
-      width: 100%;
-      gap: $spacing-lg;
+      .navigationLinks {
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-lg;
+        justify-content: flex-start;
+        width: 100%;
+        flex: 0;
+        margin-block: $spacing-lg;
+      }
 
       hr {
         display: block;
         border: 0.5px solid $color-dark-gray;
-      }
-
-      a {
-        width: 100%;
-        text-align: center;
+        opacity: 0.5;
+        margin-block: 0;
       }
     }
-  }
-  a:hover {
-    color: $color-primary;
   }
 }
