@@ -51,8 +51,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      justify-content: flex-start;
-      gap: $spacing-sm;
+      justify-content: space-around;
       flex: 1;
       padding: $spacing-md $spacing-lg;
       border-right: 0.5px solid $color-dark-gray;
@@ -61,6 +60,7 @@
         padding: $spacing-md $spacing-md;
         border: none;
         width: 100%;
+        justify-content: center;
       }
       // Välkommen till föreniningen
       h3 {
@@ -70,7 +70,6 @@
       .footerLogos {
         display: flex;
         align-items: center;
-        justify-content: flex-start;
         height: auto;
         gap: $spacing-lg;
 
@@ -82,6 +81,14 @@
         .vegvisir {
           height: 100%;
           width: clamp(15%, 100%, 6vw);
+        }
+      }
+      .gmr {
+        width: 80%;
+      }
+      @include mobile {
+        .gmr {
+          display: none;
         }
       }
     }
@@ -186,6 +193,7 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    border-top: 0.5px solid $color-dark-gray;
 
     @include tablet {
       padding: $spacing-lg $spacing-md;

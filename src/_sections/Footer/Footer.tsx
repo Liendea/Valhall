@@ -31,6 +31,13 @@ export const Footer = ({ settings }: FooterProps) => {
                 height={80}
               />
             </div>
+            <Image
+              src="/images/GMR.svg"
+              alt="Glädje mod respekt"
+              className={styles.gmr}
+              width={500}
+              height={100}
+            />
           </div>
           {/* Top Section Right - (Kontakt, location, tider, socials)*/}
           <div className={styles.topSectionRight}>
@@ -111,7 +118,6 @@ export const Footer = ({ settings }: FooterProps) => {
             </div>
           </div>
         </div>
-        <hr />
 
         {/* Bottom section */}
         <div className={styles.bottomSection}>
