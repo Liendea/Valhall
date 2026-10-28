@@ -36,6 +36,10 @@ a {
   color: inherit;
   text-decoration: none;
   font-family: $font-main;
+
+  &:hover {
+    color: $color-primary;
+  }
 }
 
 h1 {
