@@ -35,8 +35,8 @@ export const Footer = ({ settings }: FooterProps) => {
               src="/images/GMR.svg"
               alt="Glädje mod respekt"
               className={styles.gmr}
-              width={500}
-              height={100}
+              width={800}
+              height={50}
             />
           </div>
           {/* Top Section Right - (Kontakt, location, tider, socials)*/}
