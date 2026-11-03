@@ -41,7 +41,8 @@
   padding: $spacing-md 0;
   cursor: pointer;
   list-style: none; // döljer standard-pilen (Firefox/Chrome)
-
+  font-size: 16px;
+  text-transform: uppercase;
   &::-webkit-details-marker {
     display: none; // döljer standard-pilen (Safari)
   }

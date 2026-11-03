@@ -29,7 +29,7 @@ export const Card = ({
       {index && (
         <div className={styles.indexCard}>
           <div className={styles.cardHeader}>
-            <h3>0{index}</h3> <h5>{headline}</h5>
+            <h3>0{index}</h3> <h4>{headline}</h4>
           </div>
 
           {text && <p>{text}</p>}
@@ -48,7 +48,7 @@ export const Card = ({
       {typeof price === "number" && (
         <div className={styles.priceCard}>
           <div className={styles.cardHeader}>
-            <h5>{headline}</h5>
+            <h4>{headline}</h4>
             {text && <p>{text}</p>}
           </div>
 

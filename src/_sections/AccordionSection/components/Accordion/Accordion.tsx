@@ -20,7 +20,7 @@ export const Accordion = ({ name, items }: AccordionProps) => {
       {items.map((item) => (
         <details key={item._key} name={name} className={styles.item}>
           <summary className={styles.summary}>
-            <h4 className={styles.title}>{item.title}</h4>
+            <p className={styles.title}>{item.title}</p>
             <span className={styles.icon} aria-hidden="true" />
           </summary>
 

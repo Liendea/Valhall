@@ -45,39 +45,28 @@ h1 {
   color: $color-text;
 }
 h2 {
-  @include responsive-font($mobile-subhero, $subhero);
-  text-transform: uppercase;
-  font-weight: 300;
-  line-height: 90%;
-  color: $color-primary;
-}
-h3 {
   @include responsive-font($mobile-section-title, $section-title);
   text-transform: uppercase;
   color: $color-text;
   font-weight: 500;
   color: $color-text;
 }
-h4 {
+h3 {
   @include responsive-font($mobile-section-subtitle, $section-subtitle);
   text-transform: uppercase;
   color: $color-dark-gray;
   font-weight: 300;
 }
-h5 {
+h4 {
   @include responsive-font($mobile-text-headline, $text-headline);
   font-weight: 300;
   color: $color-text;
   text-transform: uppercase;
 }
+
 p {
-  font-size: $body-text-md;
+  font-size: $body-text-sm;
   font-weight: 100;
   color: $color-medium-gray;
   line-height: 1.5;
-}
-
-p.uppercase {
-  text-transform: uppercase;
-  font-weight: 100;
 }
