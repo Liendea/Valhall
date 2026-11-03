@@ -58,6 +58,11 @@
         gap: $spacing-sm;
         height: 100%;
 
+        @include mobile {
+          width: 100%;
+          border: none;
+        }
+
         &:first-child {
           @include mobile {
             border: none;
@@ -71,18 +76,14 @@
             border-bottom: 0.5px solid $color-dark-gray;
           }
         }
-
-        @include mobile {
-          width: 100%;
-          border: none;
-        }
       }
+
       // Öppettider
       .openingHours {
         .flexCol {
           li {
             display: flex;
-            gap: $spacing-lg;
+            gap: $spacing-md;
             list-style: none;
 
             .day,
@@ -94,11 +95,12 @@
         }
       }
 
-      //.location {}
-
       // Sociala medier länkar
       .socialMedia {
         .socials {
+          display: flex;
+          flex-direction: column;
+          gap: $spacing-sm;
           a {
             display: flex;
             align-items: center;
@@ -108,94 +110,94 @@
       }
     }
   }
-}
 
-// Bottom section Länkar + copyright
-.bottomSection {
-  width: 100%;
-  padding: $spacing-lg;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $spacing-xl;
-  border: 0.5px solid $color-dark-gray;
-
-  @include tablet {
-    padding: $spacing-lg $spacing-md;
-  }
-  @include mobile {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: $spacing-xl;
-    border: none;
-  }
-
-  // Valhall + vegvisir logo
-  .footerLogos {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: auto;
-    gap: $spacing-lg;
+  // Bottom section Länkar + copyright
+  .bottomSection {
     width: 100%;
+    padding: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-xl;
+    border: 0.5px solid $color-dark-gray;
 
+    @include tablet {
+      padding: $spacing-lg $spacing-md;
+    }
     @include mobile {
-      flex-direction: column-reverse;
-      gap: $spacing-md;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-xl;
+      border: none;
     }
 
-    .footerLogo {
-      width: 80%;
-      max-width: 800px;
-      display: block;
+    // Valhall + vegvisir logo
+    .footerLogos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       height: auto;
+      gap: $spacing-lg;
+      width: 100%;
 
       @include mobile {
+        flex-direction: column-reverse;
+        gap: $spacing-md;
+      }
+
+      .footerLogo {
+        width: 80%;
+        max-width: 800px;
+        display: block;
+        height: auto;
+
+        @include mobile {
+          width: 100%;
+        }
+      }
+
+      .vegvisir {
+        max-width: 200px;
+
+        @include mobile {
+          max-width: 100px;
+        }
+      }
+    }
+
+    // Lnkar
+    .linkSection {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: flex-start;
+      gap: $spacing-md;
+
+      @include mobile {
+        flex-direction: column;
+        align-items: center;
         width: 100%;
       }
     }
 
-    .vegvisir {
-      max-width: 200px;
-
-      @include mobile {
-        max-width: 100px;
-      }
-    }
-  }
-
-  // Lnkar
-  .linkSection {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    gap: $spacing-md;
-
-    @include mobile {
-      flex-direction: column;
+    //copyright + org info
+    .copyright {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
       width: 100%;
-    }
-  }
+      p {
+        text-align: center;
+        font-size: 10px;
+        color: $color-dark-gray;
+      }
 
-  //copyright + org info
-  .copyright {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    p {
-      text-align: center;
-      font-size: 10px;
-      color: $color-dark-gray;
-    }
-
-    @include mobile {
-      flex-direction: column;
-      align-items: center;
-      gap: $spacing-sm;
+      @include mobile {
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-sm;
+      }
     }
   }
 }

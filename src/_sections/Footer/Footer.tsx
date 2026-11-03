@@ -13,6 +13,7 @@ export const Footer = ({ settings }: FooterProps) => {
         <hr />
         {/* Top section - blocks */}
         <div className={styles.topSection}>
+          {/* Block - 1 */}
           <div className={styles.block}>
             {/* Contact */}
             <div className={styles.contact}>
@@ -45,6 +46,8 @@ export const Footer = ({ settings }: FooterProps) => {
               </div>
             </div>
           </div>
+
+          {/* Block - 2 */}
           <div className={styles.block}>
             {/* Location */}
             <div className={styles.location}>
