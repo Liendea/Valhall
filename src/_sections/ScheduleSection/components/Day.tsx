@@ -14,7 +14,7 @@ export const Day = ({ day }: ScheduleDayProps) => {
           {day.isToday && <h5>idag</h5>}
         </div>
         {day.isClosed ? (
-          <p>Stängt: {day.closedReason}</p>
+          <p className={styles.cancelledInfo}>Stängt: {day.closedReason}</p>
         ) : day.sessions.length === 0 ? (
           <p className={styles.noSessions}>Inga pass</p>
         ) : (
@@ -29,15 +29,24 @@ export const Day = ({ day }: ScheduleDayProps) => {
                 {/* _______________________________ */}
                 <div className={styles.sessionInfo}>
                   <p className={styles.sessionName}>
-                    {session.classType.name} {session.isExtra && "(extra)"}{" "}
+                    {session.classType.name}{" "}
+                    {session.isExtra && (
+                      <p className={styles.extraSessionInfo}>
+                        extra pass: {session.note}
+                      </p>
+                    )}
+                    {session.isCancelled && (
+                      <p className={styles.cancelledInfo}>
+                        inställt: {session.note}
+                      </p>
+                    )}
                   </p>
-                  {/* _______________________________ */}
+
                   <p className={styles.sessionTrainer}>
                     {session.trainers.map((t) => t.name).join(", ")}
                   </p>
+                  {/* _______________________________ */}
                 </div>
-                {session.isCancelled && `(inställt: ${session.note})`}
-                {/* _______________________________ */}
               </li>
             ))}
           </ul>

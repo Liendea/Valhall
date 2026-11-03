@@ -46,7 +46,6 @@
       flex-direction: column;
     }
 
-    // Vänstra sektionen "Välkommen till förerningen + logga + sigill"
     .topSectionLeft {
       display: flex;
       flex-direction: column;
@@ -60,34 +59,53 @@
         padding: $spacing-md $spacing-md;
         border: none;
         width: 100%;
+
+        align-items: center;
+        gap: $spacing-lg;
       }
-      // Välkommen till föreniningen
+
+      // Se till att alla direkta barn fyller ut bredden
+      > * {
+        width: 100%;
+      }
+
       h3 {
         color: $color-primary;
+
+        @include mobile {
+          text-align: center;
+        }
       }
-      // Valhalla loga + sigill
+
       .footerLogos {
         display: flex;
         align-items: center;
         height: auto;
         gap: $spacing-lg;
+        width: 100%;
+
+        @include mobile {
+          flex-direction: column-reverse;
+          gap: $spacing-md;
+        }
 
         .footerLogo {
-          flex: 1;
-          width: clamp(90%, 100%, 20vw);
+          width: 80%;
+          max-width: 800px;
+          display: block;
+          height: auto;
+
+          @include mobile {
+            width: 100%;
+          }
         }
 
         .vegvisir {
-          height: 100%;
-          width: clamp(15%, 100%, 6vw);
-        }
-      }
-      .gmr {
-        width: 40%;
-      }
-      @include mobile {
-        .gmr {
-          display: none;
+          max-width: 200px;
+
+          @include mobile {
+            max-width: 100px;
+          }
         }
       }
     }
@@ -220,6 +238,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;
+        gap: $spacing-sm;
       }
     }
   }

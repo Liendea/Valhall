@@ -23,7 +23,7 @@ export const ScheduleSection = ({
       <hr />
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
       <section className={styles.scheduleSection}>
-        {/* VECKO DAG*/}
+        {/* VECKODAG*/}
         {week.map((day) => (
           <Day key={day.date} day={day} />
         ))}

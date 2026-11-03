@@ -20,9 +20,13 @@ export default defineType({
     }),
   ],
   preview: {
-    select: { title: "title" },
-    prepare({ title }) {
-      return { title: `Sektion - ${title || "untitled"}` };
+    select: { title: "title", trainers: "trainers" },
+    prepare({ title, trainers }) {
+      const count = trainers?.length ?? 0;
+      return {
+        title: `Sektion - ${title || "untitled"}`,
+        subtitle: `${count} ${count === 1 ? "tränare" : "tränare"}`,
+      };
     },
   },
 });

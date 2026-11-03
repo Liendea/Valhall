@@ -18,7 +18,7 @@ export const Footer = ({ settings }: FooterProps) => {
             <div className={styles.footerLogos}>
               <Image
                 src="/logos/ValhallLogo.svg"
-                width={600}
+                width={500}
                 height={100}
                 alt="logo"
                 className={styles.footerLogo}
@@ -31,13 +31,6 @@ export const Footer = ({ settings }: FooterProps) => {
                 height={80}
               />
             </div>
-            <Image
-              src="/images/GMR.svg"
-              alt="Glädje mod respekt"
-              className={styles.gmr}
-              width={800}
-              height={50}
-            />
           </div>
           {/* Top Section Right - (Kontakt, location, tider, socials)*/}
           <div className={styles.topSectionRight}>

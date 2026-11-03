@@ -76,9 +76,13 @@ export default defineType({
     }),
   ],
   preview: {
-    select: { title: "title" },
-    prepare({ title }) {
-      return { title: `Sektion - ${title || "untitled"}` };
+    select: { title: "title", products: "products" },
+    prepare({ title, products }) {
+      const count = products?.length ?? 0;
+      return {
+        title: `Sektion - ${title || "untitled"}`,
+        subtitle: `${count} ${count === 1 ? "Priskort" : "Priskort"}`,
+      };
     },
   },
 });
