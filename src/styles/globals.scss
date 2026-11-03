@@ -16,11 +16,6 @@ body {
   color: $color-text;
   font-family: $font-main;
 }
-/* BORDER RUNT SIDAN
-html {
-  border: 3px solid $color-dark-gray;
-  border-radius: $border-radius-md;
-} */
 
 body.no-scroll {
   overflow: hidden;

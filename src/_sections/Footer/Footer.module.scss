@@ -5,6 +5,9 @@
   width: 100%;
   margin-top: 10rem;
 
+  hr {
+    margin: 0;
+  }
   // Alla länkar i footern
   a {
     color: $color-text;
@@ -17,152 +20,63 @@
       color: $color-primary;
     }
   }
-  // Copyright text längst ner i footern
-  .copyright {
-    display: flex;
-    justify-content: space-between;
-    margin: $spacing-md $spacing-lg;
-
-    p {
-      font-size: 10px;
-      color: $color-dark-gray;
-    }
-
-    @include tablet {
-      flex-direction: column;
-      gap: $spacing-md;
-      margin: $spacing-md;
-    }
-  }
 
   // Top Section
   .topSection {
     display: flex;
     width: 100%;
     height: 100%;
-    border-top: 0.5px solid $color-dark-gray;
+    justify-content: center;
 
     @include tablet {
+      flex-wrap: wrap;
+    }
+
+    @include mobile {
       flex-direction: column;
     }
 
-    .topSectionLeft {
+    .block {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      flex-direction: row;
       justify-content: center;
-      flex: 1;
-      padding: $spacing-md $spacing-lg;
-      border-right: 0.5px solid $color-dark-gray;
+      align-items: flex-start;
+      border-block: 0.5px solid $color-dark-gray;
+      width: 100%;
 
-      @include tablet {
-        padding: $spacing-md $spacing-md;
-        border: none;
-        width: 100%;
-
-        align-items: center;
-        gap: $spacing-lg;
-      }
-
-      // Se till att alla direkta barn fyller ut bredden
-      > * {
-        width: 100%;
-      }
-
-      h3 {
-        color: $color-primary;
-
-        @include mobile {
-          text-align: center;
-        }
-      }
-
-      .footerLogos {
-        display: flex;
-        align-items: center;
-        height: auto;
-        gap: $spacing-lg;
-        width: 100%;
-
-        @include mobile {
-          flex-direction: column-reverse;
-          gap: $spacing-md;
-        }
-
-        .footerLogo {
-          width: 80%;
-          max-width: 800px;
-          display: block;
-          height: auto;
-
-          @include mobile {
-            width: 100%;
-          }
-        }
-
-        .vegvisir {
-          max-width: 200px;
-
-          @include mobile {
-            max-width: 100px;
-          }
-        }
-      }
-    }
-
-    // Högra sektionen "Kontakt, öppettider, sociala medier"
-    .topSectionRight {
-      display: flex;
       @include mobile {
+        width: 100%;
         flex-direction: column;
+        border: none;
       }
 
-      .leftFlex,
-      .rightFlex {
+      > div {
+        border-right: 0.5px solid $color-dark-gray;
+        padding: $spacing-md $spacing-lg;
+        width: 100%;
         display: flex;
         flex-direction: column;
-        justify-content: flex-start;
         gap: $spacing-sm;
-        width: auto;
-        white-space: pre-line; // radbrytningar från Sanity
+        height: 100%;
 
-        // Rubrik
-        h4 {
-          margin-bottom: $spacing-md;
-        }
-        // Text
-        p {
-          margin-left: 5px;
-        }
+        &:first-child {
+          border-left: 0.5px solid $color-dark-gray;
 
-        > div {
-          padding: $spacing-md $spacing-md;
+          @include mobile {
+            border: none;
+            border-bottom: 0.5px solid $color-dark-gray;
+          }
         }
 
-        @include tablet {
-          border: none;
-          border-top: 0.5px solid $color-dark-gray;
-          width: 100%;
-        }
-      }
-      .leftFlex {
-        border-right: 0.5px solid $color-dark-gray;
-
-        @include tablet {
-          border-right: 0.5px solid $color-dark-gray;
-        }
         @include mobile {
-          border-right: none;
+          width: 100%;
+          border: none;
+          border-bottom: 0.5px solid $color-dark-gray;
         }
       }
-
       // Öppettider
       .openingHours {
-        border-top: 0.5px solid $color-dark-gray;
         .flexCol {
-          display: flex;
-          flex-direction: column;
-
           li {
             display: flex;
             gap: $spacing-lg;
@@ -177,69 +91,107 @@
         }
       }
 
-      .location {
-        border-bottom: 0.5px solid $color-dark-gray;
-      }
+      //.location {}
+
       // Sociala medier länkar
-      .socials {
-        display: flex;
-        flex-direction: column;
-        gap: $spacing-sm;
-
-        @include tablet {
-          margin-bottom: $spacing-md;
-        }
-
-        a {
-          display: flex;
-          align-items: center;
-          gap: $spacing-sm;
-
-          &:hover {
-            color: $color-primary;
+      .socialMedia {
+        .socials {
+          a {
+            display: flex;
+            align-items: center;
+            gap: $spacing-sm;
           }
         }
       }
     }
   }
+}
 
-  // Bottom section Länkar + copyright
-  .bottomSection {
-    padding: $spacing-lg;
+// Bottom section Länkar + copyright
+.bottomSection {
+  width: 100%;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xl;
+  border-top: 0.5px solid $color-dark-gray;
+
+  @include tablet {
+    padding: $spacing-lg $spacing-md;
+  }
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-xl;
+  }
+
+  // Valhall + vegvisir logo
+  .footerLogos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    gap: $spacing-lg;
+    width: 100%;
+
+    @include mobile {
+      flex-direction: column-reverse;
+      gap: $spacing-md;
+    }
+
+    .footerLogo {
+      width: 80%;
+      max-width: 800px;
+      display: block;
+      height: auto;
+
+      @include mobile {
+        width: 100%;
+      }
+    }
+
+    .vegvisir {
+      max-width: 200px;
+
+      @include mobile {
+        max-width: 100px;
+      }
+    }
+  }
+
+  // Lnkar
+  .linkSection {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: $spacing-md;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+  }
+
+  //copyright + org info
+  .copyright {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    border-top: 0.5px solid $color-dark-gray;
-
-    @include tablet {
-      padding: $spacing-lg $spacing-md;
+    p {
+      text-align: center;
+      font-size: 10px;
+      color: $color-dark-gray;
     }
+
     @include mobile {
       flex-direction: column;
-      align-items: flex-start;
-      gap: $spacing-xl;
-    }
-
-    .linkSection {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      align-items: flex-start;
-      gap: $spacing-lg;
-
-      @include mobile {
-        justify-content: space-between;
-        width: 100%;
-      }
-
-      .links {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        gap: $spacing-sm;
-      }
+      align-items: center;
+      gap: $spacing-sm;
     }
   }
 }
