@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./Button.module.scss";
 
-import { ArrowIcon } from "../Icons/ArrowIcon";
+import { ArrowIcon } from "../Icons/ArrowIcon-right";
 
 type ButtonProps = {
   text: string;

@@ -8,7 +8,7 @@ import {
   type FormEvent,
 } from "react";
 
-import { ArrowIcon } from "@/_components/Icons/ArrowIcon";
+import { ArrowIcon } from "@/_components/Icons/ArrowIcon-right";
 import { createMembership } from "../../lib/actions";
 import {
   isMinorType,

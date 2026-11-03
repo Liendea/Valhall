@@ -6,9 +6,27 @@
   padding: $spacing-xl;
   display: flex;
   flex-wrap: wrap;
-
   gap: $spacing-md;
   margin-block: $spacing-xl;
+
+  height: 500px;
+  overflow: hidden;
+  position: relative;
+
+  // Snygg gradient i botten när sektionen är stängd
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px; // Justera höjden på själva toningen
+    // Tonar från helt transparent till din bakgrundsfärg ($color-bg) eller svart
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), $color-bg);
+    pointer-events: none; // Gör så att man klickar "igenom" gradienten
+    transition: opacity 0.3s ease;
+    z-index: 1; // Ligger under knappen men över innehållet
+  }
 
   @include tablet {
     padding: $spacing-lg;
@@ -17,5 +35,49 @@
   @include mobile {
     padding: $spacing-md;
     justify-content: center;
+    height: 600px;
   }
+
+  button {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 2;
+
+    // 1. Gör bakgrunden halvtransparent (ändra det sista värdet 0.8 för mer/mindre genomskinlighet)
+    background-color: rgba(
+      0,
+      0,
+      0,
+      0.6
+    ); // Eller använd din bakgrundsvariabel med opacity om möjligt
+
+    // 2. Lägg till själva blur-effekten på det som är bakom knappen
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(
+      8px
+    ); // För stöd i vissa äldre webbläsare/Safari
+
+    color: $color-primary;
+    border: 1px solid $color-primary;
+    padding: $spacing-sm $spacing-sm $spacing-sm $spacing-md;
+    border-radius: $border-radius-lg;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: $body-text-sm;
+    line-height: normal;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $spacing-md;
+
+    &:hover {
+      background-color: $color-primary;
+      color: $color-bg;
+    }
+  }
+}
+.open {
+  height: 100%;
 }

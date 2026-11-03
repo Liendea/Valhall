@@ -3,21 +3,16 @@
 
 // Tränarkort
 .trainer {
-  flex: auto;
-  min-height: 300px;
-  max-width: 350px;
   display: flex;
   flex-direction: column;
-
+  width: 400px;
   border: 1px solid $color-dark-gray;
   border-radius: $border-radius-md;
-  padding: $spacing-md;
-  padding-bottom: 0;
-  padding-right: 0;
+  padding: $spacing-md 0 0 $spacing-md;
   overflow: hidden;
 
   @include mobile {
-    min-width: 100%;
+    width: 300px;
   }
 
   // Index, Namn och "egenskap" på samma rad, med en linje under.
