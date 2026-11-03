@@ -5,7 +5,8 @@
 .trainer {
   display: flex;
   flex-direction: column;
-  width: 400px;
+  width: 350px;
+  height: 250px;
   border: 1px solid $color-dark-gray;
   border-radius: $border-radius-md;
   padding: $spacing-md 0 0 $spacing-md;
