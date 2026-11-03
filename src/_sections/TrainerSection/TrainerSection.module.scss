@@ -43,20 +43,9 @@
     bottom: 1rem;
     right: 1rem;
     z-index: 2;
-
-    // 1. Gör bakgrunden halvtransparent (ändra det sista värdet 0.8 för mer/mindre genomskinlighet)
-    background-color: rgba(
-      0,
-      0,
-      0,
-      0.6
-    ); // Eller använd din bakgrundsvariabel med opacity om möjligt
-
-    // 2. Lägg till själva blur-effekten på det som är bakom knappen
+    background-color: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(
-      8px
-    ); // För stöd i vissa äldre webbläsare/Safari
+    -webkit-backdrop-filter: blur(8px);
 
     color: $color-primary;
     border: 1px solid $color-primary;
@@ -80,4 +69,5 @@
 }
 .open {
   height: 100%;
+  padding-bottom: $spacing-xl;
 }
