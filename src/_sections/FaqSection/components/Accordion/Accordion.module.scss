@@ -4,8 +4,15 @@
 .accordion {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
   border-top: 1px solid $color-dark-gray;
+  margin-top: $spacing-xl;
+
+  @include mobile {
+    width: 90%;
+  }
 }
 
 .item {

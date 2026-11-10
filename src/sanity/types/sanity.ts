@@ -79,9 +79,20 @@ export type ButtonBlock = {
 export type AboutBlock =
   CardBlock | TextBlock | AccordionBlock | ImageCarousel | ButtonBlock;
 
+// En punkt i aboutSection. Bilden har samma form som i karusellen.
+export type AboutItem = {
+  _key: string;
+  title: string;
+  body?: PortableTextBlock[] | null;
+  image?: Omit<CarouselImage, "_key"> | null;
+};
+
 export interface AboutSection extends SectionHeader {
   _type: "aboutSection";
   _key: string;
+  items?: AboutItem[] | null;
+  cta?: LinkButton | null;
+  // Äldre fält (blockbaserade layouten), används bara när `items` är tomt
   content?: AboutBlock[] | null;
   // Äldre fält, används bara som fallback när `content` är tomt
   cards?: Card[] | null;

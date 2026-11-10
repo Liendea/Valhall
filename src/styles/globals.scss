@@ -15,10 +15,23 @@ body {
   background-color: $color-bg;
   color: $color-text;
   font-family: $font-main;
+  width: 100%;
+  max-width: 1450px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 body.no-scroll {
   overflow: hidden;
+}
+
+section {
+  padding: $spacing-lg;
+  margin-bottom: $spacing-xl;
+
+  @include mobile {
+    padding: $spacing-sm;
+  }
 }
 
 hr {

@@ -1,11 +1,11 @@
-import { Accordion } from "@/_sections/AccordionSection/components/Accordion";
+import { Accordion } from "@/_sections/FaqSection/components/Accordion";
 import { SectionHeader } from "@/_components/SectionHeader";
 import type { AccordionItem } from "@/sanity/types/sanity";
-import styles from "./AccordionSection.module.scss";
+import styles from "./FaqSection.module.scss";
 
 // Ren layout-wrapper, samma mönster som CardSection. Används för allt
 // accordion-innehåll från Sanity (FAQ, värderingar osv.).
-type AccordionSectionProps = {
+type FaqSectionProps = {
   name: string;
   title: string;
   subtitle?: string;
@@ -13,20 +13,18 @@ type AccordionSectionProps = {
   items: AccordionItem[];
 };
 
-export const AccordionSection = ({
+export const FaqSection = ({
   name,
   title,
   subtitle,
   anchor,
   items,
-}: AccordionSectionProps) => {
+}: FaqSectionProps) => {
   return (
-    <>
-      <hr />
+    <section className={styles.faqSection}>
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
-      <section className={styles.accordionSection}>
-        <Accordion name={name} items={items} />
-      </section>
-    </>
+
+      <Accordion name={name} items={items} />
+    </section>
   );
 };

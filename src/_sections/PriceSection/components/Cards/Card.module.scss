@@ -1,0 +1,55 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+// Price card
+.priceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 325px;
+  height: 350px;
+  border-radius: $border-radius-md;
+  border: 1px solid rgb(27, 26, 26);
+  padding: $spacing-md;
+  gap: $spacing-md;
+  background-color: $color-bg;
+
+  @include mobile {
+    width: 100%;
+  }
+
+  .cardHeader {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+
+    h4 {
+      color: $color-primary;
+      border-bottom: 1px solid $color-dark-gray;
+      padding-bottom: $spacing-sm;
+    }
+
+    p {
+      color: $color-light-gray;
+      font-size: $body-text-sm;
+    }
+  }
+
+  .button {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $spacing-sm;
+
+    .price {
+      font-size: 2.5rem;
+      margin-left: auto;
+    }
+  }
+  &:hover {
+    border: 1px solid white;
+  }
+}

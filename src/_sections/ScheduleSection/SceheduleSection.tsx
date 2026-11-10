@@ -19,15 +19,13 @@ export const ScheduleSection = ({
 }: ScheduleSectionProps) => {
   const week = buildWeek(data.schedule);
   return (
-    <>
-      <hr />
+    <section className={styles.scheduleSection}>
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
-      <section className={styles.scheduleSection}>
-        {/* VECKODAG*/}
-        {week.map((day) => (
-          <Day key={day.date} day={day} />
-        ))}
-      </section>
-    </>
+
+      {/* VECKODAG*/}
+      {week.map((day) => (
+        <Day key={day.date} day={day} />
+      ))}
+    </section>
   );
 };

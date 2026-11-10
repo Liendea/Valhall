@@ -13,43 +13,50 @@ export const Day = ({ day }: ScheduleDayProps) => {
           <h4>{day.label}</h4>
           {day.isToday && <h5>idag</h5>}
         </div>
+
+        {/* Om det är stängt eller inställt visa info */}
         {day.isClosed ? (
           <p className={styles.cancelledInfo}>Stängt: {day.closedReason}</p>
         ) : day.sessions.length === 0 ? (
           <p className={styles.noSessions}>Inga pass</p>
         ) : (
-          <ul>
-            {/* Pass info : Tid. pass, tränare */}
-            {day.sessions.map((session) => (
-              <li key={session._key}>
-                {/* _______________________________ */}
-                <p className={styles.sessionTime}>
-                  {session.startTime} - {session.endTime}
-                </p>
-                {/* _______________________________ */}
-                <div className={styles.sessionInfo}>
-                  <p className={styles.sessionName}>
-                    {session.classType.name}{" "}
-                    {session.isExtra && (
-                      <p className={styles.extraSessionInfo}>
-                        extra pass: {session.note}
+          <>
+            {/* Om inte inställt visa dagens tränings pass */}
+            <ul>
+              {day.sessions.map((session) => (
+                <li key={session._key}>
+                  {/* Tid */}
+                  <div>
+                    <p className={styles.sessionTime}>
+                      {session.startTime} - {session.endTime}
+                    </p>
+                  </div>
+                  {/* Tränings pass och tränare */}
+                  <div className={styles.sessionInfo}>
+                    <p className={styles.sessionName}>
+                      {session.classType.name}{" "}
+                      {session.isExtra && (
+                        <p className={styles.extraSessionInfo}>
+                          extra pass: {session.note}
+                        </p>
+                      )}
+                      {session.isCancelled && (
+                        <p className={styles.cancelledInfo}>
+                          inställt: {session.note}
+                        </p>
+                      )}
+                    </p>
+                    {/* Tränare*/}
+                    <div>
+                      <p className={styles.sessionTrainer}>
+                        {session.trainers.map((t) => t.name).join(", ")}
                       </p>
-                    )}
-                    {session.isCancelled && (
-                      <p className={styles.cancelledInfo}>
-                        inställt: {session.note}
-                      </p>
-                    )}
-                  </p>
-
-                  <p className={styles.sessionTrainer}>
-                    {session.trainers.map((t) => t.name).join(", ")}
-                  </p>
-                  {/* _______________________________ */}
-                </div>
-              </li>
-            ))}
-          </ul>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </div>
     </>

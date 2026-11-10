@@ -20,30 +20,11 @@ export const Card = ({
   text,
   buttonText,
   buttonVariant,
-  index,
   price,
   memberType,
 }: CardProps) => {
   return (
     <>
-      {index && (
-        <div className={styles.indexCard}>
-          <div className={styles.cardHeader}>
-            <h3>0{index}</h3> <h4>{headline}</h4>
-          </div>
-
-          {text && <p>{text}</p>}
-
-          {buttonVariant !== "none" && buttonText && (
-            <Button
-              text={buttonText}
-              onClick={() => {}}
-              variant={buttonVariant}
-            />
-          )}
-        </div>
-      )}
-
       {/* typeof i stället för truthy-kontroll — annars försvinner 0 kr */}
       {typeof price === "number" && (
         <div className={styles.priceCard}>

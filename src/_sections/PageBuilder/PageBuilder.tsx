@@ -1,8 +1,8 @@
 import type { PageSection } from "@/sanity/types/sanity";
-import { CardSection } from "@/_sections/CardSection";
-import { Card } from "@/_sections/CardSection/components/Cards/Card";
+import { PriceSection } from "@/_sections/PriceSection";
+import { Card } from "@/_sections/PriceSection/components/Cards/Card";
 import { AboutSection } from "@/_sections/AboutSection";
-import { AccordionSection } from "@/_sections/AccordionSection";
+import { FaqSection } from "@/_sections/FaqSection";
 import { TrainerSection } from "@/_sections/TrainerSection";
 import { ScheduleSection } from "@/_sections/ScheduleSection";
 import { MembershipSection } from "@/_sections/MembershipSection";
@@ -28,7 +28,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             return <AboutSection key={section._key} data={section} />;
           case "pricingSection":
             return (
-              <CardSection
+              <PriceSection
                 key={section._key}
                 title={section.title}
                 subtitle={section.subtitle}
@@ -45,11 +45,11 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                     memberType={pricingCard.product.memberType ?? undefined}
                   />
                 ))}
-              </CardSection>
+              </PriceSection>
             );
           case "accordionSection":
             return (
-              <AccordionSection
+              <FaqSection
                 key={section._key}
                 name={section._key}
                 title={section.title}

@@ -1,0 +1,166 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+// wrapper
+.pillars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $spacing-lg;
+  align-items: start;
+  width: 100%;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Desktop: bilden står kvar medan listan scrollar förbi
+.media {
+  position: sticky;
+  top: $spacing-xl;
+  aspect-ratio: 1 / 1;
+  border-radius: $border-radius-md;
+  overflow: hidden;
+  background-color: $color-bg;
+  margin-top: 2rem;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// Alla bilder ligger staplade och tonar över varandra
+.mediaImage {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.02);
+  transition:
+    opacity 0.5s ease,
+    transform 0.8s ease;
+
+  &.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transform: none;
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  border-bottom: 0.5px solid $color-dark-gray;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  @include mobile {
+    &:last-child {
+      border-bottom: 0.5px solid $color-dark-gray;
+    }
+  }
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+.trigger {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-lg;
+  width: 100%;
+  min-height: 44px;
+  padding: $spacing-md 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 4px;
+  }
+
+  @include mobile {
+    gap: $spacing-md;
+    padding: $spacing-md 0;
+  }
+}
+
+.number {
+  flex: 0 0 2.5rem;
+  font-size: $body-text-md;
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.title {
+  @include responsive-font(20px, 28px);
+  color: $color-muted;
+  transition: color 0.2s ease;
+
+  .trigger:hover &,
+  .active & {
+    color: $color-text;
+  }
+}
+
+// Text content
+.panel {
+  // Linjerar med titeln, inte med siffran
+  padding: 0 0 $spacing-lg calc(2.5rem + #{$spacing-lg});
+  animation: reveal 0.35s ease;
+
+  @include mobile {
+    padding: 0 0 $spacing-lg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Bara på mobil — på desktop visas bilden i .media
+.panelImage {
+  display: none;
+
+  @include mobile {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    margin-bottom: $spacing-md;
+    border-radius: $border-radius-md;
+    overflow: hidden;
+
+    img {
+      object-fit: cover;
+    }
+  }
+}
+
+// body text i panel
+.body {
+  max-width: 60ch;
+  font-size: $body-text-md;
+  color: $color-light-gray;
+}

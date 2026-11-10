@@ -3,15 +3,14 @@
 
 .trainerSection {
   width: 100%;
-  padding: $spacing-xl;
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: $spacing-md;
-  margin-block: $spacing-xl;
-
-  height: 500px;
+  height: 550px;
   overflow: hidden;
   position: relative;
+  margin-block: $spacing-xl;
 
   // Snygg gradient i botten när sektionen är stängd
   &::after {

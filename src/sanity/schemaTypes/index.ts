@@ -19,6 +19,7 @@ import buttonBlock from './objects/buttonBlock'
 import card from './objects/card'
 import cardBlock from './objects/cardBlock'
 import accordionBlock from './objects/accordionBlock'
+import aboutItem from './objects/aboutItem'
 
 import accordionSection from './sections/accordionSection'
 import aboutSection from './sections/aboutSection'
@@ -49,6 +50,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     card,
     cardBlock,
     accordionBlock,
+    aboutItem,
     // Sections (objects — bara använda inuti pageBuilder-arrayen, inte egna
     // toppnivådokument)
     accordionSection,

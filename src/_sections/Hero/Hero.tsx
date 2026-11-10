@@ -1,6 +1,7 @@
 import type { HomePage } from "@/sanity/types/sanity";
 import styles from "./Hero.module.scss";
 import { Button } from "@/_components/Button/Button";
+import { HeroVideo } from "./HeroVideo";
 
 type HeroSectionProps = {
   data: HomePage;
@@ -16,30 +17,30 @@ export const Hero = ({ data }: HeroSectionProps) => {
   );
 
   return (
-    <>
-      <section className={styles.hero}>
-        <div className={styles.heroImage}>
-          <div role="img" aria-label="Valhall Logo" className={styles.logo} />
-        </div>
+    <section className={styles.hero}>
+      <HeroVideo />
+      <div className={styles.overlay} aria-hidden="true" />
 
-        <div className={styles.heroContent}>
-          <h1>{data.heroTitle}</h1>
-          <p>{data.heroSubtitle}</p>
+      <div className={styles.heroImage}>
+        <div role="img" aria-label="Valhall Logo" className={styles.logo} />
+      </div>
+
+      <div className={styles.heroContent}>
+        <h1>{data.heroTitle}</h1>
+        <p>{data.heroSubtitle}</p>
+      </div>
+      {buttons.length > 0 && (
+        <div className={styles.heroButtons}>
+          {buttons.map((button) => (
+            <Button
+              key={button._key}
+              text={button.label}
+              variant={button.variant}
+              href={button.href}
+            />
+          ))}
         </div>
-        {buttons.length > 0 && (
-          <div className={styles.heroButtons}>
-            {buttons.map((button) => (
-              <Button
-                key={button._key}
-                text={button.label}
-                variant={button.variant}
-                href={button.href}
-              />
-            ))}
-          </div>
-        )}
-      </section>
-      <hr />
-    </>
+      )}
+    </section>
   );
 };

@@ -5,11 +5,16 @@ import Image from "next/image";
 import { Navigation } from "../Navigation/Navigation";
 import type { ResolvedLink } from "@/sanity/types/sanity";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 // Så här många pixlar måste man scrolla åt ett håll innan headern reagerar
 // — annars fladdrar den vid små rörelser (t.ex. tumme på mobil).
 const SCROLL_THRESHOLD = 8;
+
+// Hur långt man scrollat innan headern på startsidan får sin vanliga
+// bakgrund. Innan dess ligger den genomskinlig ovanpå hero-videon.
+const TRANSPARENT_UNTIL = 40;
 
 type HeaderProps = {
   navLinks: ResolvedLink[];
@@ -29,11 +34,17 @@ export const Header = ({ navLinks }: HeaderProps) => {
   const [isHidden, setIsHidden] = useState(false);
   const lastScrollY = useRef(0);
 
+  // Startsidan: headern ligger ovanpå heron och är genomskinlig högst upp.
+  // Övriga sidor har ingen hero, där ligger den kvar i flödet som förut.
+  const isHome = usePathname() === "/";
+  const [isAtTop, setIsAtTop] = useState(true);
+
   useEffect(() => {
     lastScrollY.current = window.scrollY;
 
     const handleScroll = () => {
       const currentY = window.scrollY;
+      setIsAtTop(currentY < TRANSPARENT_UNTIL);
       const delta = currentY - lastScrollY.current;
       if (Math.abs(delta) < SCROLL_THRESHOLD) return;
 
@@ -48,9 +59,20 @@ export const Header = ({ navLinks }: HeaderProps) => {
 
   // En öppen meny ska aldrig kunna glida ut ur bild.
   const hideHeader = isHidden && !isOpen;
+  // En öppen meny behöver alltid bakgrund bakom loggan och krysset
+  const isTransparent = isHome && isAtTop && !isOpen;
+
+  const className = [
+    styles.header,
+    isHome ? styles.overlay : "",
+    isTransparent ? styles.transparent : "",
+    hideHeader ? styles.hidden : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <header className={`${styles.header} ${hideHeader ? styles.hidden : ""}`}>
+    <header className={className}>
       <div className={styles.flexRow}>
         <Link href="/">
           {" "}

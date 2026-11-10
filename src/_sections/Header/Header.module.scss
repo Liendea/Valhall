@@ -6,13 +6,33 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
   padding: $spacing-sm $spacing-md;
   position: sticky;
   top: 0;
   z-index: 1000;
   background-color: $color-bg;
   box-shadow: 0 30px 30px $color-bg;
-  transition: transform 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  // Startsidan: lyft ur flödet så att heron (och videon) börjar högst upp,
+  // bakom headern. Se padding-top i Hero.module.scss.
+  &.overlay {
+    position: fixed;
+    left: 0;
+    right: 0;
+  }
+
+  // Högst upp på startsidan: syns rakt igenom mot videon
+  &.transparent {
+    background-color: transparent;
+    box-shadow: none;
+  }
 
   // Scroll nedåt: glider upp ur bild men ligger kvar som sticky, så den kan
   // glida tillbaka direkt vid scroll uppåt (se Header.tsx).

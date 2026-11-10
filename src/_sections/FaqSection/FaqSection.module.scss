@@ -1,0 +1,7 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.faqSection {
+  width: 100%;
+  margin-block: $spacing-xl;
+}

@@ -1,0 +1,91 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+// Omslag runt griden + indikatorn. Marginalen ligger här i stället för på
+// griden, så att indikatorn hamnar direkt under korten.
+
+.priceSection {
+  border-radius: 30px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 30, 0.5) 0%,
+    rgba(25, 25, 25, 0.5) 50.96%,
+    rgba(30, 30, 30, 0.5) 100%
+  );
+
+  margin: $spacing-md;
+
+  @include mobile {
+    margin: $spacing-xl 0;
+    padding-bottom: $spacing-lg;
+  }
+
+  .CardSection {
+    display: flex;
+    flex-direction: row;
+
+    gap: $spacing-md;
+    padding-block: $spacing-lg;
+    flex-wrap: wrap;
+    width: 100%;
+
+    @include tablet {
+      padding: $spacing-lg;
+      justify-content: flex-start;
+      margin-block: $spacing-sm;
+    }
+
+    // Mobil: korten ligger på en rad och sveps i sidled med snap, samma
+    @include mobile {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: $spacing-md;
+      padding: $spacing-lg $spacing-sm;
+      scroll-padding-inline: $spacing-md;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      // Varje kort tar 85 % av bredden, så att en skymt av nästa kort visar
+      // att det går att svepa. Utan flex-shrink: 0 trycks alla kort ihop för
+      // att få plats på raden.
+      > * {
+        flex: 0 0 65%;
+        scroll-snap-align: start;
+      }
+
+      hr {
+        border: 0.5 solid $color-dark-gray;
+      }
+    }
+  }
+
+  // Streck under kortsliden på mobil — ett per kort.
+  .indicator {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding-inline: $spacing-md;
+  }
+
+  .indicatorItem {
+    width: 1.5rem;
+    height: 3px;
+    border-radius: 2px;
+    background: $color-text;
+    opacity: 0.25;
+    transition: opacity 0.2s ease;
+
+    &[data-active="true"] {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}

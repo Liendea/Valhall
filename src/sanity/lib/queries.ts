@@ -58,6 +58,9 @@ const pageBuilderProjection = `
     "schedule": ${weeklyScheduleProjection}
   },
   _type == "aboutSection" => {
+    items[]{ _key, title, body, image },
+    cta{ ${link}, variant },
+    // Gamla layouten, används bara tills items är ifyllt
     content[]{
       ...,
       _type == "buttonBlock" => { ${buttonBlockProjection} }

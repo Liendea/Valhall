@@ -2,9 +2,22 @@
 @use "@/styles/mixins" as *;
 
 .footer {
-  width: 100%;
-  margin-top: 10rem;
+  margin: 5rem $spacing-md 0 $spacing-md;
+  border-radius: 50px 50px 0 0;
+  background:
+    linear-gradient(
+      0deg,
+      var(--Dark, rgba(20, 20, 20, 0.2)) 18.75%,
+      rgba(59, 59, 59, 0.15) 84.13%,
+      rgba(102, 102, 102, 0.1) 100%
+    ),
+    var(--Dark, #141414);
+  padding-block: $spacing-lg;
 
+  @include mobile {
+    margin: 0;
+    padding-block: $spacing-md;
+  }
   hr {
     margin: 0;
   }
@@ -29,22 +42,17 @@
     justify-content: center;
 
     @include tablet {
-      flex-wrap: wrap;
-    }
-
-    @include mobile {
       flex-direction: column;
     }
 
     .block {
       display: flex;
-      flex-direction: row;
       justify-content: center;
       align-items: flex-start;
       border: 0.5px solid $color-dark-gray;
-      width: 100%;
+      border-bottom: none;
 
-      @include mobile {
+      @include tablet {
         width: 100%;
         flex-direction: column;
         border: none;
@@ -52,30 +60,23 @@
 
       > div {
         padding: $spacing-md $spacing-lg;
-        width: 100%;
         display: flex;
         flex-direction: column;
         gap: $spacing-sm;
         height: 100%;
+        width: 250px;
 
-        @include mobile {
+        @include tablet {
           width: 100%;
-          border: none;
+          border-bottom: 0.5px solid $color-dark-gray;
         }
+      }
 
-        &:first-child {
-          @include mobile {
-            border: none;
-            border-bottom: 0.5px solid $color-dark-gray;
-          }
-        }
-        &:last-child {
-          border-left: 0.5px solid $color-dark-gray;
-          @include mobile {
-            border: none;
-            border-bottom: 0.5px solid $color-dark-gray;
-          }
-        }
+      .divider {
+        width: 1px;
+        height: 100%;
+        background-color: $color-dark-gray;
+        padding: 0;
       }
 
       // Öppettider
@@ -101,6 +102,12 @@
           display: flex;
           flex-direction: column;
           gap: $spacing-sm;
+
+          @include mobile {
+            flex-direction: row;
+            gap: $spacing-md;
+            margin-top: $spacing-sm;
+          }
           a {
             display: flex;
             align-items: center;
@@ -119,16 +126,16 @@
     flex-direction: column;
     align-items: center;
     gap: $spacing-xl;
-    border: 0.5px solid $color-dark-gray;
+    border-top: 0.5px solid $color-dark-gray;
+    padding-bottom: none;
 
-    @include tablet {
-      padding: $spacing-lg $spacing-md;
-    }
     @include mobile {
       flex-direction: column;
       align-items: flex-start;
-      gap: $spacing-xl;
+      gap: $spacing-lg;
       border: none;
+      padding: $spacing-md;
+      padding-bottom: 0;
     }
 
     // Valhall + vegvisir logo
@@ -175,8 +182,8 @@
       gap: $spacing-md;
 
       @include mobile {
-        flex-direction: column;
         align-items: center;
+        flex-wrap: wrap;
         width: 100%;
       }
     }
@@ -187,6 +194,7 @@
       justify-content: space-between;
       align-items: center;
       width: 100%;
+      margin-top: $spacing-md;
       p {
         text-align: center;
         font-size: 10px;

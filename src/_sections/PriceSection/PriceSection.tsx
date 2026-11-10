@@ -1,12 +1,8 @@
 import type { ReactNode } from "react";
 import { SectionHeader } from "@/_components/SectionHeader";
 import { CardGrid } from "./CardGrid";
+import styles from "./PriceSection.module.scss";
 
-export { CardGrid };
-
-// Ren layout-wrapper — vet ingenting om var korten kommer ifrån. Används av
-// pricingSection (membershipProduct-referenser). Den datan mappas till
-// <Card>-props i page.tsx.
 type CardSectionProps = {
   title: string;
   subtitle?: string;
@@ -14,17 +10,16 @@ type CardSectionProps = {
   children: ReactNode;
 };
 
-export const CardSection = ({
+export const PriceSection = ({
   title,
   subtitle,
   anchor,
   children,
 }: CardSectionProps) => {
   return (
-    <>
-      <hr />
+    <section className={styles.priceSection}>
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
       <CardGrid>{children}</CardGrid>
-    </>
+    </section>
   );
 };

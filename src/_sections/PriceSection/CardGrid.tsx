@@ -7,15 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import styles from "./CardSection.module.scss";
+import styles from "./PriceSection.module.scss";
 
-// Bara själva kort-griden, utan rubrik och avdelare. Används av CardSection
-// och av kortblock inuti AboutSection.
-//
-// På mobil blir griden en sidledsscrol. Då visas streck under
-// korten: ett per kort, där det kort man står på har full opacitet.
-// Indikatorn renderas bara när innehållet faktiskt scrollar, så på
-// dator/surfplatta (där korten radbryts) syns den aldrig.
 export const CardGrid = ({ children }: { children: ReactNode }) => {
   const trackRef = useRef<HTMLElement>(null);
   const [count, setCount] = useState(0);
@@ -68,9 +61,9 @@ export const CardGrid = ({ children }: { children: ReactNode }) => {
 
   return (
     <div className={styles.cardGrid}>
-      <section ref={trackRef} className={styles.CardSection}>
+      <div ref={trackRef} className={styles.CardSection}>
         {children}
-      </section>
+      </div>
       {scrollable && count > 1 && (
         // Rent visuellt — korten går fortfarande att nå med svep och tab.
         <div className={styles.indicator} aria-hidden="true">
