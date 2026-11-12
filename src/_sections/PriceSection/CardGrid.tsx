@@ -10,7 +10,7 @@ import {
 import styles from "./PriceSection.module.scss";
 
 export const CardGrid = ({ children }: { children: ReactNode }) => {
-  const trackRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(0);
   const [active, setActive] = useState(0);
   const [scrollable, setScrollable] = useState(false);

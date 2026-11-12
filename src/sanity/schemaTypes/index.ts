@@ -1,32 +1,31 @@
-import { type SchemaTypeDefinition } from 'sanity'
+import { type SchemaTypeDefinition } from "sanity";
 
-import siteSettings from './documents/siteSettings'
-import homePage from './documents/homePage'
-import page from './documents/page'
-import trainer from './documents/trainer'
-import membershipProduct from './documents/membershipProduct'
-import classType from './documents/classType'
-import weeklySchedule from './documents/weeklySchedule'
+import siteSettings from "./documents/siteSettings";
+import homePage from "./documents/homePage";
+import page from "./documents/page";
+import trainer from "./documents/trainer";
+import membershipProduct from "./documents/membershipProduct";
+import classType from "./documents/classType";
+import weeklySchedule from "./documents/weeklySchedule";
 
-import accordionItem from './objects/accordionItem'
-import scheduleSession from './objects/scheduleSession'
-import extraSession from './objects/extraSession'
-import textBlock from './objects/textBlock'
-import imageCarousel from './objects/imageCarousel'
-import linkButton from './objects/linkButton'
-import navLink from './objects/navLink'
-import buttonBlock from './objects/buttonBlock'
-import card from './objects/card'
-import cardBlock from './objects/cardBlock'
-import accordionBlock from './objects/accordionBlock'
-import aboutItem from './objects/aboutItem'
+import accordionItem from "./objects/accordionItem";
+import scheduleSession from "./objects/scheduleSession";
+import extraSession from "./objects/extraSession";
 
-import accordionSection from './sections/accordionSection'
-import aboutSection from './sections/aboutSection'
-import trainerSection from './sections/trainerSection'
-import pricingSection from './sections/pricingSection'
-import scheduleSection from './sections/scheduleSection'
-import membershipSection from './sections/membershipSection'
+import linkButton from "./objects/linkButton";
+import navLink from "./objects/navLink";
+import buttonBlock from "./objects/buttonBlock";
+import card from "./objects/card";
+import cardBlock from "./objects/cardBlock";
+import accordionBlock from "./objects/accordionBlock";
+import aboutItem from "./objects/aboutItem";
+import textBlock from "./objects/textBlock";
+import accordionSection from "./sections/accordionSection";
+import aboutSection from "./sections/aboutSection";
+import trainerSection from "./sections/trainerSection";
+import pricingSection from "./sections/pricingSection";
+import scheduleSection from "./sections/scheduleSection";
+import membershipSection from "./sections/membershipSection";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -43,7 +42,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     scheduleSession,
     extraSession,
     textBlock,
-    imageCarousel,
+
     linkButton,
     navLink,
     buttonBlock,
@@ -60,4 +59,4 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     scheduleSection,
     membershipSection,
   ],
-}
+};

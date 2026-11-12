@@ -63,12 +63,6 @@ export type CarouselImage = {
   alt?: string | null;
 };
 
-export type ImageCarousel = {
-  _type: "imageCarousel";
-  _key: string;
-  images?: CarouselImage[] | null;
-};
-
 // Rad med knappar. Kan ligga i pageBuilder eller i aboutSection.content.
 export type ButtonBlock = {
   _type: "buttonBlock";
@@ -76,8 +70,7 @@ export type ButtonBlock = {
   buttons?: LinkButton[] | null;
 };
 
-export type AboutBlock =
-  CardBlock | TextBlock | AccordionBlock | ImageCarousel | ButtonBlock;
+export type AboutBlock = CardBlock | TextBlock | AccordionBlock | ButtonBlock;
 
 // En punkt i aboutSection. Bilden har samma form som i karusellen.
 export type AboutItem = {
@@ -200,7 +193,6 @@ export type PageSection =
   | ScheduleSection
   | MembershipSection
   | TextBlock
-  | ImageCarousel
   | ButtonBlock;
 
 export type LinkButton = {

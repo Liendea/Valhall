@@ -26,25 +26,6 @@ export default defineType({
       description: "Visas under punkterna, t.ex. Bli medlem. Valfri.",
       type: "linkButton",
     }),
-    // ÄLDRE FÄLT — den tidigare blockbaserade layouten. Sajten visar det här
-    // innehållet bara så länge Punkter är tom. Ta bort fältet (och fallbacken
-    // i AboutSection.tsx) när innehållet är flyttat.
-    defineField({
-      name: "content",
-      title: "Innehåll (gamla layouten)",
-      description:
-        "Flytta innehållet till Punkter ovan och töm sedan det här fältet.",
-      type: "array",
-      deprecated: { reason: "Ersatt av Punkter" },
-      hidden: ({ value }) => !value || (Array.isArray(value) && value.length === 0),
-      of: [
-        defineArrayMember({ type: "cardBlock" }),
-        defineArrayMember({ type: "textBlock" }),
-        defineArrayMember({ type: "accordionBlock" }),
-        defineArrayMember({ type: "imageCarousel" }),
-        defineArrayMember({ type: "buttonBlock" }),
-      ],
-    }),
   ],
   preview: {
     select: { title: "title", items: "items" },

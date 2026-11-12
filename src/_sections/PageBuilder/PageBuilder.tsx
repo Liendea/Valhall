@@ -7,7 +7,7 @@ import { TrainerSection } from "@/_sections/TrainerSection";
 import { ScheduleSection } from "@/_sections/ScheduleSection";
 import { MembershipSection } from "@/_sections/MembershipSection";
 import { TextBlock } from "@/_components/TextBlock";
-import { ImageCarousel } from "@/_components/ImageCarousel";
+
 import { ButtonRow } from "@/_components/ButtonRow";
 
 type PageBuilderProps = {
@@ -95,8 +95,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 body={section.body}
               />
             );
-          case "imageCarousel":
-            return <ImageCarousel key={section._key} data={section} />;
+
           case "buttonBlock":
             return <ButtonRow key={section._key} buttons={section.buttons} />;
 

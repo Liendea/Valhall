@@ -16,7 +16,6 @@ export const pageBuilderField = defineField({
     defineArrayMember({ type: "membershipSection" }),
     // Inte sektioner — saknar rubrik och ankare
     defineArrayMember({ type: "textBlock" }),
-    defineArrayMember({ type: "imageCarousel" }),
     defineArrayMember({ type: "buttonBlock" }),
   ],
   // Två sektioner med samma ankare ger två element med samma id —
