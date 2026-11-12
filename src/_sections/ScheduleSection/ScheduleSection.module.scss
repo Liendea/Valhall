@@ -73,18 +73,21 @@
 
     ul {
       list-style: none;
-      padding: 0;
-      margin: 0;
       display: flex;
       flex-direction: column;
-      gap: $spacing-sm;
       width: 100%;
 
       li {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        padding: $spacing-sm $spacing-md;
         width: 100%;
+
+        &:hover {
+          background-color: rgba(41, 41, 41, 0.254);
+          border-radius: $border-radius-md;
+        }
 
         > div {
           flex: 1;
