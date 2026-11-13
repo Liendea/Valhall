@@ -26,6 +26,12 @@
   @include mobile {
     display: none;
   }
+
+  .mediaInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
 }
 
 // Alla bilder ligger staplade och tonar över varandra

@@ -82,6 +82,8 @@ export const Header = ({ navLinks }: HeaderProps) => {
             className={styles.logo}
             width={150}
             height={50}
+            loading="eager"
+            fetchPriority="high"
           />
         </Link>
         <button

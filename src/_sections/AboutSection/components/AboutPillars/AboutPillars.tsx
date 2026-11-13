@@ -44,23 +44,25 @@ export const AboutPillars = ({ items, id }: AboutPillarsProps) => {
     <div className={styles.pillars}>
       {/* Dekorativ på desktop: samma bild finns med alt-text i panelen */}
       <div className={styles.media} aria-hidden="true">
-        {items.map((item, i) =>
-          hasImage(item) ? (
-            <Image
-              key={item._key}
-              className={`${styles.mediaImage} ${i === shown ? styles.visible : ""}`}
-              loader={sanityLoader}
-              src={urlFor(item.image!)
-                .width(DESKTOP_SIZE)
-                .height(DESKTOP_SIZE)
-                .fit("crop")
-                .url()}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 1px, 45vw"
-            />
-          ) : null,
-        )}
+        <div className={styles.mediaInner}>
+          {items.map((item, i) =>
+            hasImage(item) ? (
+              <Image
+                key={item._key}
+                className={`${styles.mediaImage} ${i === shown ? styles.visible : ""}`}
+                loader={sanityLoader}
+                src={urlFor(item.image!)
+                  .width(DESKTOP_SIZE)
+                  .height(DESKTOP_SIZE)
+                  .fit("crop")
+                  .url()}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 1px, 45vw"
+              />
+            ) : null,
+          )}
+        </div>
       </div>
 
       <ol className={styles.list}>
