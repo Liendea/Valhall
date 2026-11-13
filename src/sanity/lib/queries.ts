@@ -98,17 +98,6 @@ export const pageBySlugQuery = groq`
 }
 `;
 
-// Används av /varukorg och /betala — hämtar produkter direkt, inte via
-// homePage. Om kundkorgen bara sparar produkt-_id:n i klientstate och
-// re-fetchar priset här vid betalning (istället för att bära med sig priset
-// från startsidan hela vägen) kan priset aldrig bli inaktuellt om det ändras
-// i Sanity mellan sidladdning och betalning.
-export const membershipProductsQuery = groq`
-*[_type == "membershipProduct"] | order(sortOrder asc){
-  _id, name, price, description, billingPeriod
-}
-`;
-
 // Produkter som kan väljas i medlemsformuläret: har medlemstyp och
 // återkommande betalning. Priset visas bara — servern slår upp det igen
 // vid inskick (se MembershipSection/actions.ts).
@@ -118,11 +107,5 @@ export const membershipFormProductsQuery = groq`
   && billingPeriod in ["monthly", "yearly"]
 ] | order(sortOrder asc){
   _id, name, price, billingPeriod, memberType
-}
-`;
-
-export const membershipProductByIdQuery = groq`
-*[_type == "membershipProduct" && _id == $id][0]{
-  _id, name, price, description, billingPeriod
 }
 `;
