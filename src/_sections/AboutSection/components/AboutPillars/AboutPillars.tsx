@@ -69,7 +69,7 @@ export const AboutPillars = ({ items, id }: AboutPillarsProps) => {
           const panelId = `${id}-panel-${i}`;
           return (
             <li key={item._key} className={styles.item}>
-              <h4 className={styles.heading}>
+              <h3 className={styles.heading}>
                 <button
                   type="button"
                   className={`${styles.trigger} ${isActive ? styles.active : ""}`}
@@ -82,7 +82,7 @@ export const AboutPillars = ({ items, id }: AboutPillarsProps) => {
                   </span>
                   <span className={styles.title}>{item.title}</span>
                 </button>
-              </h4>
+              </h3>
 
               <div id={panelId} className={styles.panel} hidden={!isActive}>
                 {hasImage(item) && (
