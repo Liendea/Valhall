@@ -15,7 +15,7 @@ export const Footer = ({ settings }: FooterProps) => {
         <div className={styles.block}>
           {/* Social media */}
           <div className={styles.socialMedia}>
-            <h4>Följ oss</h4>
+            <h3>Följ oss</h3>
             <div className={styles.socials}>
               {settings?.socialLinks?.map((link) =>
                 link.url && link.platform ? (
@@ -41,7 +41,7 @@ export const Footer = ({ settings }: FooterProps) => {
           <div className={styles.divider} />
           {/* Location */}
           <div className={styles.location}>
-            <h4>Location</h4>
+            <h3>Location</h3>
             <p>
               {settings?.address}
               <br />
@@ -60,7 +60,7 @@ export const Footer = ({ settings }: FooterProps) => {
         <div className={styles.block}>
           {/* Öppettider */}
           <div className={styles.openingHours}>
-            <h4>Tider</h4>
+            <h3>Tider</h3>
             {/* Nyckel–värde-par: dag → tider. <div> runt varje par är
                 tillåtet i <dl> och behövs för radlayouten. */}
             <dl className={styles.flexCol}>
@@ -75,7 +75,7 @@ export const Footer = ({ settings }: FooterProps) => {
           <div className={styles.divider} />
           {/* Contact */}
           <div className={styles.contact}>
-            <h4>Kontakt</h4>
+            <h3>Kontakt</h3>
             {settings?.contactEmail && (
               <a href={`mailto:${settings?.contactEmail}`}>
                 <p> {settings?.contactEmail} </p>

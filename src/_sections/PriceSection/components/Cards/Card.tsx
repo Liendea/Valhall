@@ -27,12 +27,12 @@ export const Card = ({
       {typeof price === "number" && (
         <div className={styles.priceCard}>
           <div className={styles.cardHeader}>
-            <h4>{headline}</h4>
+            <h3>{headline}</h3>
             {text && <p>{text}</p>}
           </div>
 
           <div className={styles.button}>
-            <h5 className={styles.price}>{price}:-</h5>
+            <p className={styles.price}>{price}:-</p>
             {buttonVariant !== "none" && buttonText && (
               <Button
                 text={buttonText}

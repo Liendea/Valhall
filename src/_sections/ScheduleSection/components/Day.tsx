@@ -10,8 +10,8 @@ export const Day = ({ day }: ScheduleDayProps) => {
     <>
       <div key={day.date} className={styles.scheduleDay}>
         <div className={styles.dayHeader}>
-          <h4>{day.label}</h4>
-          {day.isToday && <h5>idag</h5>}
+          <h3>{day.label}</h3>
+          {day.isToday && <span className={styles.today}>idag</span>}
         </div>
 
         {/* Om det är stängt eller inställt visa info */}

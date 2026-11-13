@@ -36,6 +36,10 @@
   .sectionSubtitle {
     margin-top: $spacing-sm;
     width: 60%;
+    font-size: $section-subtitle;
+    text-transform: uppercase;
+    color: $color-dark-gray;
+    font-weight: 300;
 
     @include tablet {
       width: 100%;
@@ -43,6 +47,7 @@
 
     @include mobile {
       width: 100%;
+      font-size: $mobile-section-subtitle;
     }
   }
 }

@@ -58,13 +58,13 @@
       }
     }
 
-    h4 {
+    h3 {
       color: $color-primary;
       font-weight: 300;
       text-transform: uppercase;
     }
 
-    h5 {
+    .today {
       border: 1px solid $color-primary;
       padding: $spacing-sm $spacing-md;
       border-radius: $border-radius-lg;

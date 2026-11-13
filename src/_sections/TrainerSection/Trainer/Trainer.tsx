@@ -17,7 +17,7 @@ export const TrainerItem = ({ items }: TrainerProps) => {
         <div key={trainer._id} className={styles.trainer}>
           {/* Namn och egenskap */}
           <div className={styles.trainerName}>
-            <h4>{trainer.name}</h4>
+            <h3>{trainer.name}</h3>
             <div className={styles.flexRow}>
               <Image src="/icons/Star.svg" alt="" width={15} height={15} />
               <p>{trainer.bio}</p>
@@ -41,7 +41,11 @@ export const TrainerItem = ({ items }: TrainerProps) => {
                 <Image
                   loader={sanityLoader}
                   // 3:4 — loadern skalar till rätt bredd per skärm
-                  src={urlFor(trainer.photo).width(600).height(800).fit("crop").url()}
+                  src={urlFor(trainer.photo)
+                    .width(600)
+                    .height(800)
+                    .fit("crop")
+                    .url()}
                   alt={trainer.name}
                   width={600}
                   height={800}
@@ -49,8 +53,6 @@ export const TrainerItem = ({ items }: TrainerProps) => {
                   sizes="(max-width: 400px) 100vw, 350px"
                 />
               ) : (
-                // Reservbild när tränaren saknar foto i Sanity. Tom alt:
-                // loggan säger inget om personen, namnet står redan i <h3>.
                 <Image
                   src={FALLBACK_IMAGE}
                   alt=""

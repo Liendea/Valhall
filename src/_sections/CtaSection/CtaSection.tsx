@@ -17,9 +17,9 @@ export const CtaSection = ({
     <section className={styles.ctaSection}>
       <div className={styles.ctaSectionContent}>
         <h2 className={styles.ctaSectionTitle}>{title}</h2>
-        <h4 className={styles.ctaSectionText}>
+        <p className={styles.ctaSectionText}>
           <AnimatedText texts={animatedTexts ?? []} />
-        </h4>
+        </p>
 
         {button?.label && button.href && (
           <Button

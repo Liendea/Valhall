@@ -67,10 +67,10 @@ h2 {
   font-family: $font-display;
 }
 h3 {
-  @include responsive-font($mobile-section-subtitle, $section-subtitle);
-  text-transform: uppercase;
-  color: $color-dark-gray;
+  @include responsive-font($mobile-text-headline, $text-headline);
   font-weight: 300;
+  color: $color-text;
+  text-transform: uppercase;
 }
 h4 {
   @include responsive-font($mobile-text-headline, $text-headline);

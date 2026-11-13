@@ -19,7 +19,7 @@ export const SectionHeader = ({
         <SectionArrowIcon className={styles.arrow} />
         <h2>{title}</h2>
       </div>
-      {subtitle && <h3 className={styles.sectionSubtitle}>{subtitle}</h3>}
+      {subtitle && <p className={styles.sectionSubtitle}>{subtitle}</p>}
     </div>
   );
 };
