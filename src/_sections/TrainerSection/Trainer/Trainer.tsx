@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
+import { sanityLoader } from "@/sanity/lib/imageLoader";
 import type { Trainer } from "@/sanity/types/sanity";
 import styles from "./Trainer.module.scss";
 
@@ -38,10 +39,14 @@ export const TrainerItem = ({ items }: TrainerProps) => {
             <div className={styles.trainerImg}>
               {trainer.photo ? (
                 <Image
-                  src={urlFor(trainer.photo).width(600).height(800).url()}
+                  loader={sanityLoader}
+                  // 3:4 — loadern skalar till rätt bredd per skärm
+                  src={urlFor(trainer.photo).width(600).height(800).fit("crop").url()}
                   alt={trainer.name}
                   width={600}
                   height={800}
+                  // .trainerImg har max-width: 350px
+                  sizes="(max-width: 400px) 100vw, 350px"
                 />
               ) : (
                 // Reservbild när tränaren saknar foto i Sanity. Tom alt:

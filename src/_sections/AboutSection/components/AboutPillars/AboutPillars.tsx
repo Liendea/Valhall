@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { RichText } from "@/_components/RichText";
 import { urlFor } from "@/sanity/lib/image";
+import { sanityLoader } from "@/sanity/lib/imageLoader";
 import type { AboutItem } from "@/sanity/types/sanity";
 import styles from "./AboutPillars.module.scss";
 
@@ -15,7 +16,8 @@ type AboutPillarsProps = {
   id: string;
 };
 
-// Måste matcha aspect-ratio i scss-filen
+// Anger proportionen (måste matcha aspect-ratio i scss-filen). Den faktiska
+// bredden väljs av next/image utifrån `sizes`, se sanityLoader.
 const DESKTOP_SIZE = 1000;
 const MOBILE_WIDTH = 900;
 const MOBILE_HEIGHT = 675;
@@ -47,11 +49,11 @@ export const AboutPillars = ({ items, id }: AboutPillarsProps) => {
             <Image
               key={item._key}
               className={`${styles.mediaImage} ${i === shown ? styles.visible : ""}`}
+              loader={sanityLoader}
               src={urlFor(item.image!)
                 .width(DESKTOP_SIZE)
                 .height(DESKTOP_SIZE)
                 .fit("crop")
-                .auto("format")
                 .url()}
               alt=""
               fill
@@ -86,11 +88,11 @@ export const AboutPillars = ({ items, id }: AboutPillarsProps) => {
                 {hasImage(item) && (
                   <div className={styles.panelImage}>
                     <Image
+                      loader={sanityLoader}
                       src={urlFor(item.image!)
                         .width(MOBILE_WIDTH)
                         .height(MOBILE_HEIGHT)
                         .fit("crop")
-                        .auto("format")
                         .url()}
                       alt={item.image?.alt ?? ""}
                       fill
