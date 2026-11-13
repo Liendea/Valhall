@@ -5,7 +5,7 @@
   margin-left: auto;
   margin-right: auto;
   width: 80%;
-  padding: $spacing-xl;
+  padding: $spacing-lg;
   background:
     linear-gradient(
       90deg,
@@ -17,6 +17,10 @@
     ),
     #141414;
   border-radius: $border-radius-lg;
+
+  @include mobile {
+    width: 100%;
+  }
 
   .ctaSectionContent {
     display: flex;
