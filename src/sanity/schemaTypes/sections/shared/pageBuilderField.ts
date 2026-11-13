@@ -14,6 +14,7 @@ export const pageBuilderField = defineField({
     defineArrayMember({ type: "pricingSection" }),
     defineArrayMember({ type: "scheduleSection" }),
     defineArrayMember({ type: "membershipSection" }),
+    defineArrayMember({ type: "ctaSection" }),
     // Inte sektioner — saknar rubrik och ankare
     defineArrayMember({ type: "textBlock" }),
     defineArrayMember({ type: "buttonBlock" }),

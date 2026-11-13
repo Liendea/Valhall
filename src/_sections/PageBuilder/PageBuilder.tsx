@@ -7,7 +7,7 @@ import { TrainerSection } from "@/_sections/TrainerSection";
 import { ScheduleSection } from "@/_sections/ScheduleSection";
 import { MembershipSection } from "@/_sections/MembershipSection";
 import { TextBlock } from "@/_components/TextBlock";
-
+import { CtaSection } from "@/_sections/CtaSection";
 import { ButtonRow } from "@/_components/ButtonRow";
 
 type PageBuilderProps = {
@@ -17,6 +17,10 @@ type PageBuilderProps = {
 // Renderar en pageBuilder-array från Sanity — används av startsidan och av
 // sidor skapade i Studio. Ny sektionstyp: lägg till ett case här, typen i
 // PageSection (sanity.ts) och en rad i pageBuilderField.ts.
+//
+// Varje case skickar explicita props — komponenterna känner inte till
+// Sanity-objektets form, bara sina egna props. Här sker all mappning från
+// Sanity-data till komponent (t.ex. trainers → items, _key → id).
 export const PageBuilder = ({ sections }: PageBuilderProps) => {
   if (!sections?.length) return null;
 
@@ -25,7 +29,17 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
       {sections.map((section) => {
         switch (section._type) {
           case "aboutSection":
-            return <AboutSection key={section._key} data={section} />;
+            return (
+              <AboutSection
+                key={section._key}
+                id={section._key}
+                title={section.title}
+                subtitle={section.subtitle}
+                anchor={section.anchor}
+                items={section.items}
+                cta={section.cta}
+              />
+            );
           case "pricingSection":
             return (
               <PriceSection
@@ -75,7 +89,7 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 title={section.title}
                 subtitle={section.subtitle}
                 anchor={section.anchor}
-                data={section}
+                schedule={section.schedule}
               />
             );
           case "membershipSection":
@@ -98,7 +112,15 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
 
           case "buttonBlock":
             return <ButtonRow key={section._key} buttons={section.buttons} />;
-
+          case "ctaSection":
+            return (
+              <CtaSection
+                key={section._key}
+                title={section.title}
+                button={section.button}
+                animatedTexts={section.animatedTexts}
+              />
+            );
           default:
             return null;
         }

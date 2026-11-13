@@ -4,20 +4,18 @@ import styles from "./ScheduleSection.module.scss";
 import { SectionHeader } from "@/_components/SectionHeader/SectionHeader";
 import { Day } from "./components/Day";
 
-type ScheduleSectionProps = {
-  title: string;
-  subtitle?: string;
-  anchor?: string | null;
-  data: ScheduleSectionData;
-};
+type ScheduleSectionProps = Pick<
+  ScheduleSectionData,
+  "title" | "subtitle" | "anchor" | "schedule"
+>;
 
 export const ScheduleSection = ({
   title,
   subtitle,
   anchor,
-  data,
+  schedule,
 }: ScheduleSectionProps) => {
-  const week = buildWeek(data.schedule);
+  const week = buildWeek(schedule);
   return (
     <section className={styles.scheduleSection}>
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />

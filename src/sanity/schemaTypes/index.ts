@@ -26,6 +26,7 @@ import trainerSection from "./sections/trainerSection";
 import pricingSection from "./sections/pricingSection";
 import scheduleSection from "./sections/scheduleSection";
 import membershipSection from "./sections/membershipSection";
+import ctaSection from "./sections/ctaSection";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -58,5 +59,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     pricingSection,
     scheduleSection,
     membershipSection,
+    ctaSection,
   ],
 };

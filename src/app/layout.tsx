@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Aldrich } from "next/font/google";
+
+const aldrich = Aldrich({
+  weight: "400", // Aldrich finns bara i 400
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-aldrich",
+});
 
 const schibstedGrotesk = localFont({
   src: [
@@ -26,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${schibstedGrotesk.variable} h-full antialiased`}
+      className={`${schibstedGrotesk.variable} ${aldrich.variable} h-full antialiased`}
     >
       <body>{children}</body>
     </html>

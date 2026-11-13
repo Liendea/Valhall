@@ -1,1 +1,1 @@
-export { ScheduleSection } from "./SceheduleSection";
+export { ScheduleSection } from "./ScheduleSection";

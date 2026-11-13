@@ -177,6 +177,13 @@ export interface MembershipSection extends SectionHeader {
   _key: string;
 }
 
+export type CtaSection = {
+  _type: "ctaSection";
+  _key: string;
+  title: string;
+  animatedTexts: string[] | null;
+  button?: LinkButton | null;
+};
 // Fristående textblock i pageBuilder. Ingen SectionHeader, inget ankare.
 export type TextBlock = {
   _type: "textBlock";
@@ -193,10 +200,12 @@ export type PageSection =
   | ScheduleSection
   | MembershipSection
   | TextBlock
-  | ButtonBlock;
+  | ButtonBlock
+  | CtaSection;
 
 export type LinkButton = {
-  _key: string;
+  // Saknas (null) när knappen är ett enskilt fält, t.ex. ctaSection.button
+  _key?: string | null;
   label?: string | null;
   variant: "simple" | "primary";
   // Räknas ut i GROQ, se NavLink

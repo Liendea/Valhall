@@ -1,0 +1,66 @@
+.wrapper,
+.single {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.track {
+  display: grid;
+  overflow: hidden;
+}
+
+.item {
+  grid-area: 1 / 1; // aktuell och föregående text i samma cell
+  width: 100%; // 100 % i translateX = hela bredden, inte textens bredd
+  text-align: center;
+  white-space: nowrap;
+  animation-duration: var(--slide-ms);
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+}
+
+.enter {
+  animation-name: slideIn;
+}
+
+.exit {
+  animation-name: slideOut;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+// Ingen rörelse — texten byts direkt
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation: none;
+  }
+  .exit {
+    display: none;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

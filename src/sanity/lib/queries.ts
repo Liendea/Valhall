@@ -60,13 +60,13 @@ const pageBuilderProjection = `
   _type == "aboutSection" => {
     items[]{ _key, title, body, image },
     cta{ ${link}, variant },
-    // Gamla layouten, används bara tills items är ifyllt
-    content[]{
-      ...,
-      _type == "buttonBlock" => { ${buttonBlockProjection} }
-    }
+
   },
-  _type == "buttonBlock" => { ${buttonBlockProjection} }
+  _type == "buttonBlock" => { ${buttonBlockProjection} },
+  _type == "ctaSection" => {
+    button{ ${link}, variant }
+  },
+
 `;
 
 export const homePageQuery = groq`

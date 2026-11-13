@@ -56,6 +56,7 @@ h1 {
   text-transform: uppercase;
   line-height: 90%;
   color: $color-text;
+  font-family: $font-display;
 }
 h2 {
   @include responsive-font($mobile-section-title, $section-title);
@@ -63,6 +64,7 @@ h2 {
   color: $color-text;
   font-weight: 500;
   color: $color-text;
+  font-family: $font-display;
 }
 h3 {
   @include responsive-font($mobile-section-subtitle, $section-subtitle);

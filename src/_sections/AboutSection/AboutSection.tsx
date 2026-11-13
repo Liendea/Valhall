@@ -6,31 +6,35 @@ import { AboutPillars } from "./components/AboutPillars";
 import type { AboutSection as AboutSectionData } from "@/sanity/types/sanity";
 import styles from "./AboutSection.module.scss";
 
-type AboutSectionProps = {
-  data: AboutSectionData;
+type AboutSectionProps = Pick<
+  AboutSectionData,
+  "title" | "subtitle" | "anchor" | "items" | "cta"
+> & {
+  // Unikt per sektion — skiljer flera AboutSection på samma sida åt
+  id: string;
 };
 
-export const AboutSection = ({ data }: AboutSectionProps) => {
-  const items = data.items ?? [];
-  const cta = data.cta;
+export const AboutSection = ({
+  id,
+  title,
+  subtitle,
+  anchor,
+  items,
+  cta,
+}: AboutSectionProps) => {
+  if (!items?.length) return null;
 
-  if (items.length > 0) {
-    return (
-      <section className={styles.aboutSection}>
-        <SectionHeader
-          title={data.title}
-          subtitle={data.subtitle}
-          anchor={data.anchor}
-        />
-        <div className={styles.pillarsWrapper}>
-          <AboutPillars items={items} id={data._key} />
-          {cta?.label && cta.href && (
-            <div className={styles.cta}>
-              <Button text={cta.label} variant={cta.variant} href={cta.href} />
-            </div>
-          )}
-        </div>
-      </section>
-    );
-  }
+  return (
+    <section className={styles.aboutSection}>
+      <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
+      <div className={styles.pillarsWrapper}>
+        <AboutPillars items={items} id={id} />
+        {cta?.label && cta.href && (
+          <div className={styles.cta}>
+            <Button text={cta.label} variant={cta.variant} href={cta.href} />
+          </div>
+        )}
+      </div>
+    </section>
+  );
 };
