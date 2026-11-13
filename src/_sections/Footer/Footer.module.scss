@@ -23,11 +23,10 @@
   }
   // Alla länkar i footern
   a {
-    color: $color-text;
+    color: $color-light-gray;
     text-decoration: none;
     font-weight: 100;
     font-size: 14px;
-    color: $color-dark-gray;
 
     &:hover {
       color: $color-primary;
@@ -82,15 +81,23 @@
       // Öppettider
       .openingHours {
         .flexCol {
-          li {
+          margin: 0;
+
+          .row {
             display: flex;
             gap: $spacing-md;
-            list-style: none;
 
             .day,
             .hours {
               width: 25%;
+              margin: 0; // <dd> har 40px margin-left som standard
               text-align: left;
+              // Samma typografi som den globala p-regeln, som inte längre
+              // träffar nu när texten ligger i <dt>/<dd>
+              font-size: $body-text-sm;
+              font-weight: 100;
+              color: $color-medium-gray;
+              line-height: 1.5;
             }
           }
         }

@@ -25,7 +25,11 @@ export const Navigation = ({ links, isOpen, setIsOpen }: NavigationProps) => {
   };
 
   return (
-    <nav className={`${styles.navigation} ${isOpen ? styles.open : ""}`}>
+    <nav
+      id="main-navigation"
+      aria-label="Huvudmeny"
+      className={`${styles.navigation} ${isOpen ? styles.open : ""}`}
+    >
       <div className={styles.navigationLinks}>
         {links.map((link) => (
           <Fragment key={link._key}>

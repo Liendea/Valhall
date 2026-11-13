@@ -32,7 +32,7 @@ export default function MembershipThanksPage() {
           Om du inte hittar svaret på dina funderingar där, är det bara att höra
           av dig till oss på mejlen:{" "}
         </p>
-        <Link href="mailto:">info@valhallkampcenter.se</Link>{" "}
+        <Link href="mailto:info@valhallkampcenter.se">info@valhallkampcenter.se</Link>{" "}
         <div className={styles.button}>
           <Button text="Till startsidan" href="/" />
         </div>

@@ -32,17 +32,22 @@ export const TrainerSection = ({
 
       <TrainerItem items={items} />
 
-      {isOpen && (
-        <button className={styles.button} onClick={() => setIsOpen(!isOpen)}>
-          Visa färre <ArrowIcon_up />{" "}
-        </button>
-      )}
-      {!isOpen && (
-        <button className={styles.button} onClick={() => setIsOpen(!isOpen)}>
-          {" "}
-          Visa mer <ArrowIcon_down />
-        </button>
-      )}
+      <button
+        type="button"
+        className={styles.button}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((prev) => !prev)}
+      >
+        {isOpen ? (
+          <>
+            Visa färre <ArrowIcon_up />
+          </>
+        ) : (
+          <>
+            Visa mer <ArrowIcon_down />
+          </>
+        )}
+      </button>
     </section>
   );
 };

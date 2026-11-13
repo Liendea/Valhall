@@ -14,6 +14,7 @@ export const DotIcon = ({ size = 6, className = "", ...rest }: IconProps) => {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       focusable="false"
+      aria-hidden
       {...rest}
     >
       <circle cx="5" cy="5" r="5" fill="currentColor" />

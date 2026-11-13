@@ -78,7 +78,7 @@ export const Header = ({ navLinks }: HeaderProps) => {
           {" "}
           <Image
             src="/logos/ValhallLogo.svg"
-            alt="Valhall Logo"
+            alt="Valhall Kampcenter – till startsidan"
             className={styles.logo}
             width={150}
             height={50}
@@ -89,6 +89,7 @@ export const Header = ({ navLinks }: HeaderProps) => {
           className={`${styles["hamburger-button"]} ${isOpen ? styles.open : ""}`}
           aria-label={isOpen ? "Stäng meny" : "Öppna meny"}
           aria-expanded={isOpen}
+          aria-controls="main-navigation"
           onClick={() => setIsOpen((prev) => !prev)}
         >
           <span className={styles["hamburger-line"]} />

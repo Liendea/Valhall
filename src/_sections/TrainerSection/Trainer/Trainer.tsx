@@ -18,7 +18,7 @@ export const TrainerItem = ({ items }: TrainerProps) => {
           <div className={styles.trainerName}>
             <h4>{trainer.name}</h4>
             <div className={styles.flexRow}>
-              <Image src="/icons/Star.svg" alt="Star" width={15} height={15} />
+              <Image src="/icons/Star.svg" alt="" width={15} height={15} />
               <p>{trainer.bio}</p>
             </div>
           </div>
