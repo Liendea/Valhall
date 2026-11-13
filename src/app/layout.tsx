@@ -15,10 +15,6 @@ const schibstedGrotesk = localFont({
       path: "../fonts/SchibstedGrotesk-VariableFont_wght.woff",
       style: "normal",
     },
-    {
-      path: "../fonts/SchibstedGrotesk-Italic-VariableFont_wght.woff",
-      style: "italic",
-    },
   ],
   weight: "400 900",
   display: "swap",
