@@ -9,6 +9,7 @@
   max-width: $max-width-content;
   margin-inline: auto;
   padding-inline: $spacing-xl;
+  margin-top: $spacing-xl;
 
   @include tablet {
     padding-inline: $spacing-lg;
