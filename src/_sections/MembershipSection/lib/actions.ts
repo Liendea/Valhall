@@ -19,6 +19,10 @@ const productByIdQuery = groq`
 const GENERIC_ERROR =
   "Något gick fel när anmälan skulle skickas. Försök igen om en stund.";
 
+// Stripes lägsta belopp för en debitering i SEK. Ett lägre pris (t.ex. 0 kr
+// av misstag i Sanity) får Stripe att avvisa hela sessionen.
+const STRIPE_MIN_SEK = 3;
+
 // Flöde:
 // 1. Validera formuläret
 // 2. Slå upp priset i Sanity (aldrig från formuläret — det går att ändra)
@@ -46,6 +50,19 @@ export async function createMembership(
     return {
       message:
         "Det valda medlemskapet finns inte längre. Ladda om sidan och försök igen.",
+    };
+  }
+
+  if (!Number.isFinite(product.price) || product.price < STRIPE_MIN_SEK) {
+    // Felet ligger i Sanity, inte hos användaren — logga så att det syns i Vercel
+    console.error(
+      "[createMembership] Ogiltigt pris på produkt",
+      product._id,
+      product.price,
+    );
+    return {
+      message:
+        "Medlemskapet går inte att teckna just nu. Kontakta klubben så hjälper vi dig.",
     };
   }
 

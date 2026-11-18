@@ -1,0 +1,218 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.footer {
+  margin: 5rem $spacing-md 0 $spacing-md;
+  border-radius: 50px 50px 0 0;
+  background:
+    linear-gradient(
+      0deg,
+      var(--Dark, rgba(20, 20, 20, 0.2)) 18.75%,
+      rgba(59, 59, 59, 0.15) 84.13%,
+      rgba(102, 102, 102, 0.1) 100%
+    ),
+    var(--Dark, #141414);
+  padding-block: $spacing-lg;
+
+  @include mobile {
+    margin: 0;
+    padding-block: $spacing-md;
+  }
+  hr {
+    margin: 0;
+  }
+  // Alla länkar i footern
+  a {
+    color: $color-light-gray;
+    text-decoration: none;
+    font-weight: 100;
+    font-size: 14px;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  // Top Section
+  .topSection {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+
+    @include tablet {
+      flex-direction: column;
+    }
+
+    .block {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      border: 0.5px solid $color-dark-gray;
+      border-bottom: none;
+
+      @include tablet {
+        width: 100%;
+        flex-direction: column;
+        border: none;
+      }
+
+      > div {
+        padding: $spacing-md $spacing-lg;
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-sm;
+        height: 100%;
+        width: 250px;
+
+        @include tablet {
+          width: 100%;
+          border-bottom: 0.5px solid $color-dark-gray;
+        }
+      }
+
+      .divider {
+        width: 1px;
+        height: 100%;
+        background-color: $color-dark-gray;
+        padding: 0;
+      }
+
+      // Öppettider
+      .openingHours {
+        .flexCol {
+          margin: 0;
+
+          .row {
+            display: flex;
+            gap: $spacing-md;
+
+            .day,
+            .hours {
+              width: 25%;
+              margin: 0; // <dd> har 40px margin-left som standard
+              text-align: left;
+              // Samma typografi som den globala p-regeln, som inte längre
+              // träffar nu när texten ligger i <dt>/<dd>
+              font-size: $body-text-sm;
+              font-weight: 100;
+              color: $color-medium-gray;
+              line-height: 1.5;
+            }
+          }
+        }
+      }
+
+      // Sociala medier länkar
+      .socialMedia {
+        .socials {
+          display: flex;
+          flex-direction: column;
+          gap: $spacing-sm;
+
+          @include mobile {
+            flex-direction: row;
+            gap: $spacing-md;
+            margin-top: $spacing-sm;
+          }
+          a {
+            display: flex;
+            align-items: center;
+            gap: $spacing-sm;
+          }
+        }
+      }
+    }
+  }
+
+  // Bottom section Länkar + copyright
+  .bottomSection {
+    width: 100%;
+    padding: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-xl;
+    border-top: 0.5px solid $color-dark-gray;
+    padding-bottom: none;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-lg;
+      border: none;
+      padding: $spacing-md;
+      padding-bottom: 0;
+    }
+
+    // Valhall + vegvisir logo
+    .footerLogos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: auto;
+      gap: $spacing-lg;
+      width: 100%;
+
+      @include mobile {
+        flex-direction: column-reverse;
+        gap: $spacing-md;
+      }
+
+      .footerLogo {
+        width: 80%;
+        max-width: 800px;
+        display: block;
+        height: auto;
+
+        @include mobile {
+          width: 100%;
+        }
+      }
+
+      .vegvisir {
+        max-width: 200px;
+
+        @include mobile {
+          max-width: 100px;
+        }
+      }
+    }
+
+    // Lnkar
+    .linkSection {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: flex-start;
+      gap: $spacing-md;
+
+      @include mobile {
+        align-items: center;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+    }
+
+    //copyright + org info
+    .copyright {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: $spacing-md;
+      p {
+        text-align: center;
+        font-size: 10px;
+        color: $color-dark-gray;
+      }
+
+      @include mobile {
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-sm;
+      }
+    }
+  }
+}

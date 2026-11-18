@@ -129,7 +129,7 @@
   color: $color-light-gray;
 
   span {
-    color: $color-dark-gray;
+    color: $color-muted;
   }
 }
 
@@ -145,7 +145,7 @@
   font-size: $body-text-md;
 
   &::placeholder {
-    color: $color-dark-gray;
+    color: $color-muted;
   }
 
   &:focus-visible {
@@ -170,7 +170,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.3em;
-  color: $color-dark-gray;
+  color: $color-muted;
 
   &::after {
     content: "";
@@ -230,7 +230,7 @@
       text-underline-offset: 2px;
     }
     span {
-      color: $color-dark-gray;
+      color: $color-muted;
     }
   }
 }

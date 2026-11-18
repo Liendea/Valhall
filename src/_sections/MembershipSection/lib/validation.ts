@@ -5,8 +5,10 @@ import {
   type MemberType,
 } from "../types/types";
 
-// Servervalidering av medlemsformuläret. Webbläsarens validering går att
-// kringgå, så allt kontrolleras igen här innan något sparas.
+// Validering av medlemsformuläret. Samma funktion körs i webbläsaren (för
+// snabb återkoppling) och på servern (som är den som räknas — webbläsarens
+// kontroller går att kringgå). Filen får därför inte importera något som
+// bara fungerar på servern.
 
 export type ValidatedMember = {
   memberType: MemberType;
@@ -14,8 +16,8 @@ export type ValidatedMember = {
   firstName: string;
   lastName: string;
   personalNumber: string; // Normaliserat: ÅÅÅÅMMDD-XXXX
-  phone: string;
-  email: string;
+  phone: string; // Normaliserat: bara siffror, ev. inledande +
+  email: string; // Gemener
   street: string;
   postalCode: string; // Normaliserat: 123 45
   city: string;
@@ -30,15 +32,50 @@ export type ValidatedMember = {
   mediaConsent: boolean;
 };
 
+export type FieldErrors = Record<string, string>;
+
 type Result =
   | { data: ValidatedMember; fieldErrors?: undefined }
-  | { data?: undefined; fieldErrors: Record<string, string> };
+  | { data?: undefined; fieldErrors: FieldErrors };
 
-const MAX_LENGTH = 100;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE = /^\+?[\d\s\-()]{7,20}$/;
+// Maxlängder per fälttyp. Används även som maxLength på input-fälten.
+export const MAX_LENGTH = {
+  name: 50,
+  street: 100,
+  email: 100,
+  phone: 20,
+} as const;
+
+// Bokstäver på alla språk (å, ü, é …), mellanslag, bindestreck, apostrof
+// och punkt. Måste börja med en bokstav — "123" eller "-" är inget namn.
+const NAME = /^\p{L}[\p{L}\p{M}' .-]*$/u;
+// Gatuadress: bokstäver, siffror och vanliga skiljetecken, minst en bokstav
+const STREET = /^(?=.*\p{L})[\p{L}\p{M}\d' .,/-]+$/u;
+// E-post: inga tomma delar runt punkterna (a..b@x.se, a@x..se) och en
+// toppdomän på minst två bokstäver. Adressen skickas till Stripe som
+// customer_email, och Stripe avvisar hela sessionen om den är ogiltig.
+const EMAIL = /^[^\s@.]+(?:\.[^\s@.]+)*@[^\s@.]+(?:\.[^\s@.]+)*\.[a-z]{2,}$/i;
+// Telefon: siffror, mellanslag, bindestreck, parenteser och ett inledande +.
+// Antalet siffror kontrolleras separat (7–15, max enligt E.164).
+const PHONE_CHARS = /^\+?[\d\s\-()]+$/;
+const PHONE_DIGITS = { min: 7, max: 15 };
 const POSTAL_CODE = /^(\d{3})\s?(\d{2})$/;
 const PERSONAL_NUMBER = /^(\d{4})(\d{2})(\d{2})-?(\d{4})$/;
+// Kontroll- och formattecken (nollbyte, osynliga tecken) hör inte hemma i
+// ett textfält. Radbrytningar och tabbar slås ihop till mellanslag innan.
+const CONTROL = /[\p{Cc}\p{Cf}]/u;
+const MAX_AGE = 110;
+
+const MESSAGES = {
+  required: "Fältet är obligatoriskt",
+  control: "Fältet innehåller otillåtna tecken",
+  name: "Använd bara bokstäver, mellanslag och bindestreck",
+  street: "Ange en giltig gatuadress",
+  email: "Ogiltig e-postadress",
+  phone: "Ogiltigt telefonnummer",
+  postalCode: "Ange postnummer som 123 45",
+  personalNumber: "Ogiltigt personnummer",
+} as const;
 
 // Luhn-kontroll på de tio sista siffrorna (ÅÅMMDDXXXX)
 const luhn = (digits: string) => {
@@ -78,28 +115,72 @@ const ageOn = (birthDate: Date, today = new Date()) => {
   return age;
 };
 
-export const validateMembership = (fd: FormData): Result => {
-  const errors: Record<string, string> = {};
-  const get = (key: string) => String(fd.get(key) ?? "").trim();
+// +46 70-123 45 67 → +46701234567
+const normalizePhone = (value: string) =>
+  (value.startsWith("+") ? "+" : "") + value.replace(/\D/g, "");
 
-  const required = (key: string) => {
+export const validateMembership = (fd: FormData): Result => {
+  const errors: FieldErrors = {};
+
+  // NFC gör att "å" skrivet som a + ring räknas som samma tecken som "å".
+  // Radbrytningar, tabbar och dubbla mellanslag blir ett mellanslag.
+  const get = (key: string) =>
+    String(fd.get(key) ?? "")
+      .normalize("NFC")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  type Rule = {
+    required: boolean;
+    max: number;
+    pattern?: RegExp;
+    message?: string;
+  };
+  const text = (key: string, { required, max, pattern, message }: Rule) => {
     const value = get(key);
-    if (!value) errors[key] = "Fältet är obligatoriskt";
-    else if (value.length > MAX_LENGTH) errors[key] = "För långt värde";
+    if (!value) {
+      if (required) errors[key] = MESSAGES.required;
+    } else if (CONTROL.test(value)) {
+      errors[key] = MESSAGES.control;
+    } else if (value.length > max) {
+      errors[key] = `Högst ${max} tecken`;
+    } else if (pattern && !pattern.test(value)) {
+      errors[key] = message ?? MESSAGES.required;
+    }
     return value;
   };
-  const optional = (key: string) => {
-    const value = get(key);
-    if (value.length > MAX_LENGTH) errors[key] = "För långt värde";
-    return value;
-  };
-  const check = (
-    key: string,
-    value: string,
-    pattern: RegExp,
-    message: string,
-  ) => {
-    if (value && !errors[key] && !pattern.test(value)) errors[key] = message;
+
+  const name = (key: string) =>
+    text(key, {
+      required: true,
+      max: MAX_LENGTH.name,
+      pattern: NAME,
+      message: MESSAGES.name,
+    });
+
+  const email = (key: string, required: boolean) =>
+    text(key, {
+      required,
+      max: MAX_LENGTH.email,
+      pattern: EMAIL,
+      message: MESSAGES.email,
+    }).toLowerCase();
+
+  const phone = (key: string, required: boolean) => {
+    const value = text(key, {
+      required,
+      max: MAX_LENGTH.phone,
+      pattern: PHONE_CHARS,
+      message: MESSAGES.phone,
+    });
+    if (value && !errors[key]) {
+      // "(((((((" klarar teckenkontrollen men är inget nummer
+      const digits = value.replace(/\D/g, "").length;
+      if (digits < PHONE_DIGITS.min || digits > PHONE_DIGITS.max) {
+        errors[key] = MESSAGES.phone;
+      }
+    }
+    return value ? normalizePhone(value) : value;
   };
 
   const memberType = get("memberType");
@@ -108,57 +189,70 @@ export const validateMembership = (fd: FormData): Result => {
   }
   const isMinor = isMinorType(memberType as MemberType);
 
-  const productId = get("productId");
-  if (!productId) errors.productId = "Välj betalningsperiod";
+  // Fälten kontrolleras i samma ordning som de står i formuläret, så att
+  // det första felet i objektet också är det första på sidan.
+  const firstName = name("firstName");
+  const lastName = name("lastName");
 
-  const firstName = required("firstName");
-  const lastName = required("lastName");
-
-  const personalNumberRaw = required("personalNumber");
-  const personalNumber = personalNumberRaw
-    ? parsePersonalNumber(personalNumberRaw)
-    : null;
+  const personalNumberRaw = text("personalNumber", {
+    required: true,
+    max: 13,
+  });
+  const personalNumber =
+    personalNumberRaw && !errors.personalNumber
+      ? parsePersonalNumber(personalNumberRaw)
+      : null;
   if (personalNumberRaw && !errors.personalNumber) {
     if (!personalNumber) {
-      errors.personalNumber = "Ogiltigt personnummer";
+      errors.personalNumber = MESSAGES.personalNumber;
     } else {
       const age = ageOn(personalNumber.birthDate);
       const expected = memberTypeForAge(age);
-      if (expected !== memberType) {
+      if (age > MAX_AGE) {
+        errors.personalNumber = "Kontrollera födelseåret";
+      } else if (expected !== memberType) {
         errors.personalNumber = `Personen är ${age} år – välj ${memberTypeLabels[expected]}`;
       }
     }
   }
 
-  const phone = isMinor ? optional("phone") : required("phone");
-  check("phone", phone, PHONE, "Ogiltigt telefonnummer");
-  const email = isMinor ? optional("email") : required("email");
-  check("email", email, EMAIL, "Ogiltig e-postadress");
+  // Minderåriga har inte alltid egen telefon/e-post — vårdnadshavarens räcker
+  const memberPhone = phone("phone", !isMinor);
+  const memberEmail = email("email", !isMinor);
 
-  const street = required("street");
-  const postalCodeRaw = required("postalCode");
-  check("postalCode", postalCodeRaw, POSTAL_CODE, "Ange postnummer som 123 45");
-  const city = required("city");
+  const street = text("street", {
+    required: true,
+    max: MAX_LENGTH.street,
+    pattern: STREET,
+    message: MESSAGES.street,
+  });
+  const postalCodeRaw = text("postalCode", {
+    required: true,
+    max: 6,
+    pattern: POSTAL_CODE,
+    message: MESSAGES.postalCode,
+  });
+  const city = name("city");
 
   let guardian: ValidatedMember["guardian"] = null;
   if (isMinor) {
     guardian = {
-      firstName: required("guardianFirstName"),
-      lastName: required("guardianLastName"),
-      phone: required("guardianPhone"),
-      email: required("guardianEmail"),
+      firstName: name("guardianFirstName"),
+      lastName: name("guardianLastName"),
+      phone: phone("guardianPhone", true),
+      email: email("guardianEmail", true),
     };
-    check("guardianPhone", guardian.phone, PHONE, "Ogiltigt telefonnummer");
-    check("guardianEmail", guardian.email, EMAIL, "Ogiltig e-postadress");
   }
 
-  const emergencyName = required("emergencyName");
-  const emergencyPhone = required("emergencyPhone");
-  check("emergencyPhone", emergencyPhone, PHONE, "Ogiltigt telefonnummer");
+  const emergencyName = name("emergencyName");
+  const emergencyPhone = phone("emergencyPhone", true);
 
   if (fd.get("privacyConsent") !== "on") {
     errors.privacyConsent = "Du behöver godkänna integritetspolicyn";
   }
+
+  const productId = get("productId");
+  if (!productId) errors.productId = "Välj betalningsperiod";
 
   if (Object.keys(errors).length > 0 || !personalNumber) {
     return { fieldErrors: errors };
@@ -173,8 +267,8 @@ export const validateMembership = (fd: FormData): Result => {
       firstName,
       lastName,
       personalNumber: personalNumber.normalized,
-      phone,
-      email,
+      phone: memberPhone,
+      email: memberEmail,
       street,
       postalCode: `${postal[1]} ${postal[2]}`,
       city,

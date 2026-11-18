@@ -1,0 +1,46 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.ctaSection {
+  margin-left: auto;
+  margin-right: auto;
+  width: 80%;
+  padding: $spacing-lg;
+  background:
+    linear-gradient(
+      90deg,
+      var(--Dark, rgba(20, 20, 20, 0.2)) 0%,
+      rgba(59, 59, 59, 0.15) 29.81%,
+      rgba(102, 102, 102, 0.1) 51.44%,
+      rgba(59, 59, 59, 0.1) 70.67%,
+      var(--Dark, rgba(20, 20, 20, 0.2)) 100%
+    ),
+    #141414;
+  border-radius: $border-radius-lg;
+
+  @include mobile {
+    width: 100%;
+  }
+
+  .ctaSectionContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+
+    .ctaSectionTitle {
+      text-align: center;
+      width: 100%;
+    }
+  }
+
+  .ctaSectionText {
+    width: 100%;
+    margin-top: $spacing-md;
+    margin-bottom: $spacing-lg;
+    color: $color-dark-gray;
+    font-size: $body-text-md;
+    text-transform: uppercase;
+  }
+}

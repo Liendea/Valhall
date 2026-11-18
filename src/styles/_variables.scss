@@ -7,7 +7,7 @@ $color-bg: #141414;
 $color-text: #ffffff;
 $color-light-gray: #d9d9d9;
 $color-medium-gray: #b9b7b7;
-$color-dark-gray: #676767;
+$color-dark-gray: #676767; // bara linjer och avdelare — 3.3:1 mot $color-bg räcker inte för text
 $color-muted: #8c8c8c; // inaktiv text, klarar 4.5:1 mot $color-bg
 
 // Typografi

@@ -1,0 +1,144 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.scheduleSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
+  border-radius: 30px;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 30, 0.5) 0%,
+    rgba(25, 25, 25, 0.5) 50.96%,
+    rgba(30, 30, 30, 0.5) 100%
+  );
+  padding: $spacing-lg;
+  padding-bottom: $spacing-xl;
+  margin: $spacing-xl $spacing-md;
+
+  @include mobile {
+    padding: $spacing-md;
+    padding-bottom: $spacing-lg;
+    margin: $spacing-xl 0;
+  }
+
+  .scheduleDay {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 0.5px solid $color-dark-gray;
+    padding: $spacing-md 0;
+
+    .noSessions {
+      text-transform: uppercase;
+      font-size: $body-text-md;
+
+      width: 100%;
+      text-align: right;
+    }
+    .cancelledInfo {
+      color: red;
+      text-transform: uppercase;
+    }
+
+    .dayHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: $spacing-md;
+      width: 100%;
+      flex: 1;
+      margin-right: auto;
+
+      @include mobile {
+        align-items: flex-start;
+        gap: $spacing-sm;
+      }
+    }
+
+    h3 {
+      color: $color-primary;
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+
+    .today {
+      border: 1px solid $color-primary;
+      padding: $spacing-sm $spacing-md;
+      border-radius: $border-radius-lg;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $spacing-sm $spacing-md;
+        width: 100%;
+
+        &:hover {
+          background-color: rgba(41, 41, 41, 0.254);
+          border-radius: $border-radius-md;
+        }
+
+        > div {
+          flex: 1;
+        }
+
+        @include mobile {
+          font-size: $body-text-md;
+          align-items: flex-start;
+        }
+
+        .sessionInfo {
+          display: flex;
+          justify-content: space-between;
+
+          @include mobile {
+            flex-direction: column;
+
+            align-items: flex-start;
+          }
+        }
+        // Tid
+        .sessionTime {
+          color: $color-text;
+          font-size: $body-text-md;
+
+          @include mobile {
+            font-size: $body-text-sm;
+          }
+        }
+
+        // Namn på klass
+
+        .sessionName {
+          text-transform: uppercase;
+          color: $color-text;
+          text-align: left;
+        }
+
+        .sessionTrainer {
+          color: $color-dark-gray;
+          text-align: right;
+        }
+
+        .extraSessionInfo {
+          color: $color-primary;
+        }
+      }
+    }
+  }
+
+  // Ingen rad på söndagen
+  &:last-child {
+    border-bottom: 0;
+  }
+}

@@ -1,4 +1,5 @@
-import { Field } from "./Field";
+import { MAX_LENGTH } from "../../lib/validation";
+import { Field, formatPhone, formatPostalCode } from "./Field";
 import styles from "./MembershipForm.module.scss";
 
 // ÅÅÅÅMMDDXXXX → ÅÅÅÅMMDD-XXXX. Bindestrecket läggs till först när den
@@ -27,11 +28,15 @@ export const PersonFields = ({ isMinor }: PersonFieldsProps) => {
         name="firstName"
         label="Förnamn"
         autoComplete={personal("given-name")}
+        autoCapitalize="words"
+        maxLength={MAX_LENGTH.name}
       />
       <Field
         name="lastName"
         label="Efternamn"
         autoComplete={personal("family-name")}
+        autoCapitalize="words"
+        maxLength={MAX_LENGTH.name}
       />
       <Field
         name="personalNumber"
@@ -39,7 +44,6 @@ export const PersonFields = ({ isMinor }: PersonFieldsProps) => {
         placeholder="ÅÅÅÅMMDD-XXXX"
         inputMode="numeric"
         pattern="\d{8}-?\d{4}"
-        title="Ange personnummer som ÅÅÅÅMMDD-XXXX"
         maxLength={13}
         format={formatPersonalNumber}
       />
@@ -50,6 +54,8 @@ export const PersonFields = ({ isMinor }: PersonFieldsProps) => {
         type="tel"
         required={!isMinor}
         autoComplete={personal("tel")}
+        maxLength={MAX_LENGTH.phone}
+        format={formatPhone}
       />
       <Field
         name="email"
@@ -57,17 +63,31 @@ export const PersonFields = ({ isMinor }: PersonFieldsProps) => {
         type="email"
         required={!isMinor}
         autoComplete={personal("email")}
+        maxLength={MAX_LENGTH.email}
       />
-      <Field name="street" label="Gatuadress" autoComplete="street-address" />
+      <Field
+        name="street"
+        label="Gatuadress"
+        autoComplete="street-address"
+        maxLength={MAX_LENGTH.street}
+      />
       <Field
         name="postalCode"
         label="Postnummer"
         inputMode="numeric"
         autoComplete="postal-code"
+        placeholder="123 45"
         pattern="\d{3}\s?\d{2}"
-        title="Ange postnummer som 123 45"
+        maxLength={6}
+        format={formatPostalCode}
       />
-      <Field name="city" label="Ort" autoComplete="address-level2" />
+      <Field
+        name="city"
+        label="Ort"
+        autoComplete="address-level2"
+        autoCapitalize="words"
+        maxLength={MAX_LENGTH.name}
+      />
     </div>
   );
 };

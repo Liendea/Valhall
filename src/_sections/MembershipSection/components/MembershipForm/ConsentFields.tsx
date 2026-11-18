@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId } from "react";
 
-import { useFieldError } from "./Field";
+import { useFieldError, useValidateField } from "./Field";
 import styles from "./MembershipForm.module.scss";
 
 type ConsentFieldsProps = {
@@ -18,7 +18,9 @@ export const ConsentFields = ({
 }: ConsentFieldsProps) => {
   const mediaConsentId = useId();
   const privacyConsentId = useId();
+  const privacyErrorId = useId();
   const privacyError = useFieldError("privacyConsent");
+  const validate = useValidateField();
 
   return (
     <>
@@ -39,6 +41,12 @@ export const ConsentFields = ({
           name="privacyConsent"
           type="checkbox"
           required
+          aria-invalid={privacyError ? true : undefined}
+          aria-describedby={privacyError ? privacyErrorId : undefined}
+          // Felet försvinner så fort rutan kryssas i
+          onChange={() => {
+            if (privacyError) validate("privacyConsent");
+          }}
         />
         <label htmlFor={privacyConsentId}>
           {isMinor
@@ -50,7 +58,11 @@ export const ConsentFields = ({
           .<span aria-hidden="true"> *</span>
         </label>
       </div>
-      {privacyError && <p className={styles.error}>{privacyError}</p>}
+      {privacyError && (
+        <p id={privacyErrorId} className={styles.error}>
+          {privacyError}
+        </p>
+      )}
     </>
   );
 };

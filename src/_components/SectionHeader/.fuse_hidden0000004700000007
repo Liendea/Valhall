@@ -1,0 +1,53 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.sectionHeader {
+  // Luft ovanför när man hoppar hit via en menylänk, så att den sticky
+  // headern inte hamnar tätt inpå rubriken
+  scroll-margin-top: $spacing-md;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  margin-block: $spacing-md;
+
+  @include tablet {
+    padding: $spacing-lg;
+  }
+
+  @include mobile {
+    padding: $spacing-sm;
+  }
+
+  .sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    .arrow {
+      width: clamp(1rem, 5vw, 2rem);
+      height: auto;
+      flex-shrink: 0;
+      color: $color-primary;
+    }
+  }
+  .sectionSubtitle {
+    margin-top: $spacing-sm;
+    width: 60%;
+    font-size: $section-subtitle;
+    text-transform: uppercase;
+    color: $color-dark-gray;
+    font-weight: 300;
+
+    @include tablet {
+      width: 100%;
+    }
+
+    @include mobile {
+      width: 100%;
+      font-size: $mobile-section-subtitle;
+    }
+  }
+}
