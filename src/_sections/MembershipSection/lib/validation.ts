@@ -60,7 +60,9 @@ const EMAIL = /^[^\s@.]+(?:\.[^\s@.]+)*@[^\s@.]+(?:\.[^\s@.]+)*\.[a-z]{2,}$/i;
 const PHONE_CHARS = /^\+?[\d\s\-()]+$/;
 const PHONE_DIGITS = { min: 7, max: 15 };
 const POSTAL_CODE = /^(\d{3})\s?(\d{2})$/;
-const PERSONAL_NUMBER = /^(\d{4})(\d{2})(\d{2})-?(\d{4})$/;
+// Personnummer med 12 siffror (ÅÅÅÅMMDD-XXXX) eller 10 (ÅÅMMDD-XXXX).
+// "+" i stället för "-" betyder att personen fyllt 100 (Skatteverkets regel).
+const PERSONAL_NUMBER = /^(\d{2})?(\d{2})(\d{2})(\d{2})([-+])?(\d{4})$/;
 // Kontroll- och formattecken (nollbyte, osynliga tecken) hör inte hemma i
 // ett textfält. Radbrytningar och tabbar slås ihop till mellanslag innan.
 const CONTROL = /[\p{Cc}\p{Cf}]/u;
@@ -74,7 +76,7 @@ const MESSAGES = {
   email: "Ogiltig e-postadress",
   phone: "Ogiltigt telefonnummer",
   postalCode: "Ange postnummer som 123 45",
-  personalNumber: "Ogiltigt personnummer",
+  personalNumber: "Ogiltigt personnummer – kontrollera datumet och de fyra sista siffrorna",
 } as const;
 
 // Luhn-kontroll på de tio sista siffrorna (ÅÅMMDDXXXX)
@@ -87,19 +89,31 @@ const luhn = (digits: string) => {
   return sum % 10 === 0;
 };
 
-const parsePersonalNumber = (value: string) => {
-  const match = PERSONAL_NUMBER.exec(value);
+const parsePersonalNumber = (value: string, today = new Date()) => {
+  const match = PERSONAL_NUMBER.exec(value.replace(/\s/g, ""));
   if (!match) return null;
-  const [, year, month, rawDay, last4] = match;
+  const [, century, yy, month, rawDay, separator, last4] = match;
   // Samordningsnummer har 60 adderat till dagen
   const day = Number(rawDay) > 60 ? Number(rawDay) - 60 : Number(rawDay);
-  const birthDate = new Date(Number(year), Number(month) - 1, day);
+
+  // Med 10 siffror saknas århundradet: välj det senaste som ger ett datum
+  // som redan har passerat, och gå tillbaka hundra år till vid "+".
+  let year: number;
+  if (century) {
+    year = Number(century + yy);
+  } else {
+    year = Math.floor(today.getFullYear() / 100) * 100 + Number(yy);
+    if (new Date(year, Number(month) - 1, day) > today) year -= 100;
+    if (separator === "+") year -= 100;
+  }
+
+  const birthDate = new Date(year, Number(month) - 1, day);
   const validDate =
-    birthDate.getFullYear() === Number(year) &&
+    birthDate.getFullYear() === year &&
     birthDate.getMonth() === Number(month) - 1 &&
     birthDate.getDate() === day &&
-    birthDate <= new Date();
-  if (!validDate || !luhn(`${year.slice(2)}${month}${rawDay}${last4}`)) {
+    birthDate <= today;
+  if (!validDate || !luhn(`${yy}${month}${rawDay}${last4}`)) {
     return null;
   }
   return { normalized: `${year}${month}${rawDay}-${last4}`, birthDate };

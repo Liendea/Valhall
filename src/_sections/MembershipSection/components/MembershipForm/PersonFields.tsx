@@ -2,14 +2,17 @@ import { MAX_LENGTH } from "../../lib/validation";
 import { Field, formatPhone, formatPostalCode } from "./Field";
 import styles from "./MembershipForm.module.scss";
 
-// ÅÅÅÅMMDDXXXX → ÅÅÅÅMMDD-XXXX. Bindestrecket läggs till först när den
-// nionde siffran skrivs, så att backsteg över det fungerar som vanligt.
-// Mobilens sifferknappsats saknar bindestreck, därav formateringen.
+// Personnummer skrivs på två sätt: ÅÅÅÅMMDD-XXXX och ÅÅMMDD-XXXX. Det går
+// inte att veta vilket förrän man har skrivit klart, så bindestrecket läggs
+// till automatiskt först vid den elfte siffran (då måste det vara 12 siffror).
+// Ett eget "-" eller "+" efter sex siffror behålls. Mobilens sifferknappsats
+// saknar bindestreck, men servern godtar 10 eller 12 siffror utan också.
 const formatPersonalNumber = (value: string) => {
   const digits = value.replace(/\D/g, "").slice(0, 12);
-  return digits.length > 8
-    ? `${digits.slice(0, 8)}-${digits.slice(8)}`
-    : digits;
+  if (digits.length > 10) return `${digits.slice(0, 8)}-${digits.slice(8)}`;
+  const separator = /^\d{6}([-+])/.exec(value.replace(/\s/g, ""))?.[1];
+  if (separator) return `${digits.slice(0, 6)}${separator}${digits.slice(6)}`;
+  return digits;
 };
 
 type PersonFieldsProps = {
@@ -43,7 +46,7 @@ export const PersonFields = ({ isMinor }: PersonFieldsProps) => {
         label="Personnummer"
         placeholder="ÅÅÅÅMMDD-XXXX"
         inputMode="numeric"
-        pattern="\d{8}-?\d{4}"
+        pattern="(\d{6}|\d{8})[\-+]?\d{4}"
         maxLength={13}
         format={formatPersonalNumber}
       />
