@@ -14,6 +14,7 @@ const MEMBER_TYPE_TITLES: Record<string, string> = {
 const STATUSES = [
   { title: "Väntar på betalning", value: "pending" },
   { title: "Aktiv", value: "active" },
+  { title: "Betalning misslyckades", value: "past_due" },
   { title: "Uppsagd (löper ut)", value: "cancelling" },
   { title: "Avslutad", value: "cancelled" },
 ];
