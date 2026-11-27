@@ -1,8 +1,7 @@
 @use "@/styles/variables" as *;
 @use "@/styles/mixins" as *;
 
-// Omslag runt griden + indikatorn. Marginalen ligger här i stället för på
-// griden, så att indikatorn hamnar direkt under korten.
+// Omslag runt prislistan: huvudalternativ + rader.
 
 .priceSection {
   border-radius: 30px;
@@ -21,71 +20,208 @@
     padding-bottom: $spacing-lg;
   }
 
-  .CardSection {
-    display: flex;
-    flex-direction: row;
-
-    gap: $spacing-md;
+  // Huvudalternativ till vänster, övriga som rader till höger.
+  // Staplas på surfplatta/mobil med huvudalternativet först.
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: $spacing-xl;
+    align-items: start;
     padding-block: $spacing-lg;
-    flex-wrap: wrap;
-    width: 100%;
+
+    &.single {
+      grid-template-columns: minmax(0, 1fr);
+    }
 
     @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $spacing-lg;
       padding: $spacing-lg;
-      justify-content: flex-start;
-      margin-block: $spacing-sm;
     }
 
-    // Mobil: korten ligger på en rad och sveps i sidled med snap, samma
     @include mobile {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      gap: $spacing-md;
-      padding: $spacing-lg $spacing-sm;
-      scroll-padding-inline: $spacing-md;
-      scrollbar-width: none;
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
-
-      // Varje kort tar 85 % av bredden, så att en skymt av nästa kort visar
-      // att det går att svepa. Utan flex-shrink: 0 trycks alla kort ihop för
-      // att få plats på raden.
-      > * {
-        flex: 0 0 65%;
-        scroll-snap-align: start;
-      }
-
-      hr {
-        border: 0.5 solid $color-dark-gray;
-      }
+      padding: $spacing-md $spacing-sm;
     }
   }
 
-  // Streck under kortsliden på mobil — ett per kort.
-  .indicator {
+  .featured {
     display: flex;
-    justify-content: center;
-    gap: $spacing-sm;
-    padding-inline: $spacing-md;
+    flex-direction: column;
+    gap: $spacing-md;
   }
 
-  .indicatorItem {
-    width: 1.5rem;
-    height: 3px;
-    border-radius: 2px;
-    background: $color-text;
-    opacity: 0.25;
-    transition: opacity 0.2s ease;
+  .eyebrow,
+  .othersLabel {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
 
-    &[data-active="true"] {
-      opacity: 1;
+  .eyebrow {
+    color: $color-primary;
+  }
+
+  .othersLabel {
+    color: $color-muted;
+    margin-bottom: $spacing-md;
+  }
+
+  .featuredName {
+    margin: 0;
+    font-size: 24px;
+    text-transform: none;
+  }
+
+  .featuredPrice {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+
+    .amount {
+      font-family: $font-heading;
+      line-height: 0.9;
+      color: $color-text;
+      @include responsive-font(72px, 112px);
     }
+
+    .unit {
+      color: $color-muted;
+      font-size: 18px;
+    }
+  }
+
+  .featuredText {
+    margin: 0;
+    color: $color-light-gray;
+    font-size: $body-text-md;
+  }
+
+  .perks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: $color-light-gray;
+    font-size: $body-text-md;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: $color-primary;
+    }
+  }
+
+  .featuredButton {
+    display: flex;
+    margin-top: $spacing-sm;
+  }
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid $color-dark-gray;
+
+    li {
+      border-bottom: 1px solid $color-dark-gray;
+    }
+  }
+
+  // Raderna är väljare (knappar), inte länkar — valt alternativ visas i
+  // visningsytan. Markeringen: orange text + fylld prick till höger.
+  .row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    padding: 22px 0;
+    background: none;
+    border: 0;
+    color: $color-text;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    @include mobile {
+      gap: $spacing-md;
+    }
+
+    &:hover .rowName,
+    &:focus-visible .rowName {
+      color: $color-primary;
+    }
+
+    &[data-selected="true"] {
+      .rowName,
+      .rowPrice {
+        color: $color-primary;
+      }
+
+      .rowMarker {
+        background: $color-primary;
+        border-color: $color-primary;
+      }
+    }
+  }
+
+  .rowMarker {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid $color-dark-gray;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;
     }
+  }
+
+  .rowText {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rowName {
+    font-size: 18px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+
+  .rowNote {
+    color: $color-muted;
+    font-size: $body-text-sm;
+  }
+
+  .rowPrice {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: $font-heading;
+    font-size: 32px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+
+  .rowUnit {
+    font-family: $font-main;
+    font-size: $body-text-sm;
+    color: $color-muted;
   }
 }

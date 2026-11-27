@@ -44,11 +44,12 @@ const pageBuilderProjection = `
   ...,
   "anchor": anchor.current,
   _type == "trainerSection" => {
-    trainers[]->{ _id, name, photo, bio, "classes": classes[]->name }
+    trainers[]->{ _id, name, photo, bio, "hoverVideoUrl": hoverVideo.asset->url, "classes": classes[]->name }
   },
   _type == "pricingSection" => {
     products[]{
       _key,
+      featured,
       buttonText,
       buttonVariant,
       product->{ _id, name, price, description, billingPeriod, memberType }
@@ -64,7 +65,19 @@ const pageBuilderProjection = `
   },
   _type == "buttonBlock" => { ${buttonBlockProjection} },
   _type == "ctaSection" => {
-    button{ ${link}, variant }
+    button{ ${link}, variant },
+    secondaryButton{ ${link}, variant },
+    showNextClass == true => { "schedule": ${weeklyScheduleProjection} }
+  },
+  _type == "classTypesSection" => {
+    cardButton{ ${link}, variant },
+    "classTypes": *[_type == "classType"] | order(coalesce(sortOrder, 1000) asc, name asc){
+      _id, name, level, audience, description, image
+    }
+  },
+  _type == "trialSection" => {
+    buttons[]{ ${link}, variant },
+    faqLink{ ${link}, variant }
   },
 
 `;

@@ -1,0 +1,146 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.trialSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  margin: $spacing-xl $spacing-md;
+  padding: $spacing-lg;
+
+  @include mobile {
+    margin: $spacing-xl 0;
+    padding: $spacing-md;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-xl;
+
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+// Bebas Neue är smal och hög — stor storlek och tight radavstånd
+.headline {
+  margin: 0;
+  font-family: $font-heading;
+  font-weight: 400;
+  line-height: 0.88;
+  color: $color-text;
+  @include responsive-font(64px, 90px);
+}
+
+.accent {
+  color: $color-primary;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    gap: $spacing-lg;
+    padding: $spacing-lg 0;
+    border-top: 1px solid $color-dark-gray;
+
+    &:last-child {
+      border-bottom: 1px solid $color-dark-gray;
+    }
+
+    @include mobile {
+      gap: $spacing-md;
+      padding: $spacing-md 0;
+    }
+  }
+}
+
+.number {
+  font-family: $font-heading;
+  font-size: 40px;
+  line-height: 1;
+  color: $color-primary;
+
+  @include mobile {
+    font-size: 32px;
+  }
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  p {
+    font-size: $body-text-md;
+    color: $color-medium-gray;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.faqTitle {
+  margin: 0;
+  color: $color-muted;
+  font-size: $body-text-sm;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-lg;
+  border: 1px solid $color-dark-gray;
+  border-radius: $border-radius-md;
+
+  h3 {
+    margin: 0;
+    text-transform: none;
+  }
+
+  p {
+    margin: 0;
+    font-size: $body-text-md;
+    color: $color-medium-gray;
+  }
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.faqLink {
+  align-self: flex-start;
+  padding: $spacing-sm 0;
+  color: $color-primary;
+  font-size: $body-text-sm;
+  text-transform: uppercase;
+}

@@ -5,13 +5,13 @@ import { ArrowIcon } from "../Icons/ArrowIcon-right";
 
 type ButtonProps = {
   text: string;
-  variant?: "simple" | "primary" | "none";
+  variant?: "simple" | "primary" | "solid" | "none";
   href?: string;
   onClick?: () => void;
 };
 
 export const Button = ({ text, onClick, variant, href }: ButtonProps) => {
-  const className = `${styles.Button} ${variant === "simple" ? styles.simple : ""}`;
+  const className = `${styles.Button} ${variant === "simple" ? styles.simple : ""} ${variant === "solid" ? styles.solid : ""}`;
   const content = (
     <>
       {text} <ArrowIcon />

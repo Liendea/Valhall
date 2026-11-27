@@ -30,8 +30,11 @@ export const sessionFields = [
       Rule.required()
         .regex(TIME, { name: "HH:MM" })
         .custom((end, context) => {
-          const start = (context.parent as { startTime?: string } | undefined)?.startTime;
-          return start && end && end <= start ? "Sluttiden måste vara efter starttiden" : true;
+          const start = (context.parent as { startTime?: string } | undefined)
+            ?.startTime;
+          return start && end && end <= start
+            ? "Sluttiden måste vara efter starttiden"
+            : true;
         }),
   }),
   defineField({
@@ -51,7 +54,10 @@ export const sessionPreviewSelect = {
   trainer1: "trainers.1.name",
 };
 
-type PreviewValues = Record<keyof typeof sessionPreviewSelect, string | undefined>;
+type PreviewValues = Record<
+  keyof typeof sessionPreviewSelect,
+  string | undefined
+>;
 
 export function sessionTitle({ name, start, end }: PreviewValues) {
   return `${start ?? "--:--"}–${end ?? "--:--"}  ${name ?? "Inget pass valt"}`;

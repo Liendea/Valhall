@@ -32,7 +32,10 @@ export const Card = ({
           </div>
 
           <div className={styles.button}>
+            <div className={styles.priceContainer}>
+            <p>Månadsavgift:</p>
             <p className={styles.price}>{price}:-</p>
+            </div>
             {buttonVariant !== "none" && buttonText && (
               <Button
                 text={buttonText}

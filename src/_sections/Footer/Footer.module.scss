@@ -12,15 +12,14 @@
       rgba(102, 102, 102, 0.1) 100%
     ),
     var(--Dark, #141414);
-  padding-block: $spacing-lg;
+
+  height: auto;
 
   @include mobile {
     margin: 0;
     padding-block: $spacing-md;
   }
-  hr {
-    margin: 0;
-  }
+
   // Alla länkar i footern
   a {
     color: $color-light-gray;
@@ -39,87 +38,76 @@
     width: 100%;
     height: 100%;
     justify-content: center;
+    gap: $spacing-md;
+    padding: $spacing-lg;
 
     @include tablet {
       flex-direction: column;
+      padding: $spacing-md;
     }
 
-    .block {
+    > div {
+      background-color: $color-bg;
+      padding: $spacing-md;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      border: 0.5px solid $color-dark-gray;
-      border-bottom: none;
+      flex-direction: column;
+      gap: $spacing-sm;
+      height: 150px;
+      width: 100%;
+
+      border-radius: $border-radius-md;
 
       @include tablet {
+        border-radius: 0;
         width: 100%;
-        flex-direction: column;
         border: none;
+        height: auto;
+        border-bottom: 0.5px solid $color-dark-gray;
+        background-color: transparent;
       }
+    }
 
-      > div {
-        padding: $spacing-md $spacing-lg;
+    // Öppettider
+    .openingHours {
+      .flexCol {
+        margin: 0;
+
+        .row {
+          display: flex;
+          gap: $spacing-md;
+
+          .day,
+          .hours {
+            width: 25%;
+            margin: 0; // <dd> har 40px margin-left som standard
+            text-align: left;
+            // Samma typografi som den globala p-regeln, som inte längre
+            // träffar nu när texten ligger i <dt>/<dd>
+            font-size: $body-text-sm;
+            font-weight: 100;
+            color: $color-medium-gray;
+            line-height: 1.5;
+          }
+        }
+      }
+    }
+
+    // Sociala medier länkar
+    .socialMedia {
+      .socials {
         display: flex;
         flex-direction: column;
         gap: $spacing-sm;
-        height: 100%;
-        width: 250px;
 
-        @include tablet {
-          width: 100%;
-          border-bottom: 0.5px solid $color-dark-gray;
+        @include mobile {
+          flex-direction: row;
+          gap: $spacing-md;
+          margin-top: $spacing-sm;
         }
-      }
-
-      .divider {
-        width: 1px;
-        height: 100%;
-        background-color: $color-dark-gray;
-        padding: 0;
-      }
-
-      // Öppettider
-      .openingHours {
-        .flexCol {
-          margin: 0;
-
-          .row {
-            display: flex;
-            gap: $spacing-md;
-
-            .day,
-            .hours {
-              width: 25%;
-              margin: 0; // <dd> har 40px margin-left som standard
-              text-align: left;
-              // Samma typografi som den globala p-regeln, som inte längre
-              // träffar nu när texten ligger i <dt>/<dd>
-              font-size: $body-text-sm;
-              font-weight: 100;
-              color: $color-medium-gray;
-              line-height: 1.5;
-            }
-          }
-        }
-      }
-
-      // Sociala medier länkar
-      .socialMedia {
-        .socials {
+        a {
           display: flex;
-          flex-direction: column;
+          align-items: center;
           gap: $spacing-sm;
-
-          @include mobile {
-            flex-direction: row;
-            gap: $spacing-md;
-            margin-top: $spacing-sm;
-          }
-          a {
-            display: flex;
-            align-items: center;
-            gap: $spacing-sm;
-          }
         }
       }
     }
@@ -133,7 +121,7 @@
     flex-direction: column;
     align-items: center;
     gap: $spacing-xl;
-    border-top: 0.5px solid $color-dark-gray;
+
     padding-bottom: none;
 
     @include mobile {

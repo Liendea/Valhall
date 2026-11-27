@@ -96,6 +96,8 @@ export type Trainer = {
   name: string;
   photo: SanityImageSource;
   bio?: string;
+  // URL till filen i Sanitys CDN, se trainers[] i queries
+  hoverVideoUrl?: string | null;
   classes?: string[];
 };
 
@@ -116,6 +118,7 @@ export type MembershipProduct = {
 
 export type PricingCard = {
   _key: string;
+  featured?: boolean | null;
   // Saknas när buttonVariant är "none"
   buttonText?: string | null;
   buttonVariant: "simple" | "primary" | "none";
@@ -132,6 +135,7 @@ export type ClassType = {
   _id: string;
   name: string;
   level?: string;
+  description?: string;
 };
 
 export type SessionTrainer = {
@@ -180,10 +184,54 @@ export interface MembershipSection extends SectionHeader {
 export type CtaSection = {
   _type: "ctaSection";
   _key: string;
+  eyebrow?: string | null;
   title: string;
-  animatedTexts: string[] | null;
+  text?: string | null;
   button?: LinkButton | null;
+  secondaryButton?: LinkButton | null;
+  points?: string[] | null;
+  showNextClass?: boolean | null;
+  nextClassLabel?: string | null;
+  nextClassLevels?: string[] | null;
+  // Bara med när showNextClass är på (se pageBuilderProjection)
+  schedule?: WeeklySchedule | null;
 };
+
+export type ClassTypeCard = {
+  _id: string;
+  name: string;
+  level?: string | null;
+  audience?: string | null;
+  description?: string | null;
+  image?: SanityImageSource | null;
+};
+
+export interface ClassTypesSection extends SectionHeader {
+  _type: "classTypesSection";
+  _key: string;
+  priceTag?: string | null;
+  cardButton?: LinkButton | null;
+  classTypes: ClassTypeCard[] | null;
+}
+
+export type TrialStep = { _key: string; title: string; text?: string | null };
+export type TrialQuestion = {
+  _key: string;
+  question: string;
+  answer?: string | null;
+};
+
+export interface TrialSection extends SectionHeader {
+  _type: "trialSection";
+  _key: string;
+  headline?: string | null;
+  headlineAccent?: string | null;
+  steps?: TrialStep[] | null;
+  buttons?: LinkButton[] | null;
+  faqTitle?: string | null;
+  questions?: TrialQuestion[] | null;
+  faqLink?: LinkButton | null;
+}
 // Fristående textblock i pageBuilder. Ingen SectionHeader, inget ankare.
 export type TextBlock = {
   _type: "textBlock";
@@ -201,7 +249,9 @@ export type PageSection =
   | MembershipSection
   | TextBlock
   | ButtonBlock
-  | CtaSection;
+  | CtaSection
+  | TrialSection
+  | ClassTypesSection;
 
 export type LinkButton = {
   // Saknas (null) när knappen är ett enskilt fält, t.ex. ctaSection.button

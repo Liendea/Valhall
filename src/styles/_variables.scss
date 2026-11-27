@@ -12,7 +12,7 @@ $color-muted: #8c8c8c; // inaktiv text, klarar 4.5:1 mot $color-bg
 
 // Typografi
 $font-main: var(--font-schibsted-grotesk), sans-serif;
-$font-display: var(--font-aldrich), sans-serif;
+$font-heading: var(--font-bebas-neue), sans-serif;
 
 // Layout & Avstånd
 $spacing-sm: 0.5rem; // 8px
@@ -31,14 +31,14 @@ $border-radius-lg: 50px;
 // Fontstorlekar Desktop
 $hero: 120px; //hero
 $subhero: 100px; // footer
-$section-title: 32px; // section titel (vit)
+$section-title: 44px; // section titel (vit) — Bebas Neue är smal, därför större än tidigare 32px
 $section-subtitle: 20px; // section subtitel (mörkgrå)
 $text-headline: 20px; // rubrik tex tränar namn, fråga i faq (vit)
 
 // Fontstorlekar Mobil
-$mobile-hero: 32px;
+$mobile-hero: 48px; // Bebas Neue är smal, ryms bättre än Aldrich gjorde
 $mobile-subhero: 26px;
-$mobile-section-title: 24px;
+$mobile-section-title: 32px;
 $mobile-section-subtitle: 18px;
 $mobile-text-headline: 18px;
 

@@ -36,14 +36,14 @@ export const Day = ({ day }: ScheduleDayProps) => {
                     <p className={styles.sessionName}>
                       {session.classType.name}{" "}
                       {session.isExtra && (
-                        <p className={styles.extraSessionInfo}>
+                        <span className={styles.extraSessionInfo}>
                           extra pass: {session.note}
-                        </p>
+                        </span>
                       )}
                       {session.isCancelled && (
-                        <p className={styles.cancelledInfo}>
+                        <span className={styles.cancelledInfo}>
                           inställt: {session.note}
-                        </p>
+                        </span>
                       )}
                     </p>
                     {/* Tränare*/}

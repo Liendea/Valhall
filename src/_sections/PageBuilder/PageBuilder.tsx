@@ -1,6 +1,5 @@
 import type { PageSection } from "@/sanity/types/sanity";
 import { PriceSection } from "@/_sections/PriceSection";
-import { Card } from "@/_sections/PriceSection/components/Cards/Card";
 import { AboutSection } from "@/_sections/AboutSection";
 import { FaqSection } from "@/_sections/FaqSection";
 import { TrainerSection } from "@/_sections/TrainerSection";
@@ -8,6 +7,8 @@ import { ScheduleSection } from "@/_sections/ScheduleSection";
 import { MembershipSection } from "@/_sections/MembershipSection";
 import { TextBlock } from "@/_components/TextBlock";
 import { CtaSection } from "@/_sections/CtaSection";
+import { TrialSection } from "@/_sections/TrialSection";
+import { ClassTypesSection } from "@/_sections/ClassTypesSection";
 import { ButtonRow } from "@/_components/ButtonRow";
 
 type PageBuilderProps = {
@@ -47,19 +48,8 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
                 title={section.title}
                 subtitle={section.subtitle}
                 anchor={section.anchor}
-              >
-                {section.products.map((pricingCard) => (
-                  <Card
-                    key={pricingCard._key}
-                    price={pricingCard.product.price}
-                    headline={pricingCard.product.name}
-                    text={pricingCard.product.description}
-                    buttonText={pricingCard.buttonText}
-                    buttonVariant={pricingCard.buttonVariant}
-                    memberType={pricingCard.product.memberType ?? undefined}
-                  />
-                ))}
-              </PriceSection>
+                products={section.products}
+              />
             );
           case "accordionSection":
             return (
@@ -116,9 +106,44 @@ export const PageBuilder = ({ sections }: PageBuilderProps) => {
             return (
               <CtaSection
                 key={section._key}
+                eyebrow={section.eyebrow}
                 title={section.title}
+                text={section.text}
                 button={section.button}
-                animatedTexts={section.animatedTexts}
+                secondaryButton={section.secondaryButton}
+                points={section.points}
+                showNextClass={section.showNextClass}
+                nextClassLabel={section.nextClassLabel}
+                nextClassLevels={section.nextClassLevels}
+                schedule={section.schedule}
+              />
+            );
+          case "classTypesSection":
+            return (
+              <ClassTypesSection
+                key={section._key}
+                title={section.title}
+                subtitle={section.subtitle}
+                anchor={section.anchor}
+                priceTag={section.priceTag}
+                cardButton={section.cardButton}
+                classTypes={section.classTypes}
+              />
+            );
+          case "trialSection":
+            return (
+              <TrialSection
+                key={section._key}
+                title={section.title}
+                subtitle={section.subtitle}
+                anchor={section.anchor}
+                headline={section.headline}
+                headlineAccent={section.headlineAccent}
+                steps={section.steps}
+                buttons={section.buttons}
+                faqTitle={section.faqTitle}
+                questions={section.questions}
+                faqLink={section.faqLink}
               />
             );
           default:

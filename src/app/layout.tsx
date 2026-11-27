@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Aldrich } from "next/font/google";
+import { Bebas_Neue } from "next/font/google";
 
-const aldrich = Aldrich({
-  weight: "400", // Aldrich finns bara i 400
+// Kundens rubriktypsnitt (brand exercisen): h1, h2 och de stora rubrikerna
+// i CTA- och Prova på-sektionerna.
+const bebasNeue = Bebas_Neue({
+  weight: "400", // Bebas Neue finns bara i 400
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-aldrich",
+  variable: "--font-bebas-neue",
 });
 
 const schibstedGrotesk = localFont({
@@ -30,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${schibstedGrotesk.variable} ${aldrich.variable} h-full antialiased`}
+      className={`${schibstedGrotesk.variable} ${bebasNeue.variable} h-full antialiased`}
     >
       <body>{children}</body>
     </html>

@@ -44,9 +44,16 @@
     align-items: flex-end;
     gap: $spacing-sm;
 
-    .price {
-      font-size: 2.5rem;
-      margin-left: auto;
+    .priceContainer {
+      display: flex;
+      flex-direction: column;
+
+      .price {
+        font-size: 2.5rem;
+        margin-left: auto;
+        line-height: 1;
+        color: $color-primary;
+      }
     }
   }
   &:hover {

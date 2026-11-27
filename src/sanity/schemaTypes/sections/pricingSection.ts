@@ -32,6 +32,16 @@ export default defineType({
               to: [{ type: "membershipProduct" }],
               validation: (Rule) => Rule.required(),
             }),
+            // Ett alternativ visas stort till vänster, resten som rader.
+            // Är inget markerat blir det första kortet huvudalternativ.
+            defineField({
+              name: "featured",
+              title: "Huvudalternativ",
+              description:
+                "Visas stort bredvid listan. Markera ett. Är inget markerat används det första.",
+              type: "boolean",
+              initialValue: false,
+            }),
             // Varianten står före texten eftersom den avgör om texten behövs alls
             defineField({
               name: "buttonVariant",
@@ -62,12 +72,19 @@ export default defineType({
             }),
           ],
           preview: {
-            select: { title: "product.name", subtitle: "product.price" },
-            prepare({ title, subtitle }) {
+            select: {
+              title: "product.name",
+              subtitle: "product.price",
+              featured: "featured",
+            },
+            prepare({ title, subtitle, featured }) {
+              const price =
+                typeof subtitle === "number" ? `${subtitle} kr` : undefined;
               return {
                 title,
-                subtitle:
-                  typeof subtitle === "number" ? `${subtitle} kr` : undefined,
+                subtitle: featured
+                  ? [price, "Huvudalternativ"].filter(Boolean).join(" · ")
+                  : price,
               };
             },
           },

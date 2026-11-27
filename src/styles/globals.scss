@@ -50,21 +50,24 @@ a {
   }
 }
 
+// Rubriker i Bebas Neue (kundens typsnitt). Det finns bara i vikt 400 —
+// en annan vikt ger en webbläsarsyntetiserad fet/tunn variant.
 h1 {
   @include responsive-font($mobile-hero, $hero);
-  font-weight: 300;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 90%;
+  letter-spacing: 0.01em;
   color: $color-text;
-  font-family: $font-display;
+  font-family: $font-heading;
 }
 h2 {
   @include responsive-font($mobile-section-title, $section-title);
   text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: $color-text;
-  font-weight: 500;
-  color: $color-text;
-  font-family: $font-display;
+  font-family: $font-heading;
 }
 h3 {
   @include responsive-font($mobile-text-headline, $text-headline);

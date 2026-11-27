@@ -37,3 +37,16 @@
     border: 1px solid $color-primary;
   }
 }
+
+// Fylld huvudknapp — sidans viktigaste handling (t.ex. "Prova ett pass").
+// Sätts i koden, inte i Studio, så att det bara finns en per sektion.
+.Button.solid {
+  background-color: $color-primary;
+  color: $color-bg;
+  font-weight: 600;
+
+  &:hover {
+    background-color: transparent;
+    color: $color-primary;
+  }
+}

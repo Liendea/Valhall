@@ -8,7 +8,10 @@ import styles from "./Hero.module.scss";
 // Klientkomponent bara för att kunna pausa videon när användaren valt
 // reducerad rörelse — då visas första bildrutan (postern) som stillbild.
 //
-// TEMPORÄRT: stockklipp tills klubben filmat eget material.
+// Klubbens eget material (WhatsApp-klipp, stående 478×850). Desktop är en
+// triptyk av tre stående klipp i stället för ett beskuret 16:9-klipp, som
+// hade krävt ~4x uppskalning. De gamla stockfilerna (hero-desktop/-mobile)
+// ligger kvar i /public/video tills vidare.
 
 export const HeroVideo = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -40,15 +43,15 @@ export const HeroVideo = () => {
       loop
       playsInline
       preload="metadata"
-      poster="/video/hero-desktop-poster.jpg"
+      poster="/video/hero-club-desktop-poster.jpg"
       aria-hidden="true"
     >
       <source
-        src="/video/hero-mobile.mp4"
+        src="/video/hero-club-mobile.mp4"
         media="(max-width: 768px) and (orientation: portrait)"
         type="video/mp4"
       />
-      <source src="/video/hero-desktop.mp4" type="video/mp4" />
+      <source src="/video/hero-club-desktop.mp4" type="video/mp4" />
     </video>
   );
 };

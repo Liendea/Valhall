@@ -2,45 +2,133 @@
 @use "@/styles/mixins" as *;
 
 .ctaSection {
-  margin-left: auto;
-  margin-right: auto;
-  width: 80%;
-  padding: $spacing-lg;
-  background:
-    linear-gradient(
-      90deg,
-      var(--Dark, rgba(20, 20, 20, 0.2)) 0%,
-      rgba(59, 59, 59, 0.15) 29.81%,
-      rgba(102, 102, 102, 0.1) 51.44%,
-      rgba(59, 59, 59, 0.1) 70.67%,
-      var(--Dark, rgba(20, 20, 20, 0.2)) 100%
-    ),
-    #141414;
-  border-radius: $border-radius-lg;
+  margin: $spacing-xl auto;
+  padding: 0 $spacing-md;
+  max-width: $max-width-content;
 
   @include mobile {
-    width: 100%;
+    padding: 0;
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-xl;
+  padding: $spacing-xl;
+  border: 1px solid $color-dark-gray;
+  border-radius: $border-radius-md;
+  background: $color-bg;
+
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr);
+
+    padding: $spacing-lg;
   }
 
-  .ctaSectionContent {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
+  @include mobile {
+    padding: $spacing-lg $spacing-md;
+  }
+}
 
-    .ctaSectionTitle {
-      text-align: center;
-      width: 100%;
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-md;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  color: $color-primary;
+  font-size: $body-text-sm;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: $spacing-lg;
+}
+
+// Bebas Neue är smal och hög — stor storlek och tight radavstånd
+.title {
+  margin: 0;
+  font-family: $font-heading;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  @include responsive-font(56px, 104px);
+}
+
+.text {
+  margin: 0;
+  max-width: 440px;
+  font-size: $body-text-md;
+  color: $color-light-gray;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  margin-top: $spacing-sm;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
+.nextClass {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: $spacing-lg;
+  border: 1px solid $color-dark-gray;
+  border-radius: $border-radius-md;
+}
+
+.nextClassLabel {
+  color: $color-muted;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nextClassTime {
+  font-family: $font-heading;
+  font-size: 44px;
+  line-height: 1;
+  color: $color-text;
+}
+
+.nextClassMeta {
+  color: $color-medium-gray;
+  font-size: $body-text-sm;
+}
+
+.points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: $spacing-md;
+    padding: 14px 0;
+    border-bottom: 1px solid #2c2c2c;
+    color: $color-text;
+    font-size: $body-text-md;
+
+    &:last-child {
+      border-bottom: none;
     }
   }
+}
 
-  .ctaSectionText {
-    width: 100%;
-    margin-top: $spacing-md;
-    margin-bottom: $spacing-lg;
-    color: $color-muted;
-    font-size: $body-text-md;
-    text-transform: uppercase;
-  }
+.number {
+  color: $color-primary;
+  font-size: $body-text-sm;
 }
