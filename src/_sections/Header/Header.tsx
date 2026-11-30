@@ -3,7 +3,7 @@
 import styles from "./Header.module.scss";
 import Image from "next/image";
 import { Navigation } from "../Navigation/Navigation";
-import type { ResolvedLink } from "@/sanity/types/sanity";
+import type { LinkButton, ResolvedLink } from "@/sanity/types/sanity";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -18,9 +18,10 @@ const TRANSPARENT_UNTIL = 40;
 
 type HeaderProps = {
   navLinks: ResolvedLink[];
+  navButton: LinkButton | null;
 };
 
-export const Header = ({ navLinks }: HeaderProps) => {
+export const Header = ({ navLinks, navButton }: HeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   // Låser bakgrundsscroll medan fullskärmsmenyn är öppen (mobil).
@@ -100,7 +101,12 @@ export const Header = ({ navLinks }: HeaderProps) => {
         </button>
       </div>
 
-      <Navigation links={navLinks} isOpen={isOpen} setIsOpen={setIsOpen} />
+      <Navigation
+        links={navLinks}
+        button={navButton}
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+      />
     </header>
   );
 };

@@ -96,6 +96,7 @@ export const siteSettingsQuery = groq`
 *[_type == "siteSettings"][0]{
   siteName, logo,
   navLinks[]{ ${link} },
+  navButton{ label, variant, "href": ${linkHref} },
   footerLinks[]{ ${link} },
   swishNumber,
   openingHours[]{ _key, day, hours },

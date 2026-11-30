@@ -286,6 +286,7 @@ export type SiteSettings = {
   siteName?: string | null;
   logo?: SanityImageSource | null;
   navLinks?: NavLink[] | null;
+  navButton?: LinkButton | null;
   footerLinks?: NavLink[] | null;
   swishNumber?: string | null;
   openingHours?: OpeningHoursRow[] | null;

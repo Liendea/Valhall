@@ -44,6 +44,7 @@ a {
   color: white;
   text-decoration: none;
   font-family: $font-main;
+  text-transform: uppercase;
 
   &:hover {
     color: $color-primary;
@@ -87,4 +88,12 @@ p {
   font-weight: 100;
   color: $color-medium-gray;
   line-height: 1.5;
+}
+
+// Mjuk scroll till ankare (/#priser m.fl.) från menyn och knappar.
+// Bara för dem som inte valt reducerad rörelse.
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

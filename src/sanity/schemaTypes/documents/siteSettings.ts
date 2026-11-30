@@ -18,6 +18,13 @@ export default defineType({
       of: [defineArrayMember({ type: "navLink" })],
     }),
     defineField({
+      name: "navButton",
+      title: "Knapp i menyn",
+      description:
+        'Knappen till höger i menyn, t.ex. "Bli medlem". Lämna tom för att dölja den.',
+      type: "linkButton",
+    }),
+    defineField({
       name: "footerLinks",
       title: "Footerlänkar",
       description: "Länkarna längst ner i footern, t.ex. integritetspolicy",

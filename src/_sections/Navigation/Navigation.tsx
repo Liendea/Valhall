@@ -2,24 +2,23 @@ import { Fragment } from "react";
 import Link from "next/link";
 import styles from "./Navigation.module.scss";
 import { Button } from "@/_components/Button/Button";
-import type { ResolvedLink } from "@/sanity/types/sanity";
+import type { LinkButton, ResolvedLink } from "@/sanity/types/sanity";
 
 type NavigationProps = {
   links: ResolvedLink[];
+  // Knappen till höger i menyn, redigeras under Inställningar i Studio
+  button: LinkButton | null;
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
 };
 
-export const Navigation = ({ links, isOpen, setIsOpen }: NavigationProps) => {
-  const handleClick = () => {
-    setIsOpen(false);
-    const element = document.getElementById("priser");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  // Enkel stängning för länkar utan scroll-logik
+export const Navigation = ({
+  links,
+  button,
+  isOpen,
+  setIsOpen,
+}: NavigationProps) => {
+  // Stänger mobilmenyn när man väljer en länk eller knappen
   const closeMenu = () => {
     setIsOpen(false);
   };
@@ -37,16 +36,17 @@ export const Navigation = ({ links, isOpen, setIsOpen }: NavigationProps) => {
             <Link href={link.href} onClick={closeMenu}>
               {link.label}
             </Link>
-            <hr />
           </Fragment>
         ))}
       </div>
-      <Button
-        text="Bli medlem"
-        onClick={() => {
-          handleClick();
-        }}
-      />
+      {button?.label && button.href && (
+        <Button
+          text={button.label}
+          href={button.href}
+          variant={"solid"}
+          onClick={closeMenu}
+        />
+      )}
     </nav>
   );
 };
