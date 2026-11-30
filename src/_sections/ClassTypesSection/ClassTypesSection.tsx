@@ -1,4 +1,3 @@
-
 import { Button } from "@/_components/Button/Button";
 import { SanityImage } from "@/_components/SanityImage/SanityImage";
 import { SectionHeader } from "@/_components/SectionHeader/SectionHeader";
@@ -43,7 +42,11 @@ export const ClassTypesSection = ({
                 {classType.image && (
                   <SanityImage
                     // 4:5 med hotspot — ladda upp stående bilder i Sanity
-                    src={urlFor(classType.image).width(640).height(800).fit("crop").url()}
+                    src={urlFor(classType.image)
+                      .width(640)
+                      .height(800)
+                      .fit("crop")
+                      .url()}
                     // Rubriken på kortet säger redan vilket pass det är
                     alt=""
                     width={640}
@@ -51,7 +54,9 @@ export const ClassTypesSection = ({
                     sizes="(max-width: 768px) 100vw, 400px"
                   />
                 )}
-                {forBeginners && <span className={styles.badge}>Passar nybörjare</span>}
+                {forBeginners && (
+                  <span className={styles.badge}>Passar nybörjare</span>
+                )}
                 <div className={styles.overlay}>
                   {eyebrow && (
                     <div className={styles.meta}>
@@ -59,12 +64,14 @@ export const ClassTypesSection = ({
                     </div>
                   )}
                   <h3 className={styles.name}>{classType.name}</h3>
+                  {classType.description && (
+                    <p className={styles.description}>
+                      {classType.description}
+                    </p>
+                  )}
                 </div>
               </div>
               <div className={styles.body}>
-                {classType.description && (
-                  <p className={styles.description}>{classType.description}</p>
-                )}
                 {hasButton && (
                   <div className={styles.button}>
                     <Button
