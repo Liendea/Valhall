@@ -4,7 +4,6 @@
 .trialSection {
   display: flex;
   flex-direction: column;
-  // Inget gap: avståndet under rubriken sätts av SectionHeader
   margin: $spacing-xl $spacing-md;
   padding: $spacing-lg;
 
@@ -21,6 +20,7 @@
 
   @include tablet {
     grid-template-columns: minmax(0, 1fr);
+    padding: $spacing-md;
   }
 }
 

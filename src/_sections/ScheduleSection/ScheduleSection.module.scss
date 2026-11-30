@@ -29,15 +29,44 @@
     margin: $spacing-xl 0;
   }
 
-  // Filterknappar för passtyp — samma pillerform som "idag"-markeringen
   .filter {
     display: flex;
-    flex-wrap: wrap;
-    gap: $spacing-sm;
+    align-items: center;
+    gap: $spacing-md;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: stretch;
+      gap: $spacing-sm;
+    }
   }
 
-  .filterButton {
-    padding: $spacing-sm $spacing-md;
+  .filterLabel {
+    color: $color-muted;
+    font-size: $body-text-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    @include mobile {
+      text-align: right;
+      padding-right: $spacing-sm;
+      margin-top: $spacing-sm;
+    }
+  }
+
+  .selectWrapper {
+    position: relative;
+    min-width: 240px;
+
+    @include mobile {
+      min-width: 0;
+    }
+  }
+
+  .filterSelect {
+    appearance: none;
+    width: 100%;
+    padding: $spacing-sm calc(#{$spacing-md} * 2.5) $spacing-sm $spacing-md;
     border: 1px solid $color-dark-gray;
     border-radius: $border-radius-lg;
     background: transparent;
@@ -46,19 +75,33 @@
     font-size: $body-text-sm;
     text-transform: uppercase;
     cursor: pointer;
-    transition:
-      border-color 0.2s ease,
-      color 0.2s ease;
+    transition: border-color 0.2s ease;
 
-    &:hover,
+    &:hover {
+      border-color: $color-primary;
+    }
+
+    // Tydlig fokusring för tangentbord, inte bara en tunn kantfärg
     &:focus-visible {
       border-color: $color-primary;
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
     }
 
-    &[aria-pressed="true"] {
-      border-color: $color-primary;
-      color: $color-primary;
+    // Listan i webbläsarens egen meny ärver annars ljus bakgrund
+    option {
+      background: $color-bg;
+      color: $color-text;
     }
+  }
+
+  .selectIcon {
+    position: absolute;
+    right: $spacing-md;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-primary;
+    pointer-events: none;
   }
 
   .scheduleDay {
@@ -67,7 +110,7 @@
     flex-direction: column;
     justify-content: space-between;
     border-bottom: 0.5px solid $color-dark-gray;
-    padding: $spacing-md 0;
+    padding: $spacing-md $spacing-sm;
 
     .noSessions {
       text-transform: uppercase;

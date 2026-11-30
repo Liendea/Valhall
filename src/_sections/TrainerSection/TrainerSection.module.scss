@@ -6,8 +6,6 @@
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  // Inget gap: avståndet under rubriken sätts av SectionHeader
-  // Stängd: header + första raden kort + en skymt av nästa
   height: 860px;
   overflow: hidden;
   position: relative;
@@ -21,7 +19,7 @@
     left: 0;
     width: 100%;
     height: 120px; // Justera höjden på själva toningen
-    // Tonar från helt transparent till din bakgrundsfärg ($color-bg) eller svart
+    // Tonar från helt transparent till bakgrundsfärg ($color-bg)
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0), $color-bg);
     pointer-events: none; // Gör så att man klickar "igenom" gradienten
     transition: opacity 0.3s ease;

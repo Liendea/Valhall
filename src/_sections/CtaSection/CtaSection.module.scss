@@ -7,7 +7,7 @@
   max-width: $max-width-content;
 
   @include mobile {
-    padding: 0;
+    padding: 0 $spacing-md;
   }
 }
 
@@ -47,7 +47,7 @@
   font-size: $body-text-sm;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: $spacing-lg;
+  margin-bottom: $spacing-md;
 }
 
 // Bebas Neue är smal och hög — stor storlek och tight radavstånd
@@ -55,7 +55,7 @@
   margin: 0;
   font-family: $font-heading;
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 1;
   letter-spacing: 0.01em;
   @include type($type-display);
 }

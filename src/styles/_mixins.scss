@@ -1,4 +1,5 @@
 @use "sass:math";
+@use "sass:list";
 
 // Mixin för breakpoints
 
@@ -18,7 +19,7 @@
 
 // Typografisk token från _variables.scss: (mobil, desktop)
 @mixin type($scale) {
-  @include responsive-font(nth($scale, 1), nth($scale, 2));
+  @include responsive-font(list.nth($scale, 1), list.nth($scale, 2));
 }
 
 @mixin tablet {

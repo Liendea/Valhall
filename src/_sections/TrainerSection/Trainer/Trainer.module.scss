@@ -9,8 +9,6 @@
   padding: 0;
   list-style: none;
   display: grid;
-  // Tre i bredd som i designskissen, två på surfplatta, en på mobil —
-  // bilden ska vara stor nog att se ansiktet och gruppernas rad få plats
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: $spacing-lg;
 
@@ -21,6 +19,7 @@
 
   @include mobile {
     grid-template-columns: minmax(0, 1fr);
+    padding: $spacing-sm $spacing-md;
   }
 }
 
@@ -93,7 +92,7 @@
 .body {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: $spacing-sm;
   padding: $spacing-md $spacing-lg $spacing-lg;
 
   @include mobile {

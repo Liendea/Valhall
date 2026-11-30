@@ -2,27 +2,14 @@
 @use "@/styles/mixins" as *;
 
 .sectionHeader {
-  // Luft ovanför när man hoppar hit via en menylänk, så att den sticky
-  // headern inte hamnar tätt inpå rubriken
   scroll-margin-top: $spacing-md;
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-
   margin-top: $spacing-md;
-  // Enda avståndet mellan rubrik och innehåll, se $section-header-space
   margin-bottom: $section-header-space;
-
-  // Ingen padding nedåt — då blir avståndet större på surfplatta/mobil
-  @include tablet {
-    padding: $spacing-lg $spacing-lg 0;
-  }
-
-  @include mobile {
-    padding: $spacing-sm $spacing-sm 0;
-  }
 
   .sectionTitle {
     display: flex;
@@ -37,7 +24,6 @@
     }
   }
   .sectionSubtitle {
-    margin-top: $spacing-sm;
     width: 60%;
     @include type($type-section-subtitle);
     text-transform: uppercase;
@@ -50,6 +36,40 @@
 
     @include mobile {
       width: 100%;
+    }
+  }
+
+  // Med aside: rubriken till vänster och aside centrerad i höjd med
+  // rubrikraden. På mobil hamnar aside under rubrik och undertext.
+  &.withAside {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: $spacing-lg;
+    align-items: center;
+
+    .sectionTitle {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .sectionSubtitle {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .aside {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+
+      .aside {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: $spacing-md;
+      }
     }
   }
 }

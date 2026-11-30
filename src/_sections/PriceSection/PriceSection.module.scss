@@ -5,7 +5,6 @@
 
 .priceSection {
   border-radius: 30px;
-
   background: linear-gradient(
     180deg,
     rgba(30, 30, 30, 0.5) 0%,
@@ -37,11 +36,11 @@
     @include tablet {
       grid-template-columns: minmax(0, 1fr);
       gap: $spacing-lg;
-      padding: 0 $spacing-lg $spacing-lg;
+      padding: $spacing-lg $spacing-lg;
     }
 
     @include mobile {
-      padding: 0 $spacing-sm $spacing-md;
+      padding: $spacing-sm $spacing-md;
     }
   }
 

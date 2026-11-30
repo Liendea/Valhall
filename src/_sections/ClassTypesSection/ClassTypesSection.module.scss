@@ -4,7 +4,6 @@
 .classTypesSection {
   display: flex;
   flex-direction: column;
-  // Inget gap: avståndet under rubriken sätts av .header nedan
   margin: $spacing-xl $spacing-md;
   padding: $spacing-lg;
 
@@ -58,6 +57,7 @@
 
   @include mobile {
     gap: $spacing-md;
+    padding: $spacing-sm $spacing-md;
   }
 }
 
