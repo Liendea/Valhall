@@ -99,7 +99,7 @@
     background: linear-gradient(
       to top,
       rgba($color-bg, 0.95) 0%,
-      rgba($color-bg, 0) 55%
+      rgba($color-bg, 0) 65%
     );
   }
 }
@@ -150,13 +150,12 @@
 }
 
 .body {
-  flex-grow: 1;
   display: flex;
-  flex-direction: column;
-  gap: $spacing-sm;
+  justify-content: flex-end;
 
-  @include mobile {
-    gap: 4px;
+  .button {
+    display: flex;
+    margin-top: $spacing-sm;
   }
 }
 
@@ -181,7 +180,7 @@
   position: absolute;
   z-index: 1;
   top: $spacing-md;
-  right: $spacing-md;
+  left: $spacing-md;
   background: rgba($color-bg, 0.7);
   padding: 4px 12px;
   border: 1px solid $color-primary;
