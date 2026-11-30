@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: $spacing-xl;
+  // Inget gap: avståndet under rubriken sätts av SectionHeader
   width: 100%;
 
   @include tablet {
@@ -23,6 +23,7 @@
     width: 100%;
     max-width: $max-width-content;
     padding: $spacing-lg;
+    padding-top: 0;
 
     @include tablet {
       padding-inline: $spacing-lg;

@@ -25,7 +25,7 @@
     color: $color-light-gray;
     text-decoration: none;
     font-weight: 100;
-    font-size: 14px;
+    font-size: $body-text-sm;
 
     &:hover {
       color: $color-primary;
@@ -192,7 +192,7 @@
       margin-top: $spacing-md;
       p {
         text-align: center;
-        font-size: 10px;
+        font-size: $text-fine;
         color: $color-muted;
       }
 

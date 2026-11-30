@@ -2,7 +2,7 @@ import type { ScheduleSection as ScheduleSectionData } from "@/sanity/types/sani
 import { buildWeek } from "./buildWeek";
 import styles from "./ScheduleSection.module.scss";
 import { SectionHeader } from "@/_components/SectionHeader/SectionHeader";
-import { Day } from "./components/Day";
+import { ScheduleFilter } from "./components/ScheduleFilter";
 
 type ScheduleSectionProps = Pick<
   ScheduleSectionData,
@@ -20,10 +20,8 @@ export const ScheduleSection = ({
     <section className={styles.scheduleSection}>
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
 
-      {/* VECKODAG*/}
-      {week.map((day) => (
-        <Day key={day.date} day={day} />
-      ))}
+      {/* FILTER + VECKODAGAR */}
+      <ScheduleFilter week={week} />
     </section>
   );
 };

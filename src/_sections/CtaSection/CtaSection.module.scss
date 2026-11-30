@@ -24,6 +24,7 @@
     grid-template-columns: minmax(0, 1fr);
 
     padding: $spacing-lg;
+    border: none;
   }
 
   @include mobile {
@@ -56,7 +57,7 @@
   font-weight: 400;
   line-height: 0.9;
   letter-spacing: 0.01em;
-  @include responsive-font(56px, 104px);
+  @include type($type-display);
 }
 
 .text {
@@ -91,14 +92,14 @@
 
 .nextClassLabel {
   color: $color-muted;
-  font-size: 13px;
+  font-size: $text-label;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .nextClassTime {
   font-family: $font-heading;
-  font-size: 44px;
+  @include type($type-figure);
   line-height: 1;
   color: $color-text;
 }

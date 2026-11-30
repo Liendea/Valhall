@@ -103,7 +103,7 @@
 
 .name {
   margin: 0;
-  font-size: $text-headline;
+  @include type($type-headline);
   text-transform: none;
   transition: color 0.2s ease;
 }

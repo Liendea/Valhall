@@ -49,7 +49,7 @@
       flex-direction: column;
 
       .price {
-        font-size: 2.5rem;
+        @include type($type-figure);
         margin-left: auto;
         line-height: 1;
         color: $color-primary;

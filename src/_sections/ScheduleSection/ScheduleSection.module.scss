@@ -6,6 +6,12 @@
   flex-direction: column;
   gap: $spacing-md;
 
+  // Rubriken: gapet (md) + första dagens padding-top (md) räknas bort så
+  // att avståndet blir $section-header-space som i övriga sektioner
+  > :first-child {
+    margin-bottom: calc(#{$section-header-space} - #{$spacing-md} * 2);
+  }
+
   border-radius: 30px;
   background: linear-gradient(
     180deg,
@@ -21,6 +27,38 @@
     padding: $spacing-md;
     padding-bottom: $spacing-lg;
     margin: $spacing-xl 0;
+  }
+
+  // Filterknappar för passtyp — samma pillerform som "idag"-markeringen
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  .filterButton {
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid $color-dark-gray;
+    border-radius: $border-radius-lg;
+    background: transparent;
+    color: $color-text;
+    font: inherit;
+    font-size: $body-text-sm;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-primary;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
   }
 
   .scheduleDay {

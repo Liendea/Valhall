@@ -4,7 +4,7 @@
 .classTypesSection {
   display: flex;
   flex-direction: column;
-  gap: $spacing-lg;
+  // Inget gap: avståndet under rubriken sätts av .header nedan
   margin: $spacing-xl $spacing-md;
   padding: $spacing-lg;
 
@@ -19,6 +19,13 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: $spacing-lg;
+  // SectionHeader ligger här bredvid pristaggen. Avståndet flyttas från
+  // rubriken till hela raden, annars hamnar pristaggen i marginalen.
+  margin-bottom: $section-header-space;
+
+  > :first-child {
+    margin-bottom: 0;
+  }
 
   @include mobile {
     flex-direction: column;
@@ -33,7 +40,7 @@
   font-family: $font-heading;
   line-height: 1;
   color: $color-primary;
-  @include responsive-font(40px, 64px);
+  @include type($type-statement);
 
   @include mobile {
     margin-block: 0;
@@ -156,17 +163,24 @@
 
 .eyebrow {
   color: $color-light-gray;
-  font-size: 13px;
+  font-size: $text-label;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+// Uppe i högra hörnet av bilden, ovanför toningen. Egen mörk bakgrund
+// eftersom bilden inte är tonad där uppe.
 .badge {
+  position: absolute;
+  z-index: 1;
+  top: $spacing-md;
+  right: $spacing-md;
+  background: rgba($color-bg, 0.7);
   padding: 4px 12px;
   border: 1px solid $color-primary;
   border-radius: $border-radius-lg;
   color: $color-primary;
-  font-size: 12px;
+  font-size: $text-label;
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -174,7 +188,7 @@
 .name {
   margin: 0;
   font-family: $font-heading;
-  font-size: 48px;
+  @include type($type-card-title);
   font-weight: 400;
   line-height: 1;
   text-transform: none;

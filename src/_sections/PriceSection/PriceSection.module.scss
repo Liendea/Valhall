@@ -27,7 +27,8 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: $spacing-xl;
     align-items: start;
-    padding-block: $spacing-lg;
+    // Ingen padding upptill: avståndet under rubriken sätts av SectionHeader
+    padding-block: 0 $spacing-lg;
 
     &.single {
       grid-template-columns: minmax(0, 1fr);
@@ -36,11 +37,11 @@
     @include tablet {
       grid-template-columns: minmax(0, 1fr);
       gap: $spacing-lg;
-      padding: $spacing-lg;
+      padding: 0 $spacing-lg $spacing-lg;
     }
 
     @include mobile {
-      padding: $spacing-md $spacing-sm;
+      padding: 0 $spacing-sm $spacing-md;
     }
   }
 
@@ -53,7 +54,7 @@
   .eyebrow,
   .othersLabel {
     margin: 0;
-    font-size: 13px;
+    font-size: $text-label;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
@@ -69,7 +70,7 @@
 
   .featuredName {
     margin: 0;
-    font-size: 24px;
+    @include type($type-title-sm);
     text-transform: none;
   }
 
@@ -84,12 +85,12 @@
       font-family: $font-heading;
       line-height: 0.9;
       color: $color-text;
-      @include responsive-font(72px, 112px);
+      @include type($type-price);
     }
 
     .unit {
       color: $color-muted;
-      font-size: 18px;
+      font-size: $body-text-lg;
     }
   }
 
@@ -198,7 +199,7 @@
   }
 
   .rowName {
-    font-size: 18px;
+    font-size: $body-text-lg;
     font-weight: 600;
     transition: color 0.2s ease;
   }
@@ -213,7 +214,7 @@
     align-items: baseline;
     gap: 6px;
     font-family: $font-heading;
-    font-size: 32px;
+    @include type($type-figure);
     line-height: 1;
     white-space: nowrap;
     transition: color 0.2s ease;

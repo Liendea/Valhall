@@ -51,11 +51,13 @@ export const ClassTypesSection = ({
                     sizes="(max-width: 768px) 100vw, 400px"
                   />
                 )}
+                {forBeginners && <span className={styles.badge}>Passar nybörjare</span>}
                 <div className={styles.overlay}>
-                  <div className={styles.meta}>
-                    {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
-                    {forBeginners && <span className={styles.badge}>Passar nybörjare</span>}
-                  </div>
+                  {eyebrow && (
+                    <div className={styles.meta}>
+                      <span className={styles.eyebrow}>{eyebrow}</span>
+                    </div>
+                  )}
                   <h3 className={styles.name}>{classType.name}</h3>
                 </div>
               </div>

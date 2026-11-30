@@ -11,14 +11,17 @@
   justify-content: flex-start;
   align-items: flex-start;
 
-  margin-block: $spacing-md;
+  margin-top: $spacing-md;
+  // Enda avståndet mellan rubrik och innehåll, se $section-header-space
+  margin-bottom: $section-header-space;
 
+  // Ingen padding nedåt — då blir avståndet större på surfplatta/mobil
   @include tablet {
-    padding: $spacing-lg;
+    padding: $spacing-lg $spacing-lg 0;
   }
 
   @include mobile {
-    padding: $spacing-sm;
+    padding: $spacing-sm $spacing-sm 0;
   }
 
   .sectionTitle {
@@ -36,7 +39,7 @@
   .sectionSubtitle {
     margin-top: $spacing-sm;
     width: 60%;
-    font-size: $section-subtitle;
+    @include type($type-section-subtitle);
     text-transform: uppercase;
     color: $color-muted;
     font-weight: 300;
@@ -47,7 +50,6 @@
 
     @include mobile {
       width: 100%;
-      font-size: $mobile-section-subtitle;
     }
   }
 }

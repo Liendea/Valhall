@@ -4,7 +4,7 @@
 .trialSection {
   display: flex;
   flex-direction: column;
-  gap: $spacing-lg;
+  // Inget gap: avståndet under rubriken sätts av SectionHeader
   margin: $spacing-xl $spacing-md;
   padding: $spacing-lg;
 
@@ -37,7 +37,7 @@
   font-weight: 400;
   line-height: 0.88;
   color: $color-text;
-  @include responsive-font(64px, 90px);
+  @include type($type-statement);
 }
 
 .accent {
@@ -68,13 +68,9 @@
 
 .number {
   font-family: $font-heading;
-  font-size: 40px;
+  @include type($type-figure);
   line-height: 1;
   color: $color-primary;
-
-  @include mobile {
-    font-size: 32px;
-  }
 }
 
 .stepText {
