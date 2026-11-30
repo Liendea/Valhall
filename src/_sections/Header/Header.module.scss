@@ -58,6 +58,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    // Ligger ovanpå den öppna menyns overlay (se Navigation.module.scss)
+    position: relative;
+    z-index: 1;
 
     @include tablet {
       width: 100%;

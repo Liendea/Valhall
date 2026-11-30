@@ -35,8 +35,16 @@
       justify-content: flex-start;
       align-items: center;
       background-color: $color-bg;
-      height: 100dvh;
-      padding-block: $spacing-lg;
+      // Fast overlay över hela viewporten, oberoende av headerns höjd.
+      // Tidigare låg menyn i flödet under logga-raden med height: 100dvh,
+      // så den räknades från fel startpunkt och mobilwebbläsarnas
+      // verktygsfält kunde lämna en remsa av sidan synlig.
+      position: fixed;
+      inset: 0;
+      // Plats för logga och kryss, som ligger ovanpå overlayn
+      padding: calc(#{$spacing-xl} + #{$spacing-sm}) $spacing-md $spacing-lg;
+      overflow-y: auto;
+      overscroll-behavior: contain;
 
       .navigationLinks {
         flex-direction: column;
