@@ -7,6 +7,7 @@ import { sanityLoader } from "@/sanity/lib/imageLoader";
 import type { Trainer } from "@/sanity/types/sanity";
 import styles from "./Trainer.module.scss";
 import { TrainerVideo } from "./TrainerVideo";
+import { ScrollCarousel } from "@/_components/ScrollCarousel/ScrollCarousel";
 
 const FALLBACK_IMAGE = "/logos/Logo_small.svg";
 
@@ -19,11 +20,12 @@ type TrainerProps = {
 // för hover-videon.
 export const TrainerItem = ({ items }: TrainerProps) => {
   return (
-    <ul className={styles.grid}>
+    // Grid på surfplatta och desktop, karusell på mobil
+    <ScrollCarousel className={styles.grid} label="Tränare">
       {items.map((trainer) => (
         <TrainerCard key={trainer._id} trainer={trainer} />
       ))}
-    </ul>
+    </ScrollCarousel>
   );
 };
 

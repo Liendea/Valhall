@@ -1,0 +1,62 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.carousel {
+  width: 100%;
+}
+
+// Mobil: horisontell karusell. Dubbel klass så att den vinner över
+// sektionens egna grid-regler.
+@include mobile {
+  .carousel > .track {
+    display: flex;
+    gap: $spacing-md;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding: 0 0 $spacing-sm;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  // Nästa kort sticker fram i kanten, så det syns att man kan svepa
+  .carousel > .track > * {
+    flex: 0 0 82%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+
+.track:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 4px;
+}
+
+.indicator {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: $spacing-md;
+}
+
+.indicatorItem {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: $color-dark-gray;
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease;
+
+  &[data-active="true"] {
+    width: 18px;
+    background: $color-primary;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

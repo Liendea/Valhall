@@ -4,6 +4,7 @@ import { SectionHeader } from "@/_components/SectionHeader/SectionHeader";
 import { BEGINNER_LEVELS } from "@/sanity/lib/classLevels";
 import { urlFor } from "@/sanity/lib/image";
 import type { ClassTypesSection as ClassTypesSectionData } from "@/sanity/types/sanity";
+import { ScrollCarousel } from "@/_components/ScrollCarousel/ScrollCarousel";
 import styles from "./ClassTypesSection.module.scss";
 
 type ClassTypesSectionProps = Omit<ClassTypesSectionData, "_type" | "_key">;
@@ -26,7 +27,7 @@ export const ClassTypesSection = ({
         {priceTag && <span className={styles.priceTag}>{priceTag}</span>}
       </div>
 
-      <ul className={styles.grid}>
+      <ScrollCarousel className={styles.grid} label="Träningspass">
         {classTypes.map((classType) => {
           const forBeginners = BEGINNER_LEVELS.includes(classType.level ?? "");
           const eyebrow = classType.audience || classType.level;
@@ -86,7 +87,7 @@ export const ClassTypesSection = ({
             </li>
           );
         })}
-      </ul>
+      </ScrollCarousel>
     </section>
   );
 };

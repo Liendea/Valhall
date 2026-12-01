@@ -17,10 +17,7 @@
     gap: $spacing-md;
   }
 
-  @include mobile {
-    grid-template-columns: minmax(0, 1fr);
-    padding: $spacing-sm $spacing-md;
-  }
+  // Mobil: karusell, se ScrollCarousel
 }
 
 .trainer {

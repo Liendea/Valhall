@@ -31,10 +31,16 @@
     height: 960px;
   }
 
+  // Mobil: karusellen visar alla tränare, så ingen begränsad höjd,
+  // toning eller "Visa mer"
   @include mobile {
     padding: $spacing-md;
     justify-content: center;
-    height: 800px;
+    height: auto;
+
+    &::after {
+      display: none;
+    }
   }
 
   button {
@@ -63,6 +69,10 @@
     &:hover {
       background-color: $color-primary;
       color: $color-bg;
+    }
+
+    @include mobile {
+      display: none;
     }
   }
 }
