@@ -2,8 +2,14 @@
 @use "@/styles/mixins" as *;
 
 .footer {
-  margin: 5rem $spacing-md 0 $spacing-md;
-  border-radius: 50px 50px 0 0;
+  margin: 5rem $spacing-md 0;
+  padding: $spacing-xl $spacing-xl $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  border-radius: $border-radius-lg $border-radius-lg 0 0;
+  border: 1px solid #2a2a2a;
+  border-bottom: none;
   background:
     linear-gradient(
       0deg,
@@ -13,194 +19,225 @@
     ),
     var(--Dark, #141414);
 
-  height: auto;
+  @include tablet {
+    padding: $spacing-xl $spacing-lg $spacing-lg;
+  }
 
   @include mobile {
     margin: 0;
-    padding-block: $spacing-md;
+    padding: 3rem $spacing-md $spacing-lg;
+    gap: 3rem;
+    border-radius: 30px 30px 0 0;
   }
 
-  // Alla länkar i footern
+  // Alla länkar i footern: gemener (den globala a-regeln har versaler)
   a {
     color: $color-light-gray;
+    font-size: $body-text-md;
+    font-weight: 300;
+    text-transform: none;
     text-decoration: none;
-    font-weight: 100;
-    font-size: $body-text-sm;
+    transition: color 0.2s ease;
 
     &:hover {
       color: $color-primary;
     }
-  }
 
-  // Top Section
-  .topSection {
-    display: flex;
-    width: 100%;
-    height: 100%;
-    justify-content: center;
-    gap: $spacing-md;
-    padding: $spacing-lg;
-
-    @include tablet {
-      flex-direction: column;
-      padding: $spacing-md;
-    }
-
-    > div {
-      background-color: $color-bg;
-      padding: $spacing-md;
-      display: flex;
-      flex-direction: column;
-      gap: $spacing-sm;
-      height: 150px;
-      width: 100%;
-
-      border-radius: $border-radius-md;
-
-      @include tablet {
-        border-radius: 0;
-        width: 100%;
-        border: none;
-        height: auto;
-        border-bottom: 0.5px solid $color-dark-gray;
-        background-color: transparent;
-      }
-    }
-
-    // Öppettider
-    .openingHours {
-      .flexCol {
-        margin: 0;
-
-        .row {
-          display: flex;
-          gap: $spacing-md;
-
-          .day,
-          .hours {
-            width: 25%;
-            margin: 0; // <dd> har 40px margin-left som standard
-            text-align: left;
-            // Samma typografi som den globala p-regeln, som inte längre
-            // träffar nu när texten ligger i <dt>/<dd>
-            font-size: $body-text-sm;
-            font-weight: 100;
-            color: $color-medium-gray;
-            line-height: 1.5;
-          }
-        }
-      }
-    }
-
-    // Sociala medier länkar
-    .socialMedia {
-      .socials {
-        display: flex;
-        flex-direction: column;
-        gap: $spacing-sm;
-
-        @include mobile {
-          flex-direction: row;
-          gap: $spacing-md;
-          margin-top: $spacing-sm;
-        }
-        a {
-          display: flex;
-          align-items: center;
-          gap: $spacing-sm;
-        }
-      }
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 4px;
     }
   }
+}
 
-  // Bottom section Länkar + copyright
-  .bottomSection {
-    width: 100%;
-    padding: $spacing-lg;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: $spacing-xl;
+// Översta raden: värdeord + tre kolumner
+.top {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+  gap: $spacing-lg 3rem;
+  align-items: start;
 
-    padding-bottom: none;
+  @include tablet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
-    @include mobile {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: $spacing-lg;
-      border: none;
-      padding: $spacing-md;
-      padding-bottom: 0;
-    }
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacing-lg;
+  }
+}
 
-    // Valhall + vegvisir logo
-    .footerLogos {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: auto;
-      gap: $spacing-lg;
-      width: 100%;
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
 
-      @include mobile {
-        flex-direction: column-reverse;
-        gap: $spacing-md;
-      }
+  @include tablet {
+    grid-column: 1 / -1;
+    margin-bottom: $spacing-md;
+  }
+}
 
-      .footerLogo {
-        width: 80%;
-        max-width: 800px;
-        display: block;
-        height: auto;
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  color: $color-primary;
+  font-size: $text-label;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 
-        @include mobile {
-          width: 100%;
-        }
-      }
+.statement {
+  font-family: $font-heading;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: $color-text;
+  @include type($type-statement);
+}
 
-      .vegvisir {
-        max-width: 200px;
+.lead {
+  max-width: 22rem;
+  font-size: $body-text-sm;
+  line-height: 1.6;
+}
 
-        @include mobile {
-          max-width: 100px;
-        }
-      }
-    }
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
 
-    // Lnkar
-    .linkSection {
-      width: 100%;
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      align-items: flex-start;
-      gap: $spacing-md;
+  @include mobile {
+    padding-top: $spacing-lg;
+    border-top: 1px solid #2f2f2f;
+  }
+}
 
-      @include mobile {
-        align-items: center;
-        flex-wrap: wrap;
-        width: 100%;
-      }
-    }
+// Kolumnrubrik: liten grå etikett i versaler
+.label {
+  margin-bottom: 0.25rem;
+  font-family: $font-main;
+  font-size: $text-label;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: $color-muted;
+}
 
-    //copyright + org info
-    .copyright {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      margin-top: $spacing-md;
-      p {
-        text-align: center;
-        font-size: $text-fine;
-        color: $color-muted;
-      }
+// Adressen är ett textfält med radbrytningar i Sanity
+.address {
+  white-space: pre-line;
+  font-size: $body-text-md;
+  font-weight: 300;
+  line-height: 1.6;
+  color: $color-light-gray;
+}
 
-      @include mobile {
-        flex-direction: column;
-        align-items: center;
-        gap: $spacing-sm;
-      }
-    }
+.footer .accentLink {
+  color: $color-primary;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.links {
+  display: grid;
+  // max-content så att "Integritetspolicy" inte bryts eller går in i nästa kolumn
+  grid-template-columns: repeat(2, max-content);
+  gap: 0.75rem $spacing-lg;
+}
+
+// Wordmark nästan kant till kant + vegvisir
+.brand {
+  display: flex;
+  align-items: center;
+  gap: clamp($spacing-md, 3vw, 2.5rem);
+}
+
+.wordmark {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Vegvisiren som mask så att färgen styrs från scss (som i Hero)
+.vegvisir {
+  flex-shrink: 0;
+  width: clamp(56px, 11vw, 150px);
+  aspect-ratio: 1;
+  background-color: $color-text;
+  mask: url("/logos/Logo.svg") center / contain no-repeat;
+}
+
+// Bottenrad: juridik + sociala ikoner + till toppen
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-lg;
+  padding-top: $spacing-lg;
+  border-top: 1px solid #2f2f2f;
+
+  @include mobile {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}
+
+.legal {
+  font-size: $text-fine;
+  color: $color-muted;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer .social {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #3a3a3a;
+  border-radius: 50%;
+  font-size: $text-fine;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+.footer .toTop {
+  height: 44px;
+  margin-left: 0.75rem;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  border-radius: 999px;
+  background-color: $color-primary;
+  color: $color-bg;
+  font-size: $text-label;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  &:hover {
+    background-color: $color-text;
+    color: $color-bg;
   }
 }
