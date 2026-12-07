@@ -5,6 +5,9 @@
   width: 100%;
   // Följer headern: kant till kant upp till $max-width-chrome
   max-width: $max-width-chrome;
+  // Ingen marginal upptill — heron ska ligga direkt under den fasta
+  // headern (den globala section-regeln ger annars margin-block)
+  margin-top: 0;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
