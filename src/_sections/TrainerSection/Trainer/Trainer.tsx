@@ -31,6 +31,8 @@ export const TrainerItem = ({ items }: TrainerProps) => {
 
 const TrainerCard = ({ trainer }: { trainer: Trainer }) => {
   const cardRef = useRef<HTMLLIElement>(null);
+  // Kort roll från Sanity, t.ex. "Grundare"
+  const bio = trainer.bio?.trim();
 
   return (
     <li ref={cardRef} className={styles.trainer}>
@@ -38,12 +40,12 @@ const TrainerCard = ({ trainer }: { trainer: Trainer }) => {
         {trainer.photo ? (
           <Image
             loader={sanityLoader}
-            // 3:4 — loadern skalar till rätt bredd per skärm
-            src={urlFor(trainer.photo).width(600).height(800).fit("crop").url()}
-            // Namnet står direkt under bilden
+            // 4:5 som lektionskorten — loadern skalar till rätt bredd per skärm
+            src={urlFor(trainer.photo).width(600).height(750).fit("crop").url()}
+            // Namnet står på bilden
             alt=""
             width={600}
-            height={800}
+            height={750}
             sizes="(max-width: 768px) 100vw, (max-width: 1060px) 50vw, 400px"
           />
         ) : (
@@ -59,20 +61,23 @@ const TrainerCard = ({ trainer }: { trainer: Trainer }) => {
         {trainer.hoverVideoUrl && (
           <TrainerVideo src={trainer.hoverVideoUrl} cardRef={cardRef} />
         )}
-      </div>
 
-      <div className={styles.body}>
-        <h3 className={styles.name}>{trainer.name}</h3>
-        {!!trainer.classes?.length && (
-          <ul
-            className={styles.classes}
-            aria-label={`Grupper som ${trainer.name} tränar`}
-          >
-            {trainer.classes.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        )}
+        {/* Namn och grupper ligger på bilden, ovanför toningen */}
+        <div className={styles.body}>
+          {/* Bion som eyebrow, samma plats som nivån på lektionskorten */}
+          {bio && <p className={styles.eyebrow}>{bio}</p>}
+          <h3 className={styles.name}>{trainer.name}</h3>
+          {!!trainer.classes?.length && (
+            <ul
+              className={styles.classes}
+              aria-label={`Grupper som ${trainer.name} tränar`}
+            >
+              {trainer.classes.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </li>
   );

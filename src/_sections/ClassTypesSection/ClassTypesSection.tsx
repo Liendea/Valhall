@@ -1,7 +1,6 @@
 import { Button } from "@/_components/Button/Button";
 import { SanityImage } from "@/_components/SanityImage/SanityImage";
 import { SectionHeader } from "@/_components/SectionHeader/SectionHeader";
-import { BEGINNER_LEVELS } from "@/sanity/lib/classLevels";
 import { urlFor } from "@/sanity/lib/image";
 import type { ClassTypesSection as ClassTypesSectionData } from "@/sanity/types/sanity";
 import { ScrollCarousel } from "@/_components/ScrollCarousel/ScrollCarousel";
@@ -29,14 +28,10 @@ export const ClassTypesSection = ({
 
       <ScrollCarousel className={styles.grid} label="Träningspass">
         {classTypes.map((classType) => {
-          const forBeginners = BEGINNER_LEVELS.includes(classType.level ?? "");
           const eyebrow = classType.audience || classType.level;
 
           return (
-            <li
-              key={classType._id}
-              className={`${styles.card} ${forBeginners ? styles.beginner : ""}`}
-            >
+            <li key={classType._id} className={styles.card}>
               {/* Bilden bär namnet — samma bildkort som tränarna, utan ram.
                   Saknas bild får ytan en mörk bakgrund och namnet syns ändå. */}
               <div className={styles.media}>
@@ -55,9 +50,6 @@ export const ClassTypesSection = ({
                     sizes="(max-width: 768px) 100vw, 400px"
                   />
                 )}
-                {forBeginners && (
-                  <span className={styles.badge}>Passar nybörjare</span>
-                )}
                 <div className={styles.overlay}>
                   {eyebrow && (
                     <div className={styles.meta}>
@@ -72,22 +64,21 @@ export const ClassTypesSection = ({
                   )}
                 </div>
               </div>
-              <div className={styles.body}>
-                {hasButton && (
-                  <div className={styles.button}>
-                    <Button
-                      text={cardButton!.label!}
-                      href={cardButton!.href!}
-                      // Nybörjarpassen är dit de flesta nya ska — fylld knapp
-                      variant={forBeginners ? "solid" : cardButton!.variant}
-                    />
-                  </div>
-                )}
-              </div>
             </li>
           );
         })}
       </ScrollCarousel>
+
+      {/* En knapp för hela sektionen i stället för en per kort */}
+      {hasButton && (
+        <div className={styles.sectionButton}>
+          <Button
+            text={cardButton!.label!}
+            href={cardButton!.href!}
+            variant={cardButton!.variant}
+          />
+        </div>
+      )}
     </section>
   );
 };

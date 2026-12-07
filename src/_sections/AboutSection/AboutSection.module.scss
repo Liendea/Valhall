@@ -4,7 +4,8 @@
 .aboutSection {
   display: flex;
   flex-direction: column;
-  align-items: center;
+
+  justify-content: space-between;
   // Inget gap: avståndet under rubriken sätts av SectionHeader
   width: 100%;
 
@@ -19,11 +20,10 @@
   .pillarsWrapper {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
     gap: $spacing-lg;
     width: 100%;
-    max-width: $max-width-content;
-    padding: $spacing-lg;
-    padding-top: 0;
 
     @include tablet {
       padding-inline: $spacing-lg;

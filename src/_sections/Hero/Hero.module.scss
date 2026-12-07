@@ -3,6 +3,9 @@
 
 .hero {
   width: 100%;
+  // Följer headern: kant till kant upp till $max-width-chrome
+  max-width: $max-width-chrome;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -18,7 +21,7 @@
   isolation: isolate;
   overflow: hidden;
   background-color: $color-bg;
-  margin-bottom: $spacing-xl;
+  margin-bottom: $section-gap;
   // Allt innehåll ovanför videon
   > :not(.video):not(.overlay) {
     position: relative;

@@ -23,6 +23,9 @@ export const SectionHeader = ({
       id={anchor ?? undefined}
       className={`${styles.sectionHeader} ${aside ? styles.withAside : ""}`}
     >
+      {/* Numret räknas med en CSS-räknare (se SCSS) — dekoration, så dolt
+          för skärmläsare */}
+      <span className={styles.index} aria-hidden="true" />
       <div className={styles.sectionTitle}>
         <SectionArrowIcon className={styles.arrow} />
         <h2>{title}</h2>

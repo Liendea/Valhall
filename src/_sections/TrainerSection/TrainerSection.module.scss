@@ -9,7 +9,7 @@
   height: 860px;
   overflow: hidden;
   position: relative;
-  margin-block: $spacing-xl;
+  margin-block: $section-edge;
 
   // Snygg gradient i botten när sektionen är stängd
   &::after {
@@ -43,7 +43,8 @@
     }
   }
 
-  button {
+  // Egen klass — en elementselektor träffade även Bio-knappen i korten
+  .button {
     position: absolute;
     bottom: 1rem;
     right: 1rem;
@@ -79,4 +80,17 @@
 .open {
   height: 100%;
   padding-bottom: $spacing-xl;
+}
+
+.list {
+  display: contents;
+}
+
+// Bara en rad tränare: ingen begränsad höjd, toning eller "Visa mer"
+.single {
+  height: auto;
+
+  &::after {
+    display: none;
+  }
 }

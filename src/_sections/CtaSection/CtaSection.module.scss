@@ -2,12 +2,13 @@
 @use "@/styles/mixins" as *;
 
 .ctaSection {
-  margin: $spacing-xl auto;
-  padding: 0 $spacing-md;
-  max-width: $max-width-content;
+  // Bredden kommer från sektionscontainern, som för övriga sektioner
+  margin-inline: $spacing-md;
+  padding-inline: $spacing-md;
+  @include section-band;
 
   @include mobile {
-    padding: 0 $spacing-md;
+    margin-inline: 0;
   }
 }
 
@@ -15,20 +16,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $spacing-xl;
-  padding: $spacing-xl;
-  border: 1px solid $color-dark-gray;
-  border-radius: $border-radius-md;
-  background: $color-bg;
+  // Bandet är ytan — bara luft i sidled
+  padding-inline: $spacing-lg;
 
   @include tablet {
     grid-template-columns: minmax(0, 1fr);
-
-    padding: $spacing-lg;
-    border: none;
-  }
-
-  @include mobile {
-    padding: $spacing-lg $spacing-md;
+    padding-inline: 0;
   }
 }
 

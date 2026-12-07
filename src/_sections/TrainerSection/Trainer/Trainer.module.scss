@@ -1,7 +1,8 @@
 @use "@/styles/variables" as *;
 @use "@/styles/mixins" as *;
 
-// Tränarkort: stor porträttbild överst, namn och grupper under.
+// Tränarkort: porträttbild med namn och grupper på bilden, över en mörk
+// toning i botten — samma uttryck som lektionskorten.
 
 .grid {
   width: 100%;
@@ -9,9 +10,14 @@
   padding: 0;
   list-style: none;
   display: grid;
-  // Desktop: 4 kolumner ger ~25 % mindre kort än tidigare 3
+  // Desktop: 4 kolumner, fyller hela bredden
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: $spacing-lg;
+
+  // Smal desktop (1060–1200px): 3 kolumner så att korten inte krymper
+  @include desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
   @include tablet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -24,29 +30,38 @@
 .trainer {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid $color-dark-gray;
-  border-radius: $border-radius-md;
-  background: $color-bg;
-  transition: border-color 0.2s ease;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 }
 
 .trainerImg {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-radius: $border-radius-md;
   background: #1b1b1b;
+
+  // Mörk toning nedifrån så att texten på bilden går att läsa.
+  // Ligger över både stillbild och hover-video.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to top,
+      rgba($color-bg, 0.95) 0%,
+      rgba($color-bg, 0) 65%
+    );
+    pointer-events: none;
+  }
 
   img {
     width: 100%;
     height: 100%;
     display: block;
     object-fit: cover;
-    transition: filter 0.4s ease;
+    transition:
+      filter 0.4s ease,
+      transform 0.6s ease;
 
     // Bara svartvitt där hover finns (mus/styrplatta).
     // Touchskärmar visar färg direkt.
@@ -67,7 +82,9 @@
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition:
+      opacity 0.3s ease,
+      transform 0.6s ease;
     pointer-events: none;
 
     &[data-playing="true"] {
@@ -88,19 +105,32 @@
 }
 
 .body {
+  position: absolute;
+  z-index: 2;
+  left: $spacing-md;
+  right: $spacing-md;
+  bottom: $spacing-md;
   display: flex;
   flex-direction: column;
-  gap: $spacing-sm;
-  padding: $spacing-md $spacing-lg $spacing-lg;
-
-  @include mobile {
-    padding: $spacing-md;
-  }
+  gap: 4px;
 }
 
+// Bion (t.ex. "Grundare") — samma stil som nivå-eyebrown på lektionskorten
+.eyebrow {
+  margin: 0;
+  color: $color-light-gray;
+  font-size: $text-label;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// Samma som passnamnet på lektionskorten
 .name {
   margin: 0;
-  @include type($type-headline);
+  font-family: $font-heading;
+  @include type($type-card-title);
+  font-weight: 400;
+  line-height: 1;
   text-transform: none;
   transition: color 0.2s ease;
 }
@@ -115,8 +145,9 @@
   flex-wrap: wrap;
   column-gap: $spacing-sm;
   row-gap: 2px;
-  color: $color-muted;
-  font-size: $body-text-sm;
+  // Samma som beskrivningen på lektionskorten
+  color: $color-medium-gray;
+  font-size: $body-text-md;
 
   // Punkten efter varje grupp utom sista — vid radbrytning hamnar den i
   // slutet av raden i stället för först på nästa
@@ -129,14 +160,25 @@
 // Hela kortet triggar, inte bara bilden
 @media (hover: hover) {
   .trainer:hover {
-    border-color: $color-text;
-
     .trainerImg img {
       filter: grayscale(0);
+      transform: scale(1.03);
+    }
+
+    // Videon zoomar med så att den inte glider isär från bilden
+    .trainerImg .video {
+      transform: scale(1.03);
     }
 
     .name {
       color: $color-primary;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trainer:hover .trainerImg img,
+  .trainer:hover .trainerImg .video {
+    transform: none;
   }
 }

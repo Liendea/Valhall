@@ -1,5 +1,6 @@
 @use "sass:math";
 @use "sass:list";
+@use "variables" as *;
 
 // Mixin för breakpoints
 
@@ -14,6 +15,43 @@
 @mixin desktop {
   @media (max-width: 1200px) {
     @content;
+  }
+}
+
+// Panelyta för sektioner där besökaren väljer eller agerar
+// (pris, schema, CTA). Övriga sektioner ligger platt på bakgrunden.
+@mixin surface-panel {
+  border-radius: 30px;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 30, 0.5) 0%,
+    rgba(25, 25, 25, 0.5) 50.96%,
+    rgba(30, 30, 30, 0.5) 100%
+  );
+}
+
+// Band: sektionen får en egen bakgrund som går kant till kant, även när
+// sektionen sitter i en smalare container. Bakgrunden ligger i ::before,
+// 100vw bred och centrerad på sektionen (fungerar även om bakgrunden blir
+// en toning, vilket box-shadow-tricket inte klarar). html har overflow-x: clip så att
+// 100vw inte ger horisontell scroll. Avståndet ligger som padding så att
+// bakgrunden täcker det.
+@mixin section-band($background: $color-bg-raised) {
+  position: relative;
+  isolation: isolate;
+  margin-block: 0;
+  padding-block: $section-edge;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    background: $background;
+    pointer-events: none;
   }
 }
 

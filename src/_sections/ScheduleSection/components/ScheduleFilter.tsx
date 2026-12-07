@@ -79,9 +79,11 @@ export const ScheduleFilter = ({
         aside={filter}
       />
 
-      {filteredWeek.map((day) => (
-        <Day key={day.date} day={day} />
-      ))}
+      <ol className={styles.week} aria-label="Veckans pass">
+        {filteredWeek.map((day) => (
+          <Day key={day.date} day={day} />
+        ))}
+      </ol>
     </>
   );
 };

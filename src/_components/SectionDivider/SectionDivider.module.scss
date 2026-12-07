@@ -1,0 +1,35 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  width: 100%;
+  max-width: $max-width-content;
+  margin-inline: auto;
+  // Samma luft som en sektion ovanför och under sigillet
+  margin-block: $section-edge;
+  padding-inline: $spacing-lg;
+  box-sizing: border-box;
+
+  @include mobile {
+    gap: $spacing-md;
+    padding-inline: $spacing-md;
+  }
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: $color-dark-gray;
+}
+
+// Samma teknik som loggan i heron: SVG:n som mask, färgen från bakgrunden
+.emblem {
+  flex-shrink: 0;
+  width: clamp(3rem, 6vw, 4.5rem);
+  aspect-ratio: 1;
+  background-color: $color-primary;
+  mask: url("/logos/Logo.svg") center / contain no-repeat;
+}

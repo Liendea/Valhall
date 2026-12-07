@@ -1,0 +1,9 @@
+@use "@/styles/variables" as *;
+
+// Sektionernas maxbredd. Ingen padding eller ram — sektionernas vertikala
+// marginaler kollapsar då genom containern precis som innan.
+.sections {
+  width: 100%;
+  max-width: $max-width-sections;
+  margin-inline: auto;
+}

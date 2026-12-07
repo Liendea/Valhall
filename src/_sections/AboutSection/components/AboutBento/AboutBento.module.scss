@@ -1,0 +1,173 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+// Desktop: 3 kolumner — rutor till vänster och höger, bildspelet i mitten
+// över alla rader. Raderna är auto: fälls en ruta ut växer raden (och
+// grannrutan i samma rad följer med i höjd).
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-auto-rows: minmax(200px, auto);
+  gap: 12px;
+  width: 100%;
+
+  @include tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Rutornas <ol> försvinner ur layouten så att <li> blir griditems direkt
+.tiles {
+  display: contents;
+  list-style: none;
+}
+
+.slideshow {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #1b1b1b;
+
+  @include tablet {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  @include mobile {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.slide {
+  object-fit: cover;
+  opacity: 0;
+  filter: grayscale(1) brightness(0.65);
+  transition: opacity 1.2s ease;
+
+  &.visible {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba($color-bg, 0.8),
+    rgba($color-bg, 0) 45%
+  );
+}
+
+// Sigillet ligger still över bilderna — ankare medan de byts
+.emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(8rem, 18vw, 16rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background-color: $color-primary;
+  mask: url("/logos/Logo.svg") center / contain no-repeat;
+  opacity: 0.9;
+}
+
+.motto {
+  position: absolute;
+  left: $spacing-lg;
+  bottom: $spacing-lg;
+  color: $color-light-gray;
+  font-size: $text-label;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-lg;
+  border-radius: 18px;
+  background: #222120;
+
+  @include mobile {
+    padding: $spacing-md + $spacing-sm;
+  }
+}
+
+.number {
+  font-family: $font-heading;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: $color-primary;
+}
+
+.title {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: none;
+}
+
+.body {
+  flex: 1;
+  color: $color-medium-gray;
+  font-size: $body-text-sm;
+  line-height: 1.55;
+
+  // Stycken och listor från RichText
+  p + p,
+  p + div,
+  div > p {
+    margin-top: $spacing-sm;
+  }
+}
+
+// Långt första stycke: fyra rader i stängt läge
+.clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-primary;
+  font: inherit;
+  font-size: $text-label;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  span {
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 4px;
+  }
+}

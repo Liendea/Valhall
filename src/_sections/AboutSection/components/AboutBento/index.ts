@@ -1,0 +1,1 @@
+export { AboutBento } from "./AboutBento";

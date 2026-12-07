@@ -1,7 +1,7 @@
 import { SectionHeader } from "@/_components/SectionHeader";
 
 import { Button } from "@/_components/Button/Button";
-import { AboutPillars } from "./components/AboutPillars";
+import { AboutBento } from "./components/AboutBento";
 
 import type { AboutSection as AboutSectionData } from "@/sanity/types/sanity";
 import styles from "./AboutSection.module.scss";
@@ -28,7 +28,7 @@ export const AboutSection = ({
     <section className={styles.aboutSection}>
       <SectionHeader title={title} subtitle={subtitle} anchor={anchor} />
       <div className={styles.pillarsWrapper}>
-        <AboutPillars items={items} id={id} />
+        <AboutBento items={items} id={id} />
         {cta?.label && cta.href && (
           <div className={styles.cta}>
             <Button text={cta.label} variant={cta.variant} href={cta.href} />

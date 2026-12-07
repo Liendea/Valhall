@@ -4,12 +4,13 @@
 .trialSection {
   display: flex;
   flex-direction: column;
-  margin: $spacing-xl $spacing-md;
-  padding: $spacing-lg;
+  margin-inline: $spacing-md;
+  padding-inline: $spacing-lg;
+  @include section-band;
 
   @include mobile {
-    margin: $spacing-xl 0;
-    padding: $spacing-md;
+    margin-inline: 0;
+    padding-inline: $spacing-md;
   }
 }
 
@@ -84,7 +85,7 @@
   }
 
   p {
-    font-size: $body-text-md;
+    font-size: $body-text-sm;
     color: $color-medium-gray;
   }
 }
@@ -124,7 +125,7 @@
 
   p {
     margin: 0;
-    font-size: $body-text-md;
+    font-size: $body-text-sm;
     color: $color-medium-gray;
   }
 

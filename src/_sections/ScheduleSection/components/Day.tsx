@@ -5,60 +5,66 @@ type ScheduleDayProps = {
   day: ScheduleDay;
 };
 
+// En kolumn i veckogridet: dagens rubrik och passen som kort under.
+// Dagar utan pass (eller stängda) får en streckad ruta så att kolumnen
+// inte bara blir tom.
 export const Day = ({ day }: ScheduleDayProps) => {
-  return (
-    <>
-      <div key={day.date} className={styles.scheduleDay}>
-        <div className={styles.dayHeader}>
-          <h3>{day.label}</h3>
-          {day.isToday && <span className={styles.today}>idag</span>}
-        </div>
+  const isEmpty = day.isClosed || day.sessions.length === 0;
+  const classNames = [
+    styles.day,
+    day.isToday && styles.isToday,
+    isEmpty && styles.isEmpty,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-        {/* Om det är stängt eller inställt visa info */}
-        {day.isClosed ? (
-          <p className={styles.cancelledInfo}>Stängt: {day.closedReason}</p>
-        ) : day.sessions.length === 0 ? (
-          <p className={styles.noSessions}>Inga pass</p>
-        ) : (
-          <>
-            {/* Om inte inställt visa dagens tränings pass */}
-            <ul>
-              {day.sessions.map((session) => (
-                <li key={session._key}>
-                  {/* Tid */}
-                  <div>
-                    <p className={styles.sessionTime}>
-                      {session.startTime} - {session.endTime}
-                    </p>
-                  </div>
-                  {/* Tränings pass och tränare */}
-                  <div className={styles.sessionInfo}>
-                    <p className={styles.sessionName}>
-                      {session.classType.name}{" "}
-                      {session.isExtra && (
-                        <span className={styles.extraSessionInfo}>
-                          extra pass: {session.note}
-                        </span>
-                      )}
-                      {session.isCancelled && (
-                        <span className={styles.cancelledInfo}>
-                          inställt: {session.note}
-                        </span>
-                      )}
-                    </p>
-                    {/* Tränare*/}
-                    <div>
-                      <p className={styles.sessionTrainer}>
-                        {session.trainers.map((t) => t.name).join(", ")}
-                      </p>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+  return (
+    <li className={classNames}>
+      <div className={styles.dayHeader}>
+        <h3>{day.label}</h3>
+        {day.isToday && <span className={styles.today}>Idag</span>}
       </div>
-    </>
+
+      {day.isClosed ? (
+        <p className={styles.empty}>Stängt: {day.closedReason}</p>
+      ) : day.sessions.length === 0 ? (
+        <p className={styles.empty}>Inga pass</p>
+      ) : (
+        <ul className={styles.sessions}>
+          {day.sessions.map((session) => (
+            <li
+              key={session._key}
+              className={[
+                styles.session,
+                session.isExtra && styles.extra,
+                session.isCancelled && styles.cancelled,
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              <p className={styles.sessionTime}>
+                {session.startTime}–{session.endTime}
+              </p>
+              <p className={styles.sessionName}>{session.classType.name}</p>
+              {!!session.trainers.length && (
+                <p className={styles.sessionTrainer}>
+                  {session.trainers.map((t) => t.name).join(", ")}
+                </p>
+              )}
+              {session.isExtra && (
+                <p className={styles.sessionNote}>
+                  Extrapass{session.note ? `: ${session.note}` : ""}
+                </p>
+              )}
+              {session.isCancelled && (
+                <p className={styles.sessionNote}>
+                  Inställt{session.note ? `: ${session.note}` : ""}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
   );
 };

@@ -2,8 +2,20 @@
 //$color-primary: #e55416;
 //$color-primary: #f23a8d;
 //$color-primary: #00baa4;
-$color-primary: #df8702;
+$color-primary: #ae6e0e;
 $color-bg: #141414;
+$color-bg-raised: #1c1c1c; // tonad mörkgrå, bakgrund i sektionsbanden
+
+// Mörkgrå toning för ytor — ljusast upptill, går över i bakgrunden nedtill.
+// Används av footern.
+$gradient-surface:
+  linear-gradient(
+    0deg,
+    rgba(20, 20, 20, 0.2) 18.75%,
+    rgba(59, 59, 59, 0.15) 84.13%,
+    rgba(102, 102, 102, 0.1) 100%
+  ),
+  $color-bg;
 $color-text: #ffffff;
 $color-light-gray: #d9d9d9;
 $color-medium-gray: #b9b7b7;
@@ -18,15 +30,30 @@ $font-heading: var(--font-bebas-neue), sans-serif;
 $spacing-sm: 0.5rem; // 8px
 $spacing-md: 1rem; // 16px
 $spacing-lg: 2rem; // 32px
-$spacing-xl: 5rem; // 64px
+$spacing-xl: 5rem; // 80px
 
 // Container-bredd
 $max-width-content: 1200px;
+// Sektionernas maxbredd (PageBuilder-containern)
+$max-width-sections: 1400px;
+// Header, hero och footer går kant till kant upp till denna bredd
+$max-width-chrome: 1800px;
+
+// Avstånd mellan sektioner — alltid tydligt större än avståndet inom en
+// sektion, annars läses sektionerna inte som egna grupper. Sätts som
+// vertikal margin på varje sektion (marginalerna kollapsar till ett avstånd).
+// 100px på alla skärmar.
+$section-gap: 6.25rem;
+
+// Varje sektion äger halva avståndet ovanför och under sitt innehåll —
+// som padding i tonade band, som margin i vanliga sektioner (samma sak
+// visuellt på bakgrundsfärgen). Innehåll till innehåll blir $section-gap.
+$section-edge: $section-gap * 0.5;
 
 // Avstånd mellan sektionsrubrik och sektionens innehåll — samma i alla
 // sektioner. Sätts bara av SectionHeader; sektionerna lägger inget eget
-// gap/padding/margin ovanpå. 48px på mobil, upp till 96px på desktop.
-$section-header-space: clamp(3rem, 7vw, 6rem);
+// gap/padding/margin ovanpå. 96px på mobil, upp till 120px på desktop.
+$section-header-space: clamp(6rem, calc(4vw + 4rem), 7.5rem);
 
 // Border-radius
 $border-radius-sm: 4px;
@@ -43,10 +70,19 @@ $type-hero: (64px, 120px); // h1 i heron
 $type-display: (56px, 104px); // CTA-sektionens rubrik
 $type-price: (72px, 112px); // utvald prissiffra (data, medvetet undantag)
 $type-section-title: (40px, 64px); // h2, sektionsrubrik
-$type-statement: (36px, 56px); // påstående i innehållet, t.ex. "Gratis, bara att komma"
+$type-statement: (
+  36px,
+  56px
+); // påstående i innehållet, t.ex. "Gratis, bara att komma"
 $type-card-title: (32px, 40px); // passnamn på kort
-$type-figure: (32px, 40px); // siffror och tider i innehållet (pris i lista, nästa pass, steg)
-$type-title-sm: (20px, 28px); // mindre rubriker i kort (pelare, utvalt medlemskap)
+$type-figure: (
+  32px,
+  40px
+); // siffror och tider i innehållet (pris i lista, nästa pass, steg)
+$type-title-sm: (
+  20px,
+  28px
+); // mindre rubriker i kort (pelare, utvalt medlemskap)
 $type-section-subtitle: (18px, 20px); // sektionens undertext (grå)
 $type-headline: (18px, 20px); // h3/h4, t.ex. tränarnamn, FAQ-frågor
 

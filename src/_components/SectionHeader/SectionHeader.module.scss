@@ -10,6 +10,27 @@
   align-items: flex-start;
   margin-top: $spacing-md;
   margin-bottom: $section-header-space;
+  // Varje rubrik räknar upp sidans sektionsräknare (nollställs på <main>)
+  counter-increment: section;
+
+  // "01 / 08" ovanför rubriken, med en linje över hela bredden.
+  // Totalen kommer från --section-total som PageBuilder sätter; saknas den
+  // visas bara numret.
+  .index {
+    width: 100%;
+    padding-top: $spacing-md;
+    margin-bottom: $spacing-md;
+    border-top: 1px solid $color-dark-gray;
+    font-family: $font-heading;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    color: $color-primary;
+
+    &::before {
+      content: counter(section, decimal-leading-zero) var(--section-total, "");
+    }
+  }
 
   .sectionTitle {
     display: flex;
@@ -47,19 +68,24 @@
     column-gap: $spacing-lg;
     align-items: center;
 
+    .index {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
     .sectionTitle {
       grid-column: 1;
-      grid-row: 1;
+      grid-row: 2;
     }
 
     .sectionSubtitle {
       grid-column: 1 / -1;
-      grid-row: 2;
+      grid-row: 3;
     }
 
     .aside {
       grid-column: 2;
-      grid-row: 1;
+      grid-row: 2;
     }
 
     @include mobile {
@@ -67,7 +93,7 @@
 
       .aside {
         grid-column: 1;
-        grid-row: 3;
+        grid-row: 4;
         margin-top: $spacing-md;
       }
     }

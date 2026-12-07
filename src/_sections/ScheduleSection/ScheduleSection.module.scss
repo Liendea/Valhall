@@ -1,32 +1,34 @@
 @use "@/styles/variables" as *;
 @use "@/styles/mixins" as *;
 
+// Passkortets mått — fasta radhöjder så att "Inga pass"-rutan kan få
+// exakt samma höjd som ett kort: padding + tre rader + två gap = 102px
+$card-padding: 14px;
+$card-gap: 6px;
+$time-line: 20px;
+$name-line: 24px;
+$trainer-line: 18px;
+$card-height: $card-padding * 2 + $time-line + $name-line + $trainer-line +
+  $card-gap * 2;
+
 .scheduleSection {
   display: flex;
   flex-direction: column;
   gap: $spacing-md;
 
-  // Rubriken: gapet (md) + första dagens padding-top (md) räknas bort så
-  // att avståndet blir $section-header-space som i övriga sektioner
+  // Rubriken: gapet (md) räknas bort så att avståndet blir
+  // $section-header-space som i övriga sektioner
   > :first-child {
-    margin-bottom: calc(#{$section-header-space} - #{$spacing-md} * 2);
+    margin-bottom: calc(#{$section-header-space} - #{$spacing-md});
   }
 
-  border-radius: 30px;
-  background: linear-gradient(
-    180deg,
-    rgba(30, 30, 30, 0.5) 0%,
-    rgba(25, 25, 25, 0.5) 50.96%,
-    rgba(30, 30, 30, 0.5) 100%
-  );
-  padding: $spacing-lg;
-  padding-bottom: $spacing-xl;
-  margin: $spacing-xl $spacing-md;
+  padding-inline: $spacing-lg;
+  margin-inline: $spacing-md;
+  @include section-band;
 
   @include mobile {
-    padding: $spacing-md;
-    padding-bottom: $spacing-lg;
-    margin: $spacing-xl 0;
+    padding-inline: $spacing-md;
+    margin-inline: 0;
   }
 
   .filter {
@@ -104,122 +106,177 @@
     pointer-events: none;
   }
 
-  .scheduleDay {
-    width: 100%;
+  // Veckogrid: en kolumn per dag på desktop, dagarna staplade under
+  // surfplattebredd (sju kolumner blir för smala där)
+  .week {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $spacing-lg;
+    }
+  }
+
+  .day {
     display: flex;
     flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .dayHeader {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    border-bottom: 0.5px solid $color-dark-gray;
-    padding: $spacing-md $spacing-sm;
-
-    .noSessions {
-      text-transform: uppercase;
-      font-size: $body-text-md;
-
-      width: 100%;
-      text-align: right;
-    }
-    .cancelledInfo {
-      color: red;
-      text-transform: uppercase;
-    }
-
-    .dayHeader {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: $spacing-md;
-      width: 100%;
-      flex: 1;
-      margin-right: auto;
-
-      @include mobile {
-        align-items: flex-start;
-        gap: $spacing-sm;
-      }
-    }
+    gap: $spacing-sm;
+    min-height: 32px;
+    padding-bottom: $spacing-sm;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
     h3 {
-      color: $color-primary;
-      font-weight: 300;
-      text-transform: uppercase;
+      margin: 0;
+      font-family: $font-heading;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      color: $color-text;
     }
+  }
 
-    .today {
-      border: 1px solid $color-primary;
-      padding: $spacing-sm $spacing-md;
-      border-radius: $border-radius-lg;
+  .isToday h3 {
+    color: $color-primary;
+  }
+
+  .isEmpty h3 {
+    color: $color-muted;
+  }
+
+  .today {
+    padding: 3px 8px;
+    border-radius: $border-radius-lg;
+    background: $color-primary;
+    color: $color-bg;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sessions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    // Staplad vy: passen bredvid varandra under dagens rubrik
+    @include tablet {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     }
+  }
 
-    ul {
-      list-style: none;
+  .session {
+    display: flex;
+    flex-direction: column;
+    gap: $card-gap;
+    padding: $card-padding;
+    border-radius: $border-radius-md;
+    background: #222222;
+
+    // Mobil: kompakt rad — tid till vänster, pass och tränare till höger
+    @include mobile {
       display: flex;
       flex-direction: column;
-      width: 100%;
+      gap: $spacing-sm;
+      padding: 12px 14px;
 
-      li {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: $spacing-sm $spacing-md;
-        width: 100%;
-
-        &:hover {
-          background-color: rgba(41, 41, 41, 0.254);
-          border-radius: $border-radius-md;
-        }
-
-        > div {
-          flex: 1;
-        }
-
-        @include mobile {
-          font-size: $body-text-md;
-          align-items: flex-start;
-        }
-
-        .sessionInfo {
-          display: flex;
-          justify-content: space-between;
-
-          @include mobile {
-            flex-direction: column;
-
-            align-items: flex-start;
-          }
-        }
-        // Tid
-        .sessionTime {
-          color: $color-text;
-          font-size: $body-text-md;
-
-          @include mobile {
-            font-size: $body-text-sm;
-          }
-        }
-
-        // Namn på klass
-
-        .sessionName {
-          text-transform: uppercase;
-          color: $color-text;
-          text-align: left;
-        }
-
-        .sessionTrainer {
-          color: $color-muted;
-          text-align: right;
-        }
-
-        .extraSessionInfo {
-          color: $color-primary;
-        }
+      .sessionTime {
+        grid-row: span 3;
+        padding-top: 4px;
       }
     }
   }
 
-  // Ingen rad på söndagen
-  &:last-child {
-    border-bottom: 0;
+  // Dagens pass får en svag ram i primärfärgen
+  .isToday .session {
+    box-shadow: inset 0 0 0 1px rgba($color-primary, 0.35);
+  }
+
+  .sessionTime {
+    margin: 0;
+    color: $color-light-gray;
+    font-size: 13px;
+    line-height: $time-line;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sessionName {
+    margin: 0;
+    font-family: $font-heading;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: $name-line;
+    letter-spacing: 0.01em;
+  }
+
+  .sessionTrainer {
+    margin: 0;
+    color: $color-muted;
+    font-size: 12px;
+    line-height: $trainer-line;
+  }
+
+  // Extrapass och inställda pass: etikett i kortet
+  .sessionNote {
+    margin: 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .extra .sessionNote {
+    color: $color-primary;
+  }
+
+  .cancelled {
+    .sessionName,
+    .sessionTime {
+      text-decoration: line-through;
+      color: $color-muted;
+    }
+
+    .sessionNote {
+      color: #ff8a80; // ljusröd — klarar kontrast mot kortet
+    }
+  }
+
+  // Dag utan pass eller stängd dag — samma höjd som ett passkort
+  .empty {
+    margin: 0;
+    box-sizing: border-box;
+    min-height: $card-height;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-md;
+    border: 1px dashed $color-dark-gray;
+    border-radius: $border-radius-md;
+    color: $color-muted;
+    font-size: $body-text-sm;
+    text-align: center;
+
+    // Mobil: korten är kompakta rader, rutan följer med
+    @include mobile {
+      min-height: 0;
+      padding: 12px 14px;
+      justify-content: flex-start;
+    }
   }
 }

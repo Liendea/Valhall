@@ -19,8 +19,9 @@ export default defineType({
     }),
     defineField({
       name: "cardButton",
-      title: "Knapp på korten",
-      description: "Samma knapp på varje kort – länka till schemat.",
+      // Fältnamnet behålls så att befintligt innehåll i Sanity följer med
+      title: "Knapp under korten",
+      description: "En knapp för hela sektionen, under korten – länka till schemat.",
       type: "linkButton",
     }),
   ],
