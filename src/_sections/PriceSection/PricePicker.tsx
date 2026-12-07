@@ -45,8 +45,9 @@ export const PricePicker = ({ cards, initialIndex }: PricePickerProps) => {
   const card = cards[selected];
   const product = card.product;
 
-  // Beskrivningen kan skrivas som en rad per förmån i Sanity — då blir det
-  // en lista med bockar, annars ett vanligt stycke.
+  // Beskrivningen skrivs som en rad per förmån i Sanity. Varje rad blir en
+  // punkt med bock — även när det bara finns en, så att alla medlemskap ser
+  // likadana ut.
   const lines = (product.description ?? "")
     .split("\n")
     .map((line) => line.trim())
@@ -65,7 +66,7 @@ export const PricePicker = ({ cards, initialIndex }: PricePickerProps) => {
           <span className={styles.unit}>{unitFor(product)}</span>
         </p>
 
-        {lines.length > 1 ? (
+        {lines.length > 0 && (
           <ul className={styles.perks}>
             {lines.map((line) => (
               <li key={line}>
@@ -74,8 +75,6 @@ export const PricePicker = ({ cards, initialIndex }: PricePickerProps) => {
               </li>
             ))}
           </ul>
-        ) : (
-          lines[0] && <p className={styles.featuredText}>{lines[0]}</p>
         )}
 
         {card.buttonVariant !== "none" && card.buttonText && (
